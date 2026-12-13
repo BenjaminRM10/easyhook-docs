@@ -1,6 +1,6 @@
 # Easyhook Public API
 
-Última actualización: 2026-08-27
+Última actualización: 2026-12-13
 
 Este documento es la fuente de verdad del comportamiento de la API pública. Cada cambio en el contrato debe actualizarlo dentro del mismo conjunto de cambios.
 
@@ -62,6 +62,25 @@ Las llamadas a la API usan una clave de la organización en el encabezado `Autho
 ```http
 Authorization: Bearer eh_live_xxx
 ```
+
+### Limitar una llave a ciertos remitentes
+
+En **API** del portal, crea o edita una llave, marca los permisos de lectura y escritura y pulsa **Elegir** en **Remitentes**. Selecciona los números de WhatsApp por cuenta empresarial (WABA) y las demás cuentas por canal. Al guardar, la llave sigue siendo la misma. Cada solicitud requiere permiso para la operación y para el remitente.
+
+Consulta `GET /v1/me`. En este ejemplo la integración solo puede enviar desde un número de WhatsApp.
+
+```json
+{
+  "scopes": ["messages:write"],
+  "allowed_numbers": ["14155550101"],
+  "allowed_channel_ids": []
+}
+```
+
+- `allowed_numbers` contiene los números públicos de WhatsApp con código de país, sin signos ni espacios. `allowed_channel_ids` identifica conexiones individuales. Si ambas listas están vacías, se permiten todos los remitentes actuales y futuros. Si alguna tiene elementos, solo se permite la selección combinada. Elegir únicamente canales excluye WhatsApp.
+- Consulta `GET /v1/senders` y usa un `account_id` permitido en `from`. Los alias e identificadores internos se validan contra el mismo remitente. Un envío bloqueado devuelve `403 sender_not_allowed` con `retryable: false` y `delivery_state: not_sent` antes de cobrar. Revisa la selección antes de reintentar.
+- Puedes usar una plantilla o un Flow compartido con un número permitido. Para modificar plantillas, Flows, configuración de consentimiento o contactos locales compartidos se requiere acceso a todos los números activos de esa WABA. Los archivos recibidos pertenecen a su remitente. La biblioteca reutilizable sigue compartida dentro de la organización.
+- Las llaves existentes conservan sus permisos hasta que se editan. Al guardar, selecciona todos los permisos necesarios, entre ellos `messages:read` para conversaciones y `webhooks:read` y `webhooks:write` para un disparador de n8n. Una llave limitada por remitente no puede conectar cuentas nuevas.
 
 ### Aislamiento de las organizaciones
 
@@ -545,15 +564,15 @@ Puntos finales recomendados de API de clientes:
 | `POST` | `/v1/onboarding/sessions/{token}/complete` | opaque session token | Completa el registro integrado de WhatsApp. |
 | `POST` | `/v1/onboarding/sessions/{token}/connect` | opaque session token | Completa una conexión directa de canal hospedado. |
 | `POST` | `/v1/onboarding/sessions/{token}/oauth/start` | opaque session token | Comience un proveedor anfitriona de flujo OAuth. |
-| `GET` | `/v1/webhooks` | cualquier clave válida | Lista de suscripciones webhook propiedad de la organización API-key. |
-| `GET` | `/v1/webhooks/options?provider=...&scope_type=...` | cualquier clave válida | Descubra proveedores compatibles, filtros de eventos, alcances y identificadores de remitente público. |
-| `POST` | `/v1/webhooks` | cualquier clave válida | Crear una suscripción webhook; su secreto HMAC/auth es devuelto una vez. |
-| `GET` | `/v1/webhooks/{id}` | cualquier clave válida | Lea una suscripción de webhook propiedad sin exponer su secreto. |
-| `PATCH` | `/v1/webhooks/{id}` | cualquier clave válida | Reemplazar sólo los suscritos `events`; URL, secreto, autenticación, proveedores y alcance permanecen inalterados. |
-| `DELETE` | `/v1/webhooks/{id}` | cualquier clave válida | Eliminar una suscripción de webhook propiedad. |
-| `POST` | `/v1/webhooks/{id}/replay` | cualquier clave válida | Retry falló los lotes de entrega, opcionalmente filtrado por `sync_id`. |
-| `POST` | `/v1/webhooks/{id}/history-replays` | cualquier clave válida | Reenviar mensajes o contactos almacenados para `phone_id` utilizando `replay_type`. |
-| `GET` | `/v1/webhooks/{id}/history-replays/{replay_id}` | cualquier clave válida | Lea el progreso de la historia persistente. |
+| `GET` | `/v1/webhooks` | `webhooks:read` | Lista de suscripciones webhook propiedad de la organización API-key. |
+| `GET` | `/v1/webhooks/options?provider=...&scope_type=...` | `webhooks:read` | Descubra proveedores compatibles, filtros de eventos, alcances y identificadores de remitente público. |
+| `POST` | `/v1/webhooks` | `webhooks:write` | Crear una suscripción webhook; su secreto HMAC/auth es devuelto una vez. |
+| `GET` | `/v1/webhooks/{id}` | `webhooks:read` | Lea una suscripción de webhook propiedad sin exponer su secreto. |
+| `PATCH` | `/v1/webhooks/{id}` | `webhooks:write` | Reemplazar sólo los suscritos `events`; URL, secreto, autenticación, proveedores y alcance permanecen inalterados. |
+| `DELETE` | `/v1/webhooks/{id}` | `webhooks:write` | Eliminar una suscripción de webhook propiedad. |
+| `POST` | `/v1/webhooks/{id}/replay` | `webhooks:write` | Retry falló los lotes de entrega, opcionalmente filtrado por `sync_id`. |
+| `POST` | `/v1/webhooks/{id}/history-replays` | `webhooks:write` | Reenviar mensajes o contactos almacenados para `phone_id` utilizando `replay_type`. |
+| `GET` | `/v1/webhooks/{id}/history-replays/{replay_id}` | `webhooks:read` | Lea el progreso de la historia persistente. |
 | `POST` | `/v1/messages/channel/text` | `messages:write` | alias de compatibilidad precatadas; nuevas integraciones utilizan `/v1/messages/text`. |
 | `POST` | `/v1/messages/sms` | `messages:write` | Compatibilidad precatada alias para Telefonía; nuevas integraciones utilizan `/v1/messages/text` con `channel: "sms"` cuando sea necesario. |
 | `POST` | `/v1/messages/channel/media` | `messages:write` | Enviar Mensajero, Instagram, Telegram o medios TikTok por referencia de proveedor o enlace público compatibles. |
@@ -3166,6 +3185,7 @@ Estos requieren el token de administración Easyhook y son utilizados por el por
 | Método | Punto final | Propósito |
 | --- | --- | --- |
 | `POST` | `/v1/api-keys` | Cree una clave de API organización. |
+| `PATCH` | `/v1/api-keys/{key_id}` | Editar una llave activa sin cambiar su secreto. |
 | `GET` | `/v1/api-keys?tenant_id=...` | Llaves de API de organización de lista. |
 | `POST` | `/v1/api-keys/{key_id}/revoke` | Revoque una clave de API de organización. |
 | `GET` | `/v1/hooks?tenant_id=...` | Lista de webhooks de clientes. |
@@ -3194,7 +3214,8 @@ Parámetros clave de Admin API:
 
 | Punto final | Necesidad | Facultativo |
 | --- | --- | --- |
-| `POST /v1/api-keys` | `tenant_id`, `name` | `environment` (`test` o `live`, predeterminados a `test`), `scopes` array de cadena. Si omitido, Easyhook otorga los alcances del cliente predeterminados. |
+| `POST /v1/api-keys` | `tenant_id`, `name` | `environment` (`test` o `live`, predeterminados a `test`), `scopes` array de cadena. Si omitido, Easyhook otorga los alcances del cliente predeterminados.  `allowed_numbers`, `allowed_channel_ids` |
+| `PATCH /v1/api-keys/{key_id}` | `tenant_id`, `name`, `scopes`, `allowed_numbers`, `allowed_channel_ids` | — |
 | `GET /v1/api-keys` | query `tenant_id` | ninguno |
 | `POST /v1/api-keys/{key_id}/revoke` | sendero `key_id`, cuerpo `tenant_id` | ninguno |
 

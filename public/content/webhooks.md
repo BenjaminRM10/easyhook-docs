@@ -1,6 +1,6 @@
 # Easyhook Webhooks
 
-Last updated: 2026-08-28
+Last updated: 2026-12-13
 
 Easyhook sends one compact JSON object per event. The format is shared by
 WhatsApp, Messenger, Instagram, Telegram, Gmail, Outlook, IMAP/SMTP email,
@@ -14,6 +14,10 @@ Telecom subscriptions use provider `sms` or `voice`. Supported selectors include
 `message.*` and `call.*`; concrete events currently include `message.received`,
 `message.status`, `call.initiated`, `call.answered`, `call.hangup`, and
 `call.transfer_started`.
+
+## API key restrictions
+
+Choose a sender from `GET /v1/webhooks/options`. A subscription outside the key's selection fails with `403 sender_not_allowed`. With a limited key, `organization` and `waba` cover only authorized senders, even in mixed batches. Events without a verifiable sender are excluded. The key can manage only its own eligible subscriptions. New API subscriptions follow the creating key's current access, including retries and history replays. Revoking that key stops delivery. Existing unlinked subscriptions keep their original scope.
 
 ## Principles
 

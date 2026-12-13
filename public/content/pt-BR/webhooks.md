@@ -1,6 +1,6 @@
 # Webhooks Easyhook
 
-Última atualização: 2026-08-28
+Última atualização: 2026-12-13
 
 O Easyhook envia um Objetivo JSON compacto por evento. O formato é partilhado por
 WhatsApp, Messenger, Instagram, Telegram, Gmail, Outlook, IMAP/SMTP e-mail,
@@ -14,6 +14,10 @@ As assinaturas de telecomunicações usam o provedor `sms` ou `voice`. Os seleto
 `message.*` e `call.*`; eventos concretos incluem `message.received`,
 `message.status`, `call.initiated`, `call.answered`, `call.hangup`, e
 `call.transfer_started`.
+
+## Restrições da chave de API
+
+Escolha um remetente em `GET /v1/webhooks/options`. Uma assinatura fora da seleção falha com `403 sender_not_allowed`. Com uma chave limitada, `organization` e `waba` incluem apenas remetentes autorizados, mesmo em lotes mistos. Eventos sem remetente verificável são excluídos. A chave só pode gerenciar suas próprias assinaturas permitidas. Novas assinaturas criadas pela API seguem as permissões atuais da chave que as criou, inclusive em novas tentativas e reenvios do histórico. Revogar essa chave interrompe as entregas. Assinaturas anteriores sem chave vinculada mantêm o escopo original.
 
 ## Princípios
 

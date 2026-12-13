@@ -1,6 +1,6 @@
 # Easyhook Public API
 
-Last updated: 2026-11-13
+Last updated: 2026-12-13
 
 This document is the source of truth for customer-facing API behavior. Every API change must update this file in the same change set.
 
@@ -63,6 +63,25 @@ Customer API calls use an organization/tenant API key in the `Authorization` hea
 ```http
 Authorization: Bearer eh_live_xxx
 ```
+
+### Limit a key to selected senders
+
+In the portal, open **API**, create or edit a key, choose its read and write permissions, then choose **Select** under **Senders**. Select individual WhatsApp numbers by business account (WABA) and other accounts by channel. Save to change access without replacing the secret. A request needs both the operation scope and an allowed sender.
+
+Check `GET /v1/me`. In this example the integration can send only from one WhatsApp number.
+
+```json
+{
+  "scopes": ["messages:write"],
+  "allowed_numbers": ["14155550101"],
+  "allowed_channel_ids": []
+}
+```
+
+- `allowed_numbers` contains public WhatsApp numbers in international digits, not Meta IDs. `allowed_channel_ids` identifies individual connections. Two empty arrays allow every current and future sender. Once either list has entries, only the combined selection is allowed. Selecting only channels excludes WhatsApp.
+- Use `GET /v1/senders` to discover the permitted `account_id` values for `from`. Aliases and internal IDs resolve to the same sender. A blocked send returns `403 sender_not_allowed` with `retryable: false` and `delivery_state: not_sent` before billing. Check the selection before retrying.
+- You can use a shared template or Flow with a permitted number. Changing shared templates, Flows, consent settings or local contacts requires every active number in that WABA. Received media is sender-specific. The reusable organization library remains shared.
+- Existing keys keep their previous access until edited. When saving, explicitly select all required scopes, including `messages:read` for conversations and `webhooks:read` and `webhooks:write` for an n8n trigger. A sender-limited key cannot onboard new accounts.
 
 ### Organization isolation
 
@@ -552,15 +571,15 @@ Recommended customer API endpoints:
 | `POST` | `/v1/onboarding/sessions/{token}/complete` | opaque session token | Complete WhatsApp embedded signup. |
 | `POST` | `/v1/onboarding/sessions/{token}/connect` | opaque session token | Complete a direct hosted channel connection. |
 | `POST` | `/v1/onboarding/sessions/{token}/oauth/start` | opaque session token | Start a hosted provider OAuth flow. |
-| `GET` | `/v1/webhooks` | any valid key | List webhook subscriptions owned by the API-key organization. |
-| `GET` | `/v1/webhooks/options?provider=...&scope_type=...` | any valid key | Discover compatible providers, event filters, scopes, and public sender identifiers. |
-| `POST` | `/v1/webhooks` | any valid key | Create a webhook subscription; its HMAC/auth secret is returned once. |
-| `GET` | `/v1/webhooks/{id}` | any valid key | Read one owned webhook subscription without exposing its secret. |
-| `PATCH` | `/v1/webhooks/{id}` | any valid key | Replace only the subscribed `events`; URL, secret, authentication, providers, and scope remain unchanged. |
-| `DELETE` | `/v1/webhooks/{id}` | any valid key | Remove an owned webhook subscription. |
-| `POST` | `/v1/webhooks/{id}/replay` | any valid key | Retry failed delivery batches, optionally filtered by `sync_id`. |
-| `POST` | `/v1/webhooks/{id}/history-replays` | any valid key | Re-send stored messages or contacts for `phone_id` using `replay_type`. |
-| `GET` | `/v1/webhooks/{id}/history-replays/{replay_id}` | any valid key | Read persistent History replay progress. |
+| `GET` | `/v1/webhooks` | `webhooks:read` | List webhook subscriptions owned by the API-key organization. |
+| `GET` | `/v1/webhooks/options?provider=...&scope_type=...` | `webhooks:read` | Discover compatible providers, event filters, scopes, and public sender identifiers. |
+| `POST` | `/v1/webhooks` | `webhooks:write` | Create a webhook subscription; its HMAC/auth secret is returned once. |
+| `GET` | `/v1/webhooks/{id}` | `webhooks:read` | Read one owned webhook subscription without exposing its secret. |
+| `PATCH` | `/v1/webhooks/{id}` | `webhooks:write` | Replace only the subscribed `events`; URL, secret, authentication, providers, and scope remain unchanged. |
+| `DELETE` | `/v1/webhooks/{id}` | `webhooks:write` | Remove an owned webhook subscription. |
+| `POST` | `/v1/webhooks/{id}/replay` | `webhooks:write` | Retry failed delivery batches, optionally filtered by `sync_id`. |
+| `POST` | `/v1/webhooks/{id}/history-replays` | `webhooks:write` | Re-send stored messages or contacts for `phone_id` using `replay_type`. |
+| `GET` | `/v1/webhooks/{id}/history-replays/{replay_id}` | `webhooks:read` | Read persistent History replay progress. |
 | `POST` | `/v1/messages/channel/text` | `messages:write` | Deprecated compatibility alias; new integrations use `/v1/messages/text`. |
 | `POST` | `/v1/messages/sms` | `messages:write` | Deprecated compatibility alias for Telefonía; new integrations use `/v1/messages/text` with `channel: "sms"` when needed. |
 | `POST` | `/v1/messages/channel/media` | `messages:write` | Send Messenger, Instagram, Telegram, or TikTok media by compatible provider reference or public link. |
@@ -3171,6 +3190,7 @@ These require the Easyhook admin token and are used by the portal or operations:
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | `POST` | `/v1/api-keys` | Create a tenant API key. |
+| `PATCH` | `/v1/api-keys/{key_id}` | Edit an active key without rotating its secret. |
 | `GET` | `/v1/api-keys?tenant_id=...` | List tenant API keys. |
 | `POST` | `/v1/api-keys/{key_id}/revoke` | Revoke a tenant API key. |
 | `GET` | `/v1/hooks?tenant_id=...` | List customer webhooks. |
@@ -3199,7 +3219,8 @@ Admin API key parameters:
 
 | Endpoint | Required | Optional |
 | --- | --- | --- |
-| `POST /v1/api-keys` | `tenant_id`, `name` | `environment` (`test` or `live`, defaults to `test`), `scopes` string array. If omitted, Easyhook grants the default customer scopes. |
+| `POST /v1/api-keys` | `tenant_id`, `name` | `environment` (`test` or `live`, defaults to `test`), `scopes` string array. If omitted, Easyhook grants the default customer scopes.  `allowed_numbers`, `allowed_channel_ids` |
+| `PATCH /v1/api-keys/{key_id}` | `tenant_id`, `name`, `scopes`, `allowed_numbers`, `allowed_channel_ids` | — |
 | `GET /v1/api-keys` | query `tenant_id` | none |
 | `POST /v1/api-keys/{key_id}/revoke` | path `key_id`, body `tenant_id` | none |
 
