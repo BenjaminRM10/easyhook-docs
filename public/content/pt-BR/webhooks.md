@@ -295,8 +295,7 @@ curl "https://api.easyhook.dev/v1/webhooks/options?provider=whatsapp&scope_type=
 `scope_type` aceita `organization`, `waba`,
 `phone`, ou `channel`. Os filtros de resposta combinações incompatíveis e
 retorna `providers`, `events`, `scope_types`, e `scope_identifiers`.
-Os valores da conta conectada são números públicos ou apelidos que podem ser enviados como
-`scope.from`.
+Use cada `scope_identifiers[].value` sem alterações em `scope.ref` ou `scope.from` com o mesmo provedor e tipo de escopo. Preserve os prefixos como `gmail_`. Referências de canal inválidas retornam `400 invalid_webhook_scope` e remetentes sem permissão retornam `403 sender_not_allowed`.
 
 Repetir até 100 entregas mal- sucedidas. Omit `sync_id` para repetir as entregas falhadas mais antigas para o webhook:
 

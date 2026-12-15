@@ -511,8 +511,8 @@ Recommended customer API endpoints:
 | `GET` | `/v1/senders` | any valid key | List provider-native sender identifiers. Use `account_id` as `from`. |
 | `GET` | `/v1/senders/{account_id}/health` | any valid key | Read the normalized health of one tenant-owned sender without exposing provider credentials. |
 | `DELETE` | `/v1/senders/{account_id}` | `onboarding:write` | Disconnect a tenant-owned channel by its provider-native sender identifier. Existing `messages:write` keys remain compatible. |
-| `GET` | `/v1/conversations?from=...` | `messages:read` | List recent WhatsApp conversations for one tenant-owned sender. Existing `messages:write` keys remain compatible. |
-| `GET` | `/v1/conversations/{contact}/messages?from=...` | `messages:read` | Read recent inbound and outbound WhatsApp messages with one contact. Existing `messages:write` keys remain compatible. |
+| `GET` | `/v1/conversations?from=...` | `messages:read` | List WhatsApp conversations or synced email threads for an authorized sender. |
+| `GET` | `/v1/conversations/{contact}/messages?from=...` | `messages:read` | Read WhatsApp messages or email with a contact. For email, optionally filter by `thread_id`. |
 | `GET` | `/v1/conversations/{contact}/messages/wait?from=...` | `messages:read` | Wait for the next inbound WhatsApp message from one contact. Intended for bounded MCP/agent conversations. |
 | `POST` | `/v1/messages/text` | `messages:write` | Canonical text endpoint for WhatsApp, Telefonía/SMS, Messenger, Instagram, Telegram, Mercado Libre and TikTok. Send `channel` only when `from` is ambiguous. |
 | `POST` | `/v1/messages/quick-replies` | `messages:write` | Send one text prompt with 1–13 quick-reply buttons through Messenger or Instagram. |
@@ -1011,9 +1011,16 @@ be downloaded with the organization API key.
 
 ## Conversations And Recent Messages
 
-Conversation reads are tenant-scoped by the API key and number-scoped by `from`. Public responses contain customer-visible phone numbers, provider message IDs, normalized message content, and delivery status. They do not expose tenant IDs, Supabase row IDs, token references, raw Meta payloads, or private storage URLs.
+The API key determines the organization. Both reads are billed and require an authorized sender in `from`. Legacy `messages:write` access applies only to WhatsApp. Email requires `messages:read` and returns synchronized messages without changing their read state.
 
-New API keys include `messages:read`. Keys created before this scope was introduced can use these endpoints when they already have `messages:write`.
+For Gmail, Outlook or IMAP/SMTP, use the mailbox address from `GET /v1/senders`. Each entry groups one contact and `thread_id`, with `subject`, `message_count`, `last_message` and `service_window: null`. Pass the URL-encoded `contact.id` (email address) in the path. Include `thread_id` to read that thread or omit it for all threads with this contact. In MCP, use the same `from`, `contact` and optional `thread_id` with `get_recent_messages` after `list_conversations`.
+
+Messages include `subject`, `from`, `to`, `text`, `thread_id` and `attachments` with `filename`, `mime_type`, `size_bytes` and, when stored, `media_asset_id` (download requires `media:read`). Pass the returned cursor unchanged. Invalid filters return 400 and disallowed senders return 403 before billing. The wait endpoint remains WhatsApp-only.
+
+```http
+GET /v1/conversations?from=inbox%40example.org
+GET /v1/conversations/user%40example.org/messages?from=inbox%40example.org&thread_id=abc123
+```
 
 ### List conversations
 
@@ -1026,9 +1033,9 @@ Query parameters:
 
 | Field | Required | Description |
 | --- | --- | --- |
-| `from` | Yes | Tenant-owned WhatsApp sender. Formatting is normalized to digits. |
+| `from` | Yes | Authorized WhatsApp number or Gmail, Outlook or IMAP/SMTP mailbox. |
 | `limit` | No | Between 1 and 100. Defaults to 20. |
-| `before` | No | ISO 8601 `next_cursor` from the previous response. |
+| `before` | No | Copy `pagination.next_cursor` unchanged. |
 
 Response:
 

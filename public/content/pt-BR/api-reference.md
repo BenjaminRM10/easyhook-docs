@@ -508,8 +508,8 @@ Endpoints recomendados da API do cliente:
 | `GET` | `/v1/senders` | qualquer chave válida | Listar os identificadores de remetentes nativos do fornecedor. Use `account_id` como `from`. |
 | `GET` | `/v1/senders/{account_id}/health` | qualquer chave válida | Leia a saúde normalizada de um remetente proprietário sem expor credenciais de provedor. |
 | `DELETE` | `/v1/senders/{account_id}` | `onboarding:write` | Desconectar um canal proprietário do locatário pelo seu identificador de remetente nativo do fornecedor. `messages:write` as chaves permanecem compatíveis. |
-| `GET` | `/v1/conversations?from=...` | `messages:read` | Liste conversas recentes do WhatsApp para um remetente proprietário. `messages:write` as chaves permanecem compatíveis. |
-| `GET` | `/v1/conversations/{contact}/messages?from=...` | `messages:read` | Leia mensagens recentes de entrada e saída do WhatsApp com um contato. `messages:write` as chaves permanecem compatíveis. |
+| `GET` | `/v1/conversations?from=...` | `messages:read` | Lista conversas do WhatsApp ou tópicos de e-mail sincronizados de um remetente autorizado. |
+| `GET` | `/v1/conversations/{contact}/messages?from=...` | `messages:read` | Lê mensagens de WhatsApp ou e-mail com um contato. Para e-mail, filtre por `thread_id` se desejar. |
 | `GET` | `/v1/conversations/{contact}/messages/wait?from=...` | `messages:read` | Aguarde a próxima mensagem WhatsApp de entrada de um contato. Destinado a conversas limitadas MCP/agente. |
 | `POST` | `/v1/messages/text` | `messages:write` | Endpoint de texto canônico para WhatsApp, Telefonia/SMS, Messenger, Instagram, Telegram, Mercado Libre e TikTok. Enviar `channel` apenas quando `from` é ambíguo. |
 | `POST` | `/v1/messages/quick-replies` | `messages:write` | Envie um prompt de texto com 1-13 botões de resposta rápida através do Messenger ou Instagram. |
@@ -1009,9 +1009,16 @@ ser baixado com a chave de API da organização.
 
 ## Conversas e Mensagens Recentes
 
-As leituras de conversação são vigiadas pela chave da API e por números `from`. As respostas públicas contêm números de telefone visíveis para o cliente, IDs de mensagem do provedor, conteúdo normalizado da mensagem, e status de entrega. Eles não expõem IDs de organização, IDs de linha Supabase, referências token, cargas Meta cruas, ou URLs de armazenamento privado.
+A chave da API determina a organização. As duas leituras são cobradas e exigem um remetente autorizado em `from`. A compatibilidade com chaves antigas de `messages:write` vale para o WhatsApp. O e-mail exige `messages:read` e retorna mensagens sincronizadas sem marcá-las como lidas.
 
-Novas chaves de API incluem `messages:read`. Chaves criadas antes deste escopo foi introduzido pode usar estes terminais quando eles já têm `messages:write`.
+Para Gmail, Outlook ou IMAP/SMTP use o endereço da caixa de `GET /v1/senders`. Cada entrada agrupa um contato e um `thread_id`, com `subject`, `message_count`, `last_message` e `service_window: null`. Use `contact.id` (e-mail) codificado para URL no caminho. Inclua `thread_id` para ler esse tópico ou omita para todos os tópicos com esse contato. No MCP, use o mesmo `from`, `contact` e o `thread_id` opcional em `get_recent_messages` após `list_conversations`.
+
+As mensagens incluem `subject`, `from`, `to`, `text`, `thread_id` e `attachments` com `filename`, `mime_type`, `size_bytes` e, quando armazenado, `media_asset_id` (download exige `media:read`). Copie o cursor sem alterações. Filtros inválidos retornam 400 e remetentes sem permissão retornam 403 antes da cobrança. A espera de mensagens continua exclusiva do WhatsApp.
+
+```http
+GET /v1/conversations?from=inbox%40example.org
+GET /v1/conversations/user%40example.org/messages?from=inbox%40example.org&thread_id=abc123
+```
 
 ### Listar conversas
 
@@ -1024,9 +1031,9 @@ Parâmetros da consulta:
 
 | Campo | Requerido | Designação das mercadorias |
 | --- | --- | --- |
-| `from` | Sim. | O remetente do WhatsApp. A formatação é normalizada para dígitos. |
+| `from` | Sim. | Número autorizado do WhatsApp ou caixa de Gmail, Outlook ou IMAP/SMTP. |
 | `limit` | Não | Entre 1 e 100, o padrão é 20. |
-| `before` | Não | ISO 8601 `next_cursor` da resposta anterior. |
+| `before` | Não | Copie `pagination.next_cursor` sem alterações. |
 
 Resposta:
 

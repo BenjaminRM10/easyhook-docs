@@ -504,8 +504,8 @@ Puntos finales recomendados de API de clientes:
 | `GET` | `/v1/senders` | cualquier clave válida | Lista de identificadores de remitente nativo de proveedor. Uso `account_id` como tal `from`. |
 | `GET` | `/v1/senders/{account_id}/health` | cualquier clave válida | Lea la salud normalizada de un remitente de propiedad de arrendatario sin exponer las credenciales del proveedor. |
 | `DELETE` | `/v1/senders/{account_id}` | `onboarding:write` | Desconectar un canal de propiedad de arrendatario por su identificador de remitente nativo proveedor. `messages:write` las teclas siguen siendo compatibles. |
-| `GET` | `/v1/conversations?from=...` | `messages:read` | Lista recientes conversaciones WhatsApp para un remitente de propiedad de organización. `messages:write` las teclas siguen siendo compatibles. |
-| `GET` | `/v1/conversations/{contact}/messages?from=...` | `messages:read` | Lea los mensajes recientes inbound and outbound WhatsApp con un solo contacto. `messages:write` las teclas siguen siendo compatibles. |
+| `GET` | `/v1/conversations?from=...` | `messages:read` | Lista conversaciones de WhatsApp o hilos sincronizados de correo de un remitente autorizado. |
+| `GET` | `/v1/conversations/{contact}/messages?from=...` | `messages:read` | Lee mensajes de WhatsApp o correo con un contacto. En correo puedes filtrar por `thread_id`. |
 | `GET` | `/v1/conversations/{contact}/messages/wait?from=...` | `messages:read` | Espera el siguiente mensaje de WhatsApp de entrada de un contacto. Intended for bounded MCP/agent conversations. |
 | `POST` | `/v1/messages/text` | `messages:write` | Punto final de texto canónico para WhatsApp, Telefonía/SMS, Messenger, Instagram, Telegram, Mercado Libre y TikTok. Enviar `channel` sólo cuando `from` es ambiguo. |
 | `POST` | `/v1/messages/quick-replies` | `messages:write` | Enviar un mensaje de texto con 1–13 botones de respuesta rápida a través de Messenger o Instagram. |
@@ -1006,9 +1006,16 @@ ser descargado con la clave de la organización API.
 
 ## Conversaciones y mensajes recientes
 
-Las lecturas de conversaciones están aisladas por organización mediante la clave de API y se paginan por `from`. Las respuestas públicas contienen números de teléfono visibles para el cliente, IDs de mensaje del proveedor, contenido normalizado y estado de entrega. No exponen IDs internos de organización, IDs de filas de Supabase, referencias de tokens, payloads sin procesar de Meta ni URLs de almacenamiento privado.
+La llave de API determina la organización. Ambas lecturas tienen costo y requieren un remitente autorizado en `from`. La compatibilidad con llaves antiguas de `messages:write` se conserva para WhatsApp. El correo requiere `messages:read` y devuelve los mensajes sincronizados sin marcarlos como leídos.
 
-Las nuevas claves de API incluyen `messages:read`. Las claves creadas antes de la introducción de este alcance pueden utilizar estos puntos finales cuando ya tienen `messages:write`.
+Para Gmail, Outlook o IMAP/SMTP usa la dirección del buzón de `GET /v1/senders`. Cada entrada agrupa un contacto y un `thread_id`, con `subject`, `message_count`, `last_message` y `service_window: null`. Usa `contact.id` (correo) codificado para URL en la ruta. Incluye `thread_id` para leer ese hilo u omítelo para todos los hilos con ese contacto. En MCP, usa el mismo `from`, `contact` y el `thread_id` opcional en `get_recent_messages` después de `list_conversations`.
+
+Cada mensaje incluye `subject`, `from`, `to`, `text`, `thread_id` y `attachments` con `filename`, `mime_type`, `size_bytes` y, si se almacenó, `media_asset_id` (descargar requiere `media:read`). Copia el cursor sin modificarlo. Los filtros inválidos devuelven 400 y los remitentes sin permiso 403 antes del cobro. La espera de mensajes sigue siendo exclusiva de WhatsApp.
+
+```http
+GET /v1/conversations?from=inbox%40example.org
+GET /v1/conversations/user%40example.org/messages?from=inbox%40example.org&thread_id=abc123
+```
 
 ### Lista de conversaciones
 
@@ -1021,9 +1028,9 @@ Parámetros de consulta:
 
 | Campo | Necesidad | Descripción |
 | --- | --- | --- |
-| `from` | Sí. | Sender de WhatsApp propiedad del organización. El formato se normaliza a los dígitos. |
+| `from` | Sí. | Número autorizado de WhatsApp o buzón de Gmail, Outlook o IMAP/SMTP. |
 | `limit` | No. | Defaults a 20. |
-| `before` | No. | ISO 8601 `next_cursor` de la respuesta anterior. |
+| `before` | No. | Copia `pagination.next_cursor` sin modificarlo. |
 
 Respuesta:
 
