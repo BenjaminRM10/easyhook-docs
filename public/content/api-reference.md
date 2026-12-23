@@ -2029,7 +2029,7 @@ Common errors:
 | `scheduled_message_create_failed` | Easyhook could not persist or enqueue the schedule; inspect `retryable`, `delivery_state`, and `fallback_allowed` before retrying. |
 | `scheduled_delivery_not_configured` | Scheduled delivery is not configured for this backend deployment. |
 | `scheduled_message_not_cancellable` | The scheduled message is already processing, sent, failed, or cancelled. |
-| `meta_send_failed` | HTTP 422 for an explicit Meta rejection, 429 for a rate limit, 502 for a timeout or upstream server failure. When available, the numeric `meta_code` (for example, `131037`) also appears in `meta.code`. `meta.status` preserves the upstream HTTP status. Correct the cause before retrying a 422. |
+| `meta_send_failed` | HTTP 422 for an explicit Meta rejection, 429 for a rate limit, 502 for a timeout or upstream server failure. When available, the numeric `meta_code` (for example, `131037`) also appears in `meta.code`. `meta.status` preserves the upstream HTTP status. 422 and 429 also return `delivery_state: "not_sent"` and `retryable` (`false` for 422, `true` for 429, with `retry_after_seconds` when Meta sets a backoff). Correct the cause before retrying a 422. |
 
 ## Deprecated Text Alias
 
