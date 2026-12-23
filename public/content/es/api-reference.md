@@ -2024,7 +2024,7 @@ Errores comunes:
 | `scheduled_message_create_failed` | Easyhook no podía persistir ni prever el horario; inspeccionar `retryable`, `delivery_state`, y `fallback_allowed` antes de volver a intentarlo. |
 | `scheduled_delivery_not_configured` | La entrega programada no está configurada para esta implementación de backend. |
 | `scheduled_message_not_cancellable` | El mensaje programado ya está procesando, enviado, fallado o cancelado. |
-| `meta_send_failed` | Meta rechazó la solicitud de envío; la respuesta incluye detalles sanitized Meta. |
+| `meta_send_failed` | HTTP 422 si Meta rechaza el envío, 429 si se alcanza un límite de solicitudes y 502 si se agota el tiempo de espera o falla el servidor de Meta. Cuando está disponible, el código numérico `meta_code` (por ejemplo, `131037`) también aparece en `meta.code`. `meta.status` conserva el estado HTTP de Meta. Corrige la causa antes de reintentar un 422. |
 
 ## Texto deprecado Alias
 
