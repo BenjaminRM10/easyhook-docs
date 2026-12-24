@@ -1,4 +1,40 @@
+# Key permissions {#permissions}
 
+Each key has per-area permissions and can be limited to some senders. Set them in the portal under **API** when creating or editing the key; editing does not change the secret. Give each integration only what it uses: a key that reads conversations does not need `messages:write`.
+
+## Permissions {#scopes}
+
+| Permission | Allows |
+| --- | --- |
+| `messages:read` | Read conversations, scheduled messages and consent. |
+| `messages:write` | Send messages, templates, Flows and email; record consent and contacts. |
+| `templates:read` | List templates. |
+| `templates:write` | Create, sync, check and delete templates. |
+| `media:read` | List and download files, including those your customers send. |
+| `media:write` | Upload and delete library files. |
+| `flows:read` | List Flows and their answers; read the consent configuration. |
+| `flows:write` | Create, publish and delete Flows; enable and configure consent. |
+| `webhooks:read` | List subscriptions and their options. |
+| `webhooks:write` | Create, change, pause, delete and replay subscriptions. |
+| `onboarding:write` | Create onboarding sessions and disconnect senders. |
+| `telephony:read` | Read numbers, calls and calling settings. |
+| `telephony:write` | Buy numbers, call, send SMS and configure calling. |
+
+Keys created before a permission existed keep their previous access until someone edits them. For example, an older key with `messages:write` can read WhatsApp conversations. When editing, select every permission it needs.
+
+## Limit a key to some senders {#senders}
+
+When creating or editing the key under **API**, click **Select** in **Senders** and check WhatsApp numbers or channels. A limited key:
+
+- Only sends, reads and receives webhooks for those senders. Anything else answers `403 sender_not_allowed` before charging.
+- Cannot create onboarding sessions.
+- Can use the WhatsApp Business account's shared templates and Flows, but changing them requires every active number of that account.
+
+`GET /v1/me` shows the restriction in `allowed_numbers` and `allowed_channel_ids`. If both lists are empty or absent, the key can use every sender, including ones you connect later.
+
+## When a permission is missing {#missing}
+
+Most routes answer `403 missing_required_scope` with `required_scopes`. Telephony routes answer `401 invalid_api_key_or_scope`, and onboarding and sender disconnection answer `401 missing_required_scope`.
 
 ## Permission by route {#by-route}
 

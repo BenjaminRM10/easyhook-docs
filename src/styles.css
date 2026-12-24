@@ -7,3 +7,31 @@
 .brand{font-size:19px}.brand img{width:40px;height:40px}.brand span{color:var(--muted);font-weight:500}.mobile-brand{display:flex;align-items:center;gap:8px}.mobile-brand img{width:34px;height:34px;object-fit:contain}.mobile-brand strong{font-size:16px}
 .language-switcher{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);background:var(--panel)}.language-switcher button{min-width:34px;height:26px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.language-switcher button.active{background:var(--bg);color:var(--accent);box-shadow:0 1px 3px #0002}.sidebar footer .language-switcher{display:none}
 @media(max-width:720px){.sidebar footer .language-switcher{display:flex;width:max-content}.mobile-header .language-switcher{display:none}}
+
+/* Portal tokens and the compact layout used by the product. */
+:root { --accent: #0588ff; --panel: #f7f9fc; --line: #dbe3ee; --radius-sm: 6px; --radius-md: 10px; }
+:root[data-theme="dark"] { --accent: #42a5ff; --panel: #101b2b; --line: #25364d; }
+.search-button, .page-actions button, .copy-code, .icon-button, dialog { border-radius: var(--radius-sm); }
+.sidebar nav a { border-radius: var(--radius-sm); border-left-width: 3px; }
+article pre { border-radius: var(--radius-md); }
+article blockquote { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.menu-button { display: none; }
+@media (max-width: 720px) {
+  .topbar { display: flex; height: 64px; justify-content: space-between; padding: 0 14px; gap: 8px; }
+  .menu-button { display: grid; flex: 0 0 38px; }
+  .brand { flex: 1; min-width: 0; font-size: 17px; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { display: none; }
+  .topbar .search-button { width: 38px; height: 38px; margin: 0; padding: 0; justify-content: center; flex: 0 0 38px; }
+  .topbar .search-button span, .topbar .search-button kbd, .portal-link, .topbar-actions .language-switcher { display: none; }
+  .topbar-actions { display: flex; gap: 8px; }
+  .sidebar { transform: translateX(-105%); transition: transform .2s ease; width: min(86vw, 320px); }
+  body.nav-open .sidebar { transform: translateX(0); }
+  body.nav-open .scrim { display: block; position: fixed; inset: 0; background: #02061788; z-index: 25; }
+  .reader { padding: 32px 18px 64px; }
+  article h1 { font-size: clamp(30px, 8vw, 36px); }
+  article h2 { font-size: 24px; margin-top: 40px; }
+  article p, article li { font-size: 15px; line-height: 1.7; }
+  article pre { font-size: 12px; margin-left: 0; margin-right: 0; padding: 18px 14px; }
+  .page-actions { justify-content: flex-start; }
+}

@@ -5,7 +5,7 @@ Last updated: 2026-08-20
 This file is the entry point for a coding agent integrating Easyhook into
 another application. It is intentionally concise. The normative contracts are:
 
-1. [Public API](/api-reference): every customer endpoint, request parameter,
+1. [Public API](/reference): every customer endpoint, request parameter,
    response, error, billing rule, and example.
 2. [Customer Webhooks](/webhooks): subscription API, filters,
    security headers, normalized JSON field names, History batches, and retries.

@@ -305,8 +305,8 @@ curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/replay \
 
 Replay nunca crea un nuevo evento lógico. Se restablece los intentos de entrega y mantiene la clave original de la idempotencia.
 
-## Filtros
-
+## Filtros {#filters}
+ {#filters}
 Proveedores:
 
 - `whatsapp`
@@ -1058,19 +1058,19 @@ La reintentación de las entregas fallidas de HTTP y la repetición de la import
 ```bash
 # Retry failed batches that already exist in the outbox.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/replay \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"sync_id":"SYNC_ID","limit":100}'
 
 # Re-read stored messages and send them to this active history webhook.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"phone_id":"LOCAL_PHONE_UUID","replay_type":"history"}'
 
 # Re-read stored contacts and send them to an active smb_app_state_sync webhook.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"phone_id":"LOCAL_PHONE_UUID","replay_type":"contacts"}'
 ```
@@ -1079,7 +1079,7 @@ La segunda respuesta contiene `replay.id`. Revisar el progreso con:
 
 ```bash
 curl https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays/REPLAY_ID \
-  -H "Authorization: Bearer eh_live_xxx"
+  -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
 Los lotes de reenvío utilizan el mismo contrato `sync.batch` y añaden `sync.replay: true`. Los reenvíos de mensajes usan `sync.source: history`; los de contactos usan `sync.source: smb_app_state_sync`. Los mensajes conservan `message.id` y los contactos conservan su identidad de evento normalizada. Sólo se permite un reenvío activo de cada tipo para el mismo webhook y número.

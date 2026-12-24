@@ -308,8 +308,8 @@ curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/replay \
 
 Replay nunca cria um novo evento lógico. Ele reinicia as tentativas de entrega e mantém a chave de idempotência original.
 
-## Filtros
-
+## Filtros {#filters}
+ {#filters}
 Fornecedores:
 
 - `whatsapp`
@@ -1064,19 +1064,19 @@ Repetir as entregas HTTP mal- sucedidas e repetir a importação armazenada são
 ```bash
 # Retry failed batches that already exist in the outbox.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/replay \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"sync_id":"SYNC_ID","limit":100}'
 
 # Re-read stored messages and send them to this active history webhook.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"phone_id":"LOCAL_PHONE_UUID","replay_type":"history"}'
 
 # Re-read stored contacts and send them to an active smb_app_state_sync webhook.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"phone_id":"LOCAL_PHONE_UUID","replay_type":"contacts"}'
 ```
@@ -1085,7 +1085,7 @@ A segunda resposta contém `replay.id`. Verificar o progresso com:
 
 ```bash
 curl https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays/REPLAY_ID \
-  -H "Authorization: Bearer eh_live_xxx"
+  -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
 Replay lotes usar o mesmo `sync.batch` contrato e adicionar `sync.replay: true`. Replays de mensagens definidos `sync.source: history`; contact replays set `sync.source: smb_app_state_sync`. Mensagens preservar `message.id`, enquanto os contatos preservam sua identidade de evento normalizada. Apenas uma repetição ativa de cada tipo é permitida para o mesmo webhook e número.

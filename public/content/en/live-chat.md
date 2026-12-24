@@ -33,7 +33,7 @@ the anonymous bootstrap flow.
 Durable messages and actions consume wallet balance with idempotency. Reads,
 state checks, and polling are free, so reconnecting or refreshing does not
 duplicate charges. See exact payloads and errors in the
-[full API reference](/api-reference#easyhook-live-chat).
+[full API reference](/reference/live-chat).
 
 ## Widget language
 

@@ -176,12 +176,61 @@ export function renderGroup(group, errors, locale) {
 }
 
 export function renderPermissions(groups, errors, locale) {
-  const intro = tr(errors.permissionsPage.intro, locale);
-  const rows = groups.flatMap((group) => group.endpoints.map((endpoint) =>
-    `| ${permission(endpoint, locale)} | \`${endpoint.method} ${endpoint.path.replace(/:([A-Za-z]+)/g, "{$1}")}\` | [${tr(endpoint.title, locale)}](/reference/${group.name}#${endpoint.id}) |`));
+  const P = errors.permissionsPage;
   const head = ["| Permiso | Ruta | Operación |", "| Permission | Route | Operation |", "| Permissão | Rota | Operação |"][languages.indexOf(locale)];
   const tableTitle = ["Permiso por ruta", "Permission by route", "Permissão por rota"][languages.indexOf(locale)];
-  return `${intro}\n\n## ${tableTitle} {#by-route}\n\n${head}\n| --- | --- | --- |\n${rows.join("\n")}\n`;
+  const scopeHead = ["| Permiso | Permite |", "| Permission | Allows |", "| Permissão | Permite |"][languages.indexOf(locale)];
+  const scopes = P.scopes.map(([scope, text]) => `| \`${scope}\` | ${tr(text, locale)} |`);
+  const rows = groups.flatMap((group) => group.endpoints.map((endpoint) =>
+    `| ${permission(endpoint, locale)} | \`${endpoint.method} ${endpoint.path.replace(/:([A-Za-z]+)/g, "{$1}")}\` | [${tr(endpoint.title, locale)}](/reference/${group.name}#${endpoint.id}) |`));
+  return [
+    `# ${tr(P.title, locale)} {#permissions}`,
+    tr(P.intro, locale),
+    `## ${tr(P.scopesTitle, locale)} {#scopes}`,
+    `${scopeHead}\n| --- | --- |\n${scopes.join("\n")}`,
+    tr(P.legacy, locale),
+    `## ${tr(P.sendersTitle, locale)} {#senders}`,
+    tr(P.senders, locale),
+    `## ${tr(P.missingTitle, locale)} {#missing}`,
+    tr(P.missing, locale),
+    `## ${tableTitle} {#by-route}`,
+    `${head}\n| --- | --- | --- |\n${rows.join("\n")}`,
+  ].join("\n\n") + "\n";
+}
+
+export function renderErrors(errors, locale) {
+  const P = errors.page;
+  const codeRow = (code) => {
+    const entry = errors.codes[code];
+    return `| \`${entry.status}\` | <span id="${code}"></span>\`${code}\` | ${tr(entry.text, locale)} |`;
+  };
+  const head = `| HTTP | ${L("code", locale)} | ${L("description", locale)} |\n| --- | --- | --- |`;
+  const groups = Object.keys(errors.groupTitles).filter((group) => group !== "common");
+  const byGroup = groups.map((group) => {
+    const codes = Object.keys(errors.codes).filter((code) => errors.codes[code].group === group && !errors.common.includes(code)).sort();
+    return codes.length ? `### ${tr(errors.groupTitles[group], locale)} {#${group}}\n\n${head}\n${codes.map(codeRow).join("\n")}` : "";
+  }).filter(Boolean);
+  const fields = P.fields.map(([name, text]) => `| \`${name}\` | ${tr(text, locale)} |`);
+  const fieldHead = `| ${L("field", locale)} | ${L("description", locale)} |\n| --- | --- |`;
+  const metaRows = errors.meta.map(([code, text, retry]) => `| <span id="meta-${code}"></span>\`${code}\` | ${tr(text, locale)} | ${tr(retry ? P.yes : P.no, locale)} |`);
+  return [
+    `# ${tr(P.title, locale)} {#errors}`,
+    tr(P.intro, locale),
+    `## ${tr(P.formatTitle, locale)} {#format}`,
+    `\`\`\`json\n${JSON.stringify(P.example, null, 2)}\n\`\`\``,
+    tr(P.format, locale),
+    `${fieldHead}\n${fields.join("\n")}`,
+    `## ${tr(P.retryTitle, locale)} {#retry}`,
+    tr(P.retry, locale),
+    `## ${tr(P.commonTitle, locale)} {#common}`,
+    tr(P.common, locale),
+    `${head}\n${errors.common.map(codeRow).join("\n")}`,
+    `## ${tr(P.metaTitle, locale)} {#meta}`,
+    tr(P.meta, locale),
+    `| \`meta_code\` | ${L("description", locale)} | ${tr(P.retryable, locale)} |\n| --- | --- | --- |\n${metaRows.join("\n")}`,
+    `## ${tr(P.catalogTitle, locale)} {#catalog}`,
+    byGroup.join("\n\n"),
+  ].join("\n\n") + "\n";
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -192,6 +241,7 @@ if (isMain) {
   for (const locale of languages) {
     for (const group of groups) outputs.push([path.join(root, "public/content", locale, "reference", `${group.name}.md`), renderGroup(group, errors, locale)]);
     outputs.push([path.join(root, "public/content", locale, "permissions.md"), renderPermissions(groups, errors, locale)]);
+    outputs.push([path.join(root, "public/content", locale, "errors.md"), renderErrors(errors, locale)]);
   }
   const stale = outputs.filter(([file, text]) => !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text);
   if (process.argv.includes("--check")) {

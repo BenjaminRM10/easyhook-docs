@@ -8,7 +8,8 @@
     "build": "npm run check:links && npm run check:i18n && vite build",
     "check:links": "node scripts/check-links.mjs",
     "check:i18n": "node scripts/check-localization.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:browser": "NODE_PATH=../n8n-nodes-easyhook/node_modules pesado node scripts/test-browser.mjs"
   },
   "dependencies": {
     "dompurify": "^3.4.14",

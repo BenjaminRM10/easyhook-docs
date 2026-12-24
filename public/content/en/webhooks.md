@@ -308,8 +308,8 @@ curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/replay \
 
 Replay never creates a new logical event. It resets the delivery attempts and keeps the original idempotency key.
 
-## Filters
-
+## Filters {#filters}
+ {#filters}
 Providers:
 
 - `whatsapp`
@@ -1036,19 +1036,19 @@ Retrying failed HTTP deliveries and replaying the stored import are separate ope
 ```bash
 # Retry failed batches that already exist in the outbox.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/replay \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"sync_id":"SYNC_ID","limit":100}'
 
 # Re-read stored messages and send them to this active history webhook.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"phone_id":"LOCAL_PHONE_UUID","replay_type":"history"}'
 
 # Re-read stored contacts and send them to an active smb_app_state_sync webhook.
 curl -X POST https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays \
-  -H "Authorization: Bearer eh_live_xxx" \
+  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"phone_id":"LOCAL_PHONE_UUID","replay_type":"contacts"}'
 ```
@@ -1057,7 +1057,7 @@ The second response contains `replay.id`. Check progress with:
 
 ```bash
 curl https://api.easyhook.dev/v1/webhooks/WEBHOOK_ID/history-replays/REPLAY_ID \
-  -H "Authorization: Bearer eh_live_xxx"
+  -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
 Replay batches use the same `sync.batch` contract and add `sync.replay: true`. Message replays set `sync.source: history`; contact replays set `sync.source: smb_app_state_sync`. Messages preserve `message.id`, while contacts preserve their normalized event identity. Only one active replay of each type is allowed for the same webhook and number.

@@ -21,7 +21,7 @@ Abre **Conectar** y elige el modo correcto:
 - **WhatsApp Coexistence:** conserva el número en WhatsApp Business App y úsalo también con Easyhook.
 - **WhatsApp Cloud API:** usa un número nuevo de Meta o migra un número existente exclusivamente a la API.
 
-Easyhook muestra una comparación visual antes de abrir Meta. Lee la advertencia completa: Coexistence termina con un QR y conserva la aplicación; Cloud API opera el número directamente y una migración deja de usar las aplicaciones de WhatsApp. Consulta el [recorrido completo](/onboarding).
+Easyhook muestra una comparación visual antes de abrir Meta. Lee la advertencia completa: Coexistence termina con un QR y conserva la aplicación; Cloud API opera el número directamente y una migración deja de usar las aplicaciones de WhatsApp. Consulta el [recorrido completo](/guides/connect-whatsapp).
 
 ## 3. Crea una API key
 
@@ -49,6 +49,6 @@ Abre **Webhooks** para registrar un endpoint propio, o instala el nodo **Easyhoo
 ## Siguiente paso
 
 - Conecta [Telegram, Gmail, Outlook u otro correo](/channels).
-- Consulta la [referencia completa de la API](/api-reference).
+- Consulta la [referencia completa de la API](/reference).
 - Revisa el [contrato normalizado de webhooks](/webhooks).
-- Instala la integración de [n8n](/n8n), [Chatwoot](/chatwoot) o [MCP para agentes](/ai-agents).
+- Instala la integración de [n8n](/n8n), [Chatwoot](/chatwoot) o [MCP para agentes](/mcp).

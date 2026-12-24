@@ -41,6 +41,7 @@ export async function startSandbox({ port = 8787, host = "127.0.0.1" } = {}) {
   const channels = [
     { id: "6f1d7a52-0c4e-4f3b-9a51-2d7f0c3b8e11", tenantId: TENANT, status: "active", provider: "messenger", externalId: "1784140173180435", handle: null, metadata: { token_ref: "sandbox-token" } },
     { id: "0b7e3d91-5c2a-4e6f-8d14-9a3c1f7b2e50", tenantId: TENANT, status: "active", provider: "gmail", externalId: "ventas@example.com", handle: null, metadata: {} },
+    { id: "1c8f4e02-6d3b-4f7a-9e25-0b4c2d8a6f31", tenantId: TENANT, status: "active", provider: "telegram", externalId: "@tienda_ejemplo_bot", handle: "@tienda_ejemplo_bot", metadata: {} },
   ];
   const secretVault = new MemorySecretVault();
   secretVault.getTenantSecret = async () => "sandbox-token";

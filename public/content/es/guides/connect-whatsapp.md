@@ -1,66 +1,50 @@
-# Conectar canales
+# Conectar un número de WhatsApp {#connect-whatsapp}
 
-Easyhook ofrece onboarding alojado para WhatsApp, Messenger, Instagram Direct,
-Telegram, Gmail, Outlook, correo IMAP/SMTP, Mercado Libre y TikTok Business. Las
-siguientes secciones explican las dos modalidades específicas de WhatsApp.
+Easyhook usa el registro oficial de Meta (Embedded Signup). Antes de empezar, decide qué pasa con el número después de conectarlo: no es fácil dar marcha atrás.
 
-Easyhook usa el registro insertado oficial de Meta. Elige el modo según lo que debe ocurrir con el número después de conectarlo.
+| | Coexistence | Cloud API |
+| --- | --- | --- |
+| App de WhatsApp Business | Sigue funcionando en el teléfono | Ya no se usa |
+| Número | Uno que ya está en WhatsApp Business | Nuevo de Meta, o uno existente que migras |
+| Último paso | Escanear un código QR | Registrar el número con un PIN |
+| Úsalo cuando | El equipo sigue contestando desde el teléfono | Todo pasa por API, el Inbox o un agente |
 
-| | WhatsApp Coexistence | WhatsApp Cloud API |
-|---|---|---|
-| App en el teléfono | Sigue funcionando | No se utiliza |
-| Número | Número activo y elegible en WhatsApp Business | Número nuevo de Meta o número existente |
-| Último paso | Escanear un código QR | Registrar el número y su PIN cuando corresponda |
-| Úsalo cuando | El equipo necesita conservar la aplicación | El número operará exclusivamente mediante API |
+> **Importante.** Un número que migras a Cloud API deja de funcionar en la app de WhatsApp y de WhatsApp Business.
 
-> Antes de comenzar, confirma qué modalidad necesita el negocio. Cambiar un número existente a Cloud API puede impedir que vuelva a utilizarse en WhatsApp o WhatsApp Business App.
+## Coexistence {#coexistence}
 
-## WhatsApp Coexistence
+Requisitos:
 
-Usa Coexistence cuando el negocio necesita conservar el número en WhatsApp Business App.
+- El número usa WhatsApp Business, no WhatsApp personal, y Meta lo considera elegible.
+- Hay que abrir la app al menos una vez cada 14 días o Meta desconecta el número.
 
-- El número debe usar WhatsApp Business, no WhatsApp personal.
-- Meta determina si el número es elegible.
-- Debes abrir WhatsApp Business al menos una vez cada 14 días.
-- Durante el registro se escanea un código QR.
-- Puedes sincronizar el estado actual durante el onboarding. La importación opcional de historial cuesta una sola vez `USD 2` o `MXN 40` por número; reconectar o reanudar no vuelve a cobrarla.
+Pasos:
 
-### Recorrido de Coexistence
+1. En el portal abre **Conectar canales > WhatsApp Coexistence**.
+2. En la ventana de Meta elige el portafolio, la cuenta de WhatsApp Business y el número.
+3. Autoriza compartir el historial solo si vas a importarlo.
+4. En el teléfono abre WhatsApp Business, ve a **Dispositivos vinculados** y escanea el QR.
+5. Vuelve al portal y confirma que el número aparece activo en **Organización**.
 
-1. En Easyhook abre **Conectar > WhatsApp Coexistence** y revisa los requisitos.
-2. En la ventana oficial de Meta selecciona el portafolio, la cuenta y el número correctos.
-3. Autoriza compartir el historial sólo si contemplas comprar la importación opcional.
-4. Abre WhatsApp Business en el teléfono y escanea el QR desde **Dispositivos vinculados**.
-5. Regresa a Easyhook y confirma que el canal aparece activo en **Organización**.
+Los contactos y el estado actual se sincronizan al conectar. Importar el historial de mensajes es opcional y cuesta una sola vez USD 2 o MXN 40 por número. Los mensajes importados llegan como eventos `history.*`, no como mensajes nuevos: no deben disparar respuestas automáticas.
 
-La disponibilidad de historial y media depende de lo que Meta entregue durante el onboarding. Los eventos de importación son históricos y no deben activar respuestas automáticas.
+## Cloud API {#cloud-api}
 
-## WhatsApp Cloud API
+1. En el portal abre **Conectar canales > WhatsApp API**.
+2. Elige un número nuevo de Meta o uno existente.
+3. En Meta, elige el portafolio y la cuenta de WhatsApp Business.
+4. Registra el número y define el PIN de dos pasos cuando Meta lo pida.
+5. Confirma que el número aparece activo en el portal.
 
-Usa Cloud API cuando el número funcionará exclusivamente mediante la plataforma oficial:
+## Después de conectar {#after}
 
-- Puedes solicitar un número nuevo proporcionado por Meta.
-- Puedes migrar un número existente.
-- Un número existente migrado deja de funcionar en WhatsApp y WhatsApp Business App.
+- Crea una llave de API en **API** y envía tu primer mensaje con el [inicio rápido](/quickstart).
+- `GET /v1/senders/{account_id}/health` dice si el número sigue conectado. Suscríbete a `channel.health_changed` para enterarte si Meta lo desconecta.
+- Para dejar de usar el número, desconéctalo en el portal o con [`DELETE /v1/senders/{account_id}`](/reference/account#disconnect-sender). El historial no se borra.
 
-### Recorrido de Cloud API
+## Si tus clientes conectan su propio número {#hosted-onboarding}
 
-1. En Easyhook abre **Conectar > WhatsApp API**.
-2. Elige un número nuevo proporcionado por Meta o un número existente.
-3. Selecciona el portafolio y la WABA correctos dentro de Meta.
-4. Completa el registro del número y define el PIN cuando se solicite.
-5. Confirma el canal activo en Easyhook antes de generar una API key.
-
-## Material visual
-
-Las pantallas de Meta cambian con frecuencia. Easyhook mantiene diagramas de orientación dentro del portal y esta página conserva el contrato vigente. Los tutoriales con capturas reales se publicarán aquí después de grabarlos con una cuenta de demostración; nunca uses un código QR, token o número de producción tomado de una captura antigua.
-
-## Onboarding alojado para tus clientes
-
-Una API key puede crear una sesión alojada en `easyhook.dev`. El canal
-completado se registra automáticamente en la organización dueña de esa key.
-El mismo contrato conecta WhatsApp, Messenger, Instagram Direct, Telegram,
-Gmail, Outlook, correo IMAP/SMTP, Mercado Libre y TikTok Business.
+Si construyes un producto sobre Easyhook, tus clientes no necesitan entrar al portal. Crea una sesión y mándalos a la `url`: ahí autorizan con Meta (o con Google, Microsoft, Telegram…) y el canal queda en tu organización.
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/onboarding/sessions \
@@ -70,66 +54,21 @@ curl -X POST https://api.easyhook.dev/v1/onboarding/sessions \
     "provider": "whatsapp",
     "signup_mode": "coexistence",
     "language": "es",
-    "return_url": "https://app.example.com/channels"
+    "return_url": "https://app.example.com/canales",
+    "metadata": { "cliente_id": "cus_123" }
   }'
 ```
 
-Suscríbete a `onboarding.*` para recibir el resultado sin consultar repetidamente la sesión.
+- La sesión dura hasta una hora y sirve una vez.
+- Te enteras del resultado con el webhook `onboarding.completed`, que trae tu `metadata` y el `account_id` del canal nuevo.
+- `POST /v1/onboarding/sessions/send` crea la sesión y manda el enlace por WhatsApp desde tu número.
 
-Para crear la sesión y enviar el enlace en una sola llamada:
+Todos los campos están en la [referencia de onboarding](/reference/onboarding).
 
-```bash
-curl -X POST https://api.easyhook.dev/v1/onboarding/sessions/send \
-  -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "from": "15550100002",
-    "to": "15550100003",
-    "provider": "gmail",
-    "language": "es"
-  }'
-```
+## Problemas comunes {#troubleshooting}
 
-`provider` acepta `whatsapp`, `messenger`, `instagram`, `telegram`, `gmail`,
-`outlook`, `imap_smtp`, `mercadolibre` o `tiktok`. `signup_mode` se usa solamente con
-WhatsApp y acepta `coexistence` o `cloud_api`. El enlace expira en un máximo de
-una hora y se consume al completar una conexión. Enviarlo desde un número de
-WhatsApp requiere una ventana de atención abierta.
-
-El evento `onboarding.completed` entra en la misma cola durable que los demás
-webhooks del cliente. Easyhook conserva el intento, aplica reintentos con
-backoff y registra cada entrega para que una respuesta temporalmente fallida no
-se pierda.
-
-### Messenger: Pages disponibles
-
-En Messenger, Easyhook enumera únicamente Pages que el usuario autorizó de
-forma específica para `pages_messaging`; no toma como suficiente que el usuario
-tenga acceso administrativo a la Page o que haya autorizado otros permisos.
-Si Meta completa el login pero no entrega un token de Page con ese permiso,
-Easyhook responde `meta_page_access_unavailable`. Repite la autorización y
-selecciona explícitamente la Page correcta dentro de Facebook Login for
-Business.
-
-## Desconectar un canal por API
-
-Obtén primero el identificador canónico con `GET /v1/senders` y usa su
-`account_id`:
-
-```bash
-curl -X DELETE https://api.easyhook.dev/v1/senders/ACCOUNT_ID \
-  -H "Authorization: Bearer $EASYHOOK_API_KEY"
-```
-
-La operación sólo puede afectar canales de la organización dueña de la API key
-y requiere `onboarding:write`; las keys existentes con `messages:write`
-conservan compatibilidad. La desconexión elimina credenciales de Easyhook,
-detiene renovaciones y webhooks administrados por Easyhook, y no borra el
-historial ya recibido. También desconecta cualquier transporte de Chatwoot
-asociado a ese remitente sin borrar su bandeja ni su historial en Chatwoot. Usa
-esta llamada únicamente después de una confirmación explícita del usuario; no
-se expone como herramienta destructiva del MCP.
-
-TikTok abre el OAuth de cuenta Business y solicita únicamente
-`message.list.read`, `message.list.send` y `message.list.manage`. La cuenta debe
-estar fuera de Estados Unidos, EEE, Suiza y Reino Unido.
+| Síntoma | Causa y solución |
+| --- | --- |
+| Meta no muestra el número | El número no es elegible para Coexistence o pertenece a otro portafolio. Revisa en WhatsApp Manager. |
+| `meta_page_access_unavailable` al conectar Messenger | En el login de Meta no se eligió la página o no se dio el permiso `pages_messaging`. Repite y marca la página. |
+| El número aparece como `reauthorization_required` | Meta revocó el acceso. Reconéctalo desde **Conectar canales**. |

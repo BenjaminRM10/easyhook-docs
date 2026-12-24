@@ -1,4 +1,40 @@
+# Permisos de llaves {#permissions}
 
+Cada llave tiene permisos por área y puede limitarse a ciertos remitentes. Se configuran en el portal, en **API**, al crear o editar la llave; editarla no cambia el secreto. Dale a cada integración solo lo que usa: una llave para leer conversaciones no necesita `messages:write`.
+
+## Permisos {#scopes}
+
+| Permiso | Permite |
+| --- | --- |
+| `messages:read` | Leer conversaciones, envíos programados y consentimiento. |
+| `messages:write` | Enviar mensajes, plantillas, Flows y correo; registrar consentimiento y contactos. |
+| `templates:read` | Listar plantillas. |
+| `templates:write` | Crear, sincronizar, revisar y borrar plantillas. |
+| `media:read` | Listar y descargar archivos, incluidos los que mandan tus clientes. |
+| `media:write` | Subir y borrar archivos de la biblioteca. |
+| `flows:read` | Listar Flows y sus respuestas; leer la configuración de consentimiento. |
+| `flows:write` | Crear, publicar y borrar Flows; activar y configurar el consentimiento. |
+| `webhooks:read` | Listar suscripciones y sus opciones. |
+| `webhooks:write` | Crear, cambiar, pausar, borrar y reenviar suscripciones. |
+| `onboarding:write` | Crear sesiones de onboarding y desconectar remitentes. |
+| `telephony:read` | Consultar números, llamadas y configuración de llamadas. |
+| `telephony:write` | Comprar números, llamar, enviar SMS y configurar llamadas. |
+
+Las llaves creadas antes de que existiera un permiso conservan su acceso anterior hasta que alguien las edite. Por ejemplo, una llave antigua con `messages:write` puede leer conversaciones de WhatsApp. Al editarla, marca todos los permisos que necesita.
+
+## Limitar una llave a ciertos remitentes {#senders}
+
+Al crear o editar la llave en **API**, en **Remitentes** pulsa **Elegir** y marca números de WhatsApp o canales. Una llave limitada:
+
+- Solo envía, lee y recibe webhooks de esos remitentes. Cualquier otro responde `403 sender_not_allowed` antes de cobrar.
+- No puede crear sesiones de onboarding.
+- Puede usar plantillas y Flows compartidos de la cuenta de WhatsApp Business, pero para cambiarlos necesita todos los números activos de esa cuenta.
+
+`GET /v1/me` muestra la restricción en `allowed_numbers` y `allowed_channel_ids`. Si las dos listas están vacías o no aparecen, la llave puede usar todos los remitentes, incluidos los que conectes después.
+
+## Si falta un permiso {#missing}
+
+La mayoría de las rutas responden `403 missing_required_scope` con `required_scopes`. Las de Telefonía responden `401 invalid_api_key_or_scope`, y onboarding y desconectar remitentes responden `401 missing_required_scope`.
 
 ## Permiso por ruta {#by-route}
 

@@ -5,7 +5,7 @@
 Este arquivo é o ponto de entrada para um agente de codificação que integra o Easyhook
 outra aplicativo. É intencionalmente concisa. Os contratos normativos são:
 
-1. [A API pública](/api-reference): endpoint de cada cliente, parâmetro de solicitação,
+1. [A API pública](/reference): endpoint de cada cliente, parâmetro de solicitação,
    resposta, erro, regra de faturamento, e exemplo.
 2. [Cliente Webhooks](/webhooks): API de assinatura, filtros,
    cabeçalhos de segurança, nomes de campos JSON normalizados, lotes de histórico e repetições.

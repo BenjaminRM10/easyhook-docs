@@ -229,6 +229,47 @@ const codes = {
     "Meta rejected the send. `meta_code` has Meta's code. Do not retry a `422`; retry a `429` (honor `retry_after_seconds`); `502` is temporary. See [Meta codes](/errors#meta).",
     "A Meta rejeitou o envio. `meta_code` traz o código da Meta. Não repita um `422`; repita um `429` (respeite `retry_after_seconds`); `502` é temporário. Veja [códigos da Meta](/errors#meta)."),
 
+
+  meta_flow_send_failed: e(422, "meta", "Meta rechazó el Flow. Igual que `meta_send_failed`: revisa `meta_code`.", "Meta rejected the Flow. Same as `meta_send_failed`: check `meta_code`.", "A Meta recusou o Flow. Igual a `meta_send_failed`: confira `meta_code`."),
+  meta_humanized_send_failed: e(422, "meta", "Meta rechazó el texto con pausa humana. Igual que `meta_send_failed`.", "Meta rejected the humanized text. Same as `meta_send_failed`.", "A Meta recusou o texto com pausa humana. Igual a `meta_send_failed`."),
+  meta_reaction_failed: e(422, "meta", "Meta rechazó la reacción. Igual que `meta_send_failed`.", "Meta rejected the reaction. Same as `meta_send_failed`.", "A Meta recusou a reação. Igual a `meta_send_failed`."),
+
+  // Remaining specific codes.
+  insufficient_api_scope: e(403, "common", "La llave no tiene el permiso de esta ruta.", "The key lacks this route's permission.", "A chave não tem a permissão desta rota."),
+  invalid_after_id: e(400, "validation", "`after_id` no es un ID de mensaje válido.", "`after_id` is not a valid message ID.", "`after_id` não é um ID de mensagem válido."),
+  invalid_template_category: e(400, "template", "`category` debe ser `UTILITY`, `MARKETING` o `AUTHENTICATION`.", "`category` must be `UTILITY`, `MARKETING` or `AUTHENTICATION`.", "`category` deve ser `UTILITY`, `MARKETING` ou `AUTHENTICATION`."),
+  invalid_onboarding_completion: e(400, "onboarding", "Los datos de Meta para completar el registro no son válidos.", "The Meta data to complete signup is invalid.", "Os dados da Meta para concluir o cadastro são inválidos."),
+  invalid_voice_consent_evidence: e(400, "consent", "`source` pasa de 80 caracteres o `captured_at` está en el futuro.", "`source` exceeds 80 characters or `captured_at` is in the future.", "`source` passa de 80 caracteres ou `captured_at` está no futuro."),
+  invalid_live_chat_key: e(401, "livechat", "La llave pública no corresponde a un widget activo.", "The public key does not match an active widget.", "A chave pública não corresponde a um widget ativo."),
+  invalid_live_chat_refresh: e(401, "livechat", "El `refresh_token` no es válido, ya se usó o venció. Crea una sesión nueva.", "The `refresh_token` is invalid, used or expired. Create a new session.", "O `refresh_token` é inválido, já usado ou vencido. Crie uma sessão nova."),
+  invalid_live_chat_identity: e(400, "livechat", "Faltan `widget_id` o `external_user_id`, o tienen un formato inválido.", "`widget_id` or `external_user_id` is missing or malformed.", "`widget_id` ou `external_user_id` faltam ou estão mal formatados."),
+  invalid_live_chat_identity_token: e(401, "livechat", "El `identity_token` no es válido o venció (dura 5 minutos).", "The `identity_token` is invalid or expired (it lasts 5 minutes).", "O `identity_token` é inválido ou venceu (dura 5 minutos)."),
+  invalid_live_chat_message: e(400, "livechat", "Falta `client_message_id`, el texto está vacío o el archivo no es válido.", "`client_message_id` is missing, the text is empty or the file is invalid.", "Falta `client_message_id`, o texto está vazio ou o arquivo é inválido."),
+  invalid_live_chat_action: e(400, "livechat", "`action`, `client_action_id`, `message_id` o `emoji` no son válidos para esa acción.", "`action`, `client_action_id`, `message_id` or `emoji` are invalid for that action.", "`action`, `client_action_id`, `message_id` ou `emoji` são inválidos para essa ação."),
+  invalid_live_chat_app_message: e(400, "livechat", "El mensaje para la conversación de la app no es válido.", "The app conversation message is invalid.", "A mensagem para a conversa do app é inválida."),
+  invalid_live_chat_app_action: e(400, "livechat", "La acción para la conversación de la app no es válida.", "The app conversation action is invalid.", "A ação para a conversa do app é inválida."),
+  invalid_live_chat_conversation: e(400, "livechat", "El ID de conversación no tiene el formato `ehconv_…`.", "The conversation ID is not in `ehconv_…` format.", "O ID da conversa não está no formato `ehconv_…`."),
+  invalid_live_chat_conversation_request: e(400, "livechat", "`kind`, `from` o `members` no son válidos (un `direct` lleva un solo miembro más).", "`kind`, `from` or `members` are invalid (a `direct` chat has exactly one other member).", "`kind`, `from` ou `members` são inválidos (um `direct` tem só mais um membro)."),
+  live_chat_message_not_found: e(404, "livechat", "El mensaje no existe en la conversación del visitante.", "The message does not exist in the visitor's conversation.", "A mensagem não existe na conversa do visitante."),
+  live_chat_app_message_not_found: e(404, "livechat", "El mensaje no existe en esa conversación.", "The message does not exist in that conversation.", "A mensagem não existe nessa conversa."),
+  turnstile_failed: e(400, "livechat", "Cloudflare Turnstile rechazó el token. Pide uno nuevo en el navegador.", "Cloudflare Turnstile rejected the token. Get a new one in the browser.", "O Cloudflare Turnstile recusou o token. Peça um novo no navegador."),
+  invalid_number_type: e(400, "telephony", "`number_type` no es válido.", "`number_type` is invalid.", "`number_type` é inválido."),
+  telecom_number_pricing_unavailable: e(409, "telephony", "No hay precio para ese número ahora. Busca de nuevo.", "There is no price for that number right now. Search again.", "Não há preço para esse número agora. Busque de novo."),
+  telecom_order_already_finalized: e(409, "telephony", "Esa orden ya terminó con la misma `Idempotency-Key`.", "That order already finished with the same `Idempotency-Key`.", "Esse pedido já terminou com a mesma `Idempotency-Key`."),
+  telecom_request_already_finalized: e(409, "telephony", "Esa operación ya se cerró con la misma `Idempotency-Key`.", "That operation already closed with the same `Idempotency-Key`.", "Essa operação já foi encerrada com a mesma `Idempotency-Key`."),
+  missing_call_id: e(400, "telephony", "Falta el ID de la llamada en la ruta.", "The call ID is missing from the path.", "Falta o ID da chamada na rota."),
+  max_duration_seconds_required: e(400, "telephony", "Falta `max_duration_seconds` (30 a 14,400).", "`max_duration_seconds` is missing (30 to 14,400).", "Falta `max_duration_seconds` (30 a 14.400)."),
+  sdp_offer_required: e(400, "telephony", "Una llamada de WhatsApp necesita `session.sdp` con la oferta WebRTC.", "A WhatsApp call needs `session.sdp` with the WebRTC offer.", "Uma chamada do WhatsApp precisa de `session.sdp` com a oferta WebRTC."),
+  webrtc_endpoint_required: e(400, "telephony", "Una llamada telefónica humana necesita `endpoint_id` de un punto WebRTC.", "A human phone call needs `endpoint_id` of a WebRTC endpoint.", "Uma chamada telefônica humana precisa de `endpoint_id` de um ponto WebRTC."),
+  unsupported_call_handler: e(400, "telephony", "`handler` debe ser `human` o `ai`, y `ai` solo funciona con `channel: \"phone\"`.", "`handler` must be `human` or `ai`, and `ai` only works with `channel: \"phone\"`.", "`handler` deve ser `human` ou `ai`, e `ai` só funciona com `channel: \"phone\"`."),
+  voice_ai_phone_channel_required: e(409, "telephony", "Las llamadas con IA solo salen por teléfono, no por WhatsApp.", "AI calls only go out by phone, not WhatsApp.", "Chamadas com IA só saem por telefone, não pelo WhatsApp."),
+  voice_ai_not_configured_for_number: e(409, "telephony", "El número no tiene agente de voz configurado.", "The number has no voice agent set up.", "O número não tem agente de voz configurado."),
+  voice_ai_endpoint_unavailable: e(409, "telephony", "El agente de voz no está disponible ahora.", "The voice agent is not available right now.", "O agente de voz não está disponível agora."),
+  whatsapp_call_create_failed: e(422, "telephony", "Meta rechazó la llamada; `meta` trae el detalle (por ejemplo, falta de permiso del contacto).", "Meta rejected the call; `meta` has the details (for example, no contact permission).", "A Meta recusou a chamada; `meta` traz o detalhe (por exemplo, falta de permissão do contato)."),
+  channel_token_not_available: e(503, "sender", "Falta la credencial del canal. Reconéctalo en el portal.", "The channel credential is missing. Reconnect it in the portal.", "Falta a credencial do canal. Reconecte no portal."),
+  whatsapp_phone_token_not_available: e(503, "sender", "Falta la credencial del número de WhatsApp. Reconéctalo en el portal.", "The WhatsApp number credential is missing. Reconnect it in the portal.", "Falta a credencial do número de WhatsApp. Reconecte no portal."),
+  instagram_page_not_available: e(503, "sender", "La cuenta de Instagram no tiene una página de Facebook utilizable. Reconéctala.", "The Instagram account has no usable Facebook page. Reconnect it.", "A conta do Instagram não tem uma página do Facebook utilizável. Reconecte."),
+
   // Channel sends.
   channel_send_failed: e(502, "channel",
     "El proveedor del canal rechazó el texto o no respondió.",
@@ -384,10 +425,177 @@ const codes = {
   call_signaling_not_available: e(409, "telephony", "Solo las llamadas salientes de WhatsApp tienen señalización.", "Only outbound WhatsApp calls have signaling.", "Só chamadas de saída do WhatsApp têm sinalização."),
 };
 
+
+// Temporary failures share one explanation. They never mean the request was malformed.
+const temporaryFailure = (status) => e(status, "temporary",
+  status === 502
+    ? "Easyhook o el proveedor no pudo completar la operación. Reintenta con espera; si se repite, comparte el `request_id` con soporte."
+    : "Ese servicio no está disponible en este momento y no se ejecutó nada. Reintenta más tarde.",
+  status === 502
+    ? "Easyhook or the provider could not finish the operation. Retry with backoff; if it repeats, share the `request_id` with support."
+    : "That service is not available right now and nothing ran. Retry later.",
+  status === 502
+    ? "O Easyhook ou o provedor não conseguiu concluir a operação. Tente de novo com espera; se repetir, compartilhe o `request_id` com o suporte."
+    : "Esse serviço não está disponível agora e nada foi executado. Tente mais tarde.");
+for (const code of [
+  "call_routing_update_failed", "channel_oauth_start_failed", "channel_onboarding_failed", "channel_onboarding_missing_channel",
+  "consent_config_get_failed", "consent_config_update_failed", "consent_record_failed", "consent_status_get_failed", "contact_upsert_failed",
+  "conversation_list_failed", "conversation_messages_list_failed", "conversation_wait_failed", "flow_list_failed", "flow_submission_list_failed",
+  "gmail_send_failed", "history_replay_create_failed", "media_asset_delete_failed", "media_asset_download_failed", "media_asset_list_failed",
+  "media_asset_upload_failed", "onboarding_session_send_failed", "outlook_send_failed", "scheduled_message_cancel_failed", "scheduled_message_get_failed",
+  "sender_health_failed", "sender_list_failed", "telecom_number_list_failed", "template_list_failed", "voice_consent_record_failed", "wallet_settlement_failed",
+  "webhook_create_failed", "webhook_delete_failed", "webhook_get_failed", "webhook_list_failed", "webhook_options_failed", "webhook_pause_failed",
+  "webhook_replay_failed", "webhook_resume_failed", "webhook_update_failed", "whatsapp_call_control_failed",
+]) codes[code] ??= temporaryFailure(502);
+for (const code of [
+  "call_lifecycle_scheduler_not_configured", "channel_onboarding_not_configured", "consent_status_not_configured", "customer_hook_store_not_configured",
+  "gmail_oauth_not_configured", "history_replay_not_configured", "live_chat_app_unavailable", "live_chat_identity_signing_not_configured",
+  "live_chat_media_unavailable", "live_chat_security_not_configured", "live_chat_unavailable", "media_asset_signing_not_available",
+  "media_library_not_configured", "meta_app_not_configured", "outlook_oauth_not_configured", "phone_credential_store_not_configured",
+  "secret_read_not_configured", "telecom_pricing_temporarily_unavailable", "telnyx_webrtc_authorization_not_configured", "template_delete_not_configured",
+  "template_idempotency_not_configured", "template_idempotency_unavailable", "voice_provider_not_configured", "webhook_replay_not_configured",
+  "whatsapp_calling_not_configured", "whatsapp_disconnect_not_configured", "whatsapp_store_not_configured",
+]) codes[code] ??= temporaryFailure(503);
+
+const groupTitles = {
+  common: t("Comunes a todas las rutas", "Common to every route", "Comuns a todas as rotas"),
+  sender: t("Remitente y destinatario", "Sender and recipient", "Remetente e destinatário"),
+  window: t("Ventana de 24 horas", "24-hour window", "Janela de 24 horas"),
+  validation: t("Validación de campos", "Field validation", "Validação de campos"),
+  media: t("Contenido y archivos", "Content and files", "Conteúdo e arquivos"),
+  template: t("Plantillas y Flows", "Templates and Flows", "Modelos e Flows"),
+  consent: t("Consentimiento", "Consent", "Consentimento"),
+  idempotency: t("Idempotencia", "Idempotency", "Idempotência"),
+  schedule: t("Envíos programados", "Scheduled messages", "Envios agendados"),
+  meta: t("Rechazos de Meta", "Meta rejections", "Recusas da Meta"),
+  channel: t("Otros canales", "Other channels", "Outros canais"),
+  email: t("Correo", "Email", "E-mail"),
+  webhook: t("Webhooks", "Webhooks", "Webhooks"),
+  onboarding: t("Onboarding", "Onboarding", "Onboarding"),
+  livechat: t("Live Chat", "Live Chat", "Live Chat"),
+  telephony: t("Telefonía", "Telephony", "Telefonia"),
+  temporary: t("Fallos temporales", "Temporary failures", "Falhas temporárias"),
+};
+
+// Meta Cloud API codes seen most often in meta_code and in status.failed events.
+const meta = [
+  [130429, t("Pasaste el límite de envíos por segundo del número. Reintenta con espera.", "You exceeded the number's messages-per-second limit. Retry with backoff.", "Você passou o limite de envios por segundo do número. Tente de novo com espera."), true],
+  [131048, t("Meta limitó el número por reportes de spam. Baja el volumen y revisa la calidad.", "Meta limited the number for spam reports. Lower the volume and check quality.", "A Meta limitou o número por denúncias de spam. Reduza o volume e veja a qualidade."), true],
+  [131056, t("Demasiados mensajes seguidos al mismo contacto. Espera antes de seguir.", "Too many messages in a row to the same contact. Wait before continuing.", "Mensagens demais seguidas para o mesmo contato. Espere antes de continuar."), true],
+  [131026, t("No se pudo entregar: el número no tiene WhatsApp, no aceptó los términos o usa una versión vieja.", "Undeliverable: the number has no WhatsApp, has not accepted the terms or runs an old version.", "Não entregue: o número não tem WhatsApp, não aceitou os termos ou usa uma versão antiga."), false],
+  [131047, t("Pasaron más de 24 horas desde el último mensaje del cliente. Usa una plantilla.", "More than 24 hours since the customer's last message. Use a template.", "Passaram mais de 24 horas desde a última mensagem do cliente. Use um modelo."), false],
+  [131049, t("Meta no entregó el marketing para cuidar la experiencia del usuario. No reintentes de inmediato.", "Meta withheld the marketing message to protect user experience. Do not retry right away.", "A Meta não entregou o marketing para proteger a experiência do usuário. Não repita de imediato."), false],
+  [131050, t("El usuario dejó de recibir marketing de tu negocio.", "The user stopped marketing messages from your business.", "O usuário deixou de receber marketing do seu negócio."), false],
+  [131051, t("Tipo de mensaje no admitido.", "Unsupported message type.", "Tipo de mensagem não aceito."), false],
+  [131052, t("Meta no pudo descargar el archivo que mandó el cliente.", "Meta could not download the file the customer sent.", "A Meta não conseguiu baixar o arquivo que o cliente enviou."), false],
+  [131053, t("Meta no pudo descargar tu archivo. Revisa que el enlace sea público y el formato válido.", "Meta could not download your file. Check that the link is public and the format valid.", "A Meta não conseguiu baixar seu arquivo. Confira se o link é público e o formato válido."), false],
+  [131037, t("El número no tiene nombre visible aprobado.", "The number has no approved display name.", "O número não tem nome de exibição aprovado."), false],
+  [131042, t("Problema de pago en la cuenta de Meta. Agrega un método de pago en WhatsApp Manager.", "Payment problem on the Meta account. Add a payment method in WhatsApp Manager.", "Problema de pagamento na conta da Meta. Adicione um meio de pagamento no WhatsApp Manager."), false],
+  [131031, t("Meta bloqueó la cuenta por incumplir políticas.", "Meta locked the account for policy violations.", "A Meta bloqueou a conta por violar políticas."), false],
+  [131008, t("Falta un parámetro obligatorio.", "A required parameter is missing.", "Falta um parâmetro obrigatório."), false],
+  [131009, t("Un parámetro tiene un valor inválido.", "A parameter has an invalid value.", "Um parâmetro tem um valor inválido."), false],
+  [132000, t("El número de variables no coincide con la plantilla.", "The number of variables does not match the template.", "O número de variáveis não corresponde ao modelo."), false],
+  [132001, t("La plantilla no existe en ese idioma.", "The template does not exist in that language.", "O modelo não existe nesse idioma."), false],
+  [132005, t("Una variable hace que el texto pase del límite.", "A variable makes the text exceed the limit.", "Uma variável faz o texto passar do limite."), false],
+  [132007, t("El contenido viola las políticas de formato de Meta.", "The content violates Meta's formatting policy.", "O conteúdo viola a política de formato da Meta."), false],
+  [132012, t("Una variable no tiene el formato esperado (por ejemplo, texto donde va imagen).", "A variable has the wrong format (for example, text where an image goes).", "Uma variável está no formato errado (por exemplo, texto onde vai imagem)."), false],
+  [132015, t("Meta pausó la plantilla por baja calidad.", "Meta paused the template for low quality.", "A Meta pausou o modelo por baixa qualidade."), false],
+  [132016, t("Meta desactivó la plantilla.", "Meta disabled the template.", "A Meta desativou o modelo."), false],
+  [133010, t("El número no está registrado en Cloud API. Termina el registro en el portal.", "The number is not registered on Cloud API. Finish registration in the portal.", "O número não está registrado na Cloud API. Conclua o registro no portal."), false],
+  [368, t("Meta bloqueó temporalmente la cuenta por incumplir políticas.", "Meta temporarily blocked the account for policy violations.", "A Meta bloqueou temporariamente a conta por violar políticas."), false],
+  [190, t("El acceso a Meta venció o se revocó. Reconecta el número.", "Meta access expired or was revoked. Reconnect the number.", "O acesso à Meta venceu ou foi revogado. Reconecte o número."), false],
+  [10, t("Falta un permiso en la conexión con Meta. Reconecta el número.", "The Meta connection lacks a permission. Reconnect the number.", "Falta uma permissão na conexão com a Meta. Reconecte o número."), false],
+];
+
+const page = {
+  title: t("Errores", "Errors", "Erros"),
+  intro: t(
+    "Cuando algo falla, la API responde un código HTTP `4xx` o `5xx` y un JSON con `error`. El código de `error` no cambia entre versiones: úsalo en tu código, no el texto de `message`. Esta página lista todos los códigos que devuelven las rutas públicas.",
+    "When something fails, the API answers an HTTP `4xx` or `5xx` and a JSON body with `error`. The `error` code is stable across versions: branch on it, not on the `message` text. This page lists every code the public routes return.",
+    "Quando algo falha, a API responde um HTTP `4xx` ou `5xx` e um JSON com `error`. O código de `error` não muda entre versões: use-o no seu código, não o texto de `message`. Esta página lista todos os códigos que as rotas públicas devolvem.",
+  ),
+  formatTitle: t("Formato", "Format", "Formato"),
+  format: t(
+    "Los campos que pueden venir, además de `error`:",
+    "Fields that may come along with `error`:",
+    "Campos que podem vir além de `error`:",
+  ),
+  fields: [
+    ["message", t("Explicación para personas. Puede cambiar.", "Human explanation. It may change.", "Explicação para pessoas. Pode mudar.")],
+    ["retryable", t("`true` si reintentar puede funcionar. Si es `false`, corrige antes.", "`true` if retrying may work. If `false`, fix the cause first.", "`true` se repetir pode funcionar. Se `false`, corrija antes.")],
+    ["delivery_state", t("`not_sent`: no salió nada. `unknown`: pudo salir; revisa antes de reenviar.", "`not_sent`: nothing went out. `unknown`: it may have; check before resending.", "`not_sent`: nada saiu. `unknown`: pode ter saído; confira antes de reenviar.")],
+    ["fallback_allowed", t("En programados: `true` si es seguro mandar una plantilla en su lugar.", "Scheduled sends: `true` if sending a template instead is safe.", "Em agendados: `true` se é seguro mandar um modelo no lugar.")],
+    ["hint", t("Qué hacer para corregirlo.", "What to do to fix it.", "O que fazer para corrigir.")],
+    ["required_scopes", t("Permisos que le faltan a la llave.", "Permissions the key is missing.", "Permissões que faltam na chave.")],
+    ["meta_code", t("Código numérico de Meta cuando Meta rechazó la operación.", "Meta's numeric code when Meta rejected the operation.", "Código numérico da Meta quando ela recusou a operação.")],
+    ["request_id", t("ID de la petición en errores `5xx`. Compártelo con soporte.", "Request ID on `5xx` errors. Share it with support.", "ID da requisição em erros `5xx`. Compartilhe com o suporte.")],
+  ],
+  example: { error: "meta_send_failed", meta_code: 131026, retryable: false, delivery_state: "not_sent", meta: { status: 400, code: 131026, message: "Message undeliverable" } },
+  retryTitle: t("Cuándo reintentar", "When to retry", "Quando repetir"),
+  retry: t(
+    "Reintenta `429` y `5xx` con espera creciente y el mismo `Idempotency-Key`; si viene `retry_after_seconds` o `Retry-After`, espera eso. No reintentes `400`, `401`, `403`, `404`, `409` ni `422` sin cambiar algo: van a fallar igual.",
+    "Retry `429` and `5xx` with growing backoff and the same `Idempotency-Key`; if `retry_after_seconds` or `Retry-After` is present, wait that long. Do not retry `400`, `401`, `403`, `404`, `409` or `422` without changing something: they will fail again.",
+    "Repita `429` e `5xx` com espera crescente e o mesmo `Idempotency-Key`; se vier `retry_after_seconds` ou `Retry-After`, espere isso. Não repita `400`, `401`, `403`, `404`, `409` nem `422` sem mudar algo: vão falhar de novo.",
+  ),
+  commonTitle: t("Errores comunes", "Common errors", "Erros comuns"),
+  common: t("Cualquier ruta con llave puede responder estos.", "Any keyed route can return these.", "Qualquer rota com chave pode responder estes."),
+  catalogTitle: t("Todos los códigos", "All codes", "Todos os códigos"),
+  metaTitle: t("Códigos de Meta", "Meta codes", "Códigos da Meta"),
+  meta: t(
+    "Si Meta rechaza un envío, la API responde `meta_send_failed` (o `meta_flow_send_failed`, `meta_reaction_failed`) con el código de Meta en `meta_code`. `422` es un rechazo definitivo, `429` un límite de velocidad que sí se reintenta y `502` un fallo temporal de Meta. Los mismos códigos llegan en el evento `status.failed` cuando el mensaje falla después de enviarse. Estos son los más comunes; la lista completa está en la [documentación de Meta](https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes).",
+    "If Meta rejects a send, the API answers `meta_send_failed` (or `meta_flow_send_failed`, `meta_reaction_failed`) with Meta's code in `meta_code`. `422` is a final rejection, `429` a rate limit you can retry, and `502` a temporary Meta failure. The same codes arrive in the `status.failed` event when a message fails after sending. These are the most common; the full list is in [Meta's documentation](https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes).",
+    "Se a Meta recusar um envio, a API responde `meta_send_failed` (ou `meta_flow_send_failed`, `meta_reaction_failed`) com o código da Meta em `meta_code`. `422` é uma recusa definitiva, `429` um limite de velocidade que pode ser repetido e `502` uma falha temporária da Meta. Os mesmos códigos chegam no evento `status.failed` quando a mensagem falha depois de enviada. Estes são os mais comuns; a lista completa está na [documentação da Meta](https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes).",
+  ),
+  retryable: t("Reintentar", "Retry", "Repetir"),
+  yes: t("sí, con espera", "yes, with backoff", "sim, com espera"),
+  no: t("no", "no", "não"),
+};
+
 export default {
-  common: ["invalid_api_key", "missing_required_scope", "sender_not_allowed", "invalid_json", "missing_required_fields", "tenant_id_not_allowed", "insufficient_balance", "wallet_charge_failed", "internal_error"],
+  common: ["invalid_api_key", "missing_required_scope", "insufficient_api_scope", "sender_not_allowed", "invalid_json", "missing_required_fields", "tenant_id_not_allowed", "insufficient_balance", "wallet_charge_failed", "internal_error"],
   codes,
+  groupTitles,
+  meta,
+  page,
   permissionsPage: {
-    intro: t("", "", ""),
+    scopes: [
+      ["messages:read", t("Leer conversaciones, envíos programados y consentimiento.", "Read conversations, scheduled messages and consent.", "Ler conversas, envios agendados e consentimento.")],
+      ["messages:write", t("Enviar mensajes, plantillas, Flows y correo; registrar consentimiento y contactos.", "Send messages, templates, Flows and email; record consent and contacts.", "Enviar mensagens, modelos, Flows e e-mail; registrar consentimento e contatos.")],
+      ["templates:read", t("Listar plantillas.", "List templates.", "Listar modelos.")],
+      ["templates:write", t("Crear, sincronizar, revisar y borrar plantillas.", "Create, sync, check and delete templates.", "Criar, sincronizar, revisar e apagar modelos.")],
+      ["media:read", t("Listar y descargar archivos, incluidos los que mandan tus clientes.", "List and download files, including those your customers send.", "Listar e baixar arquivos, incluindo os que seus clientes enviam.")],
+      ["media:write", t("Subir y borrar archivos de la biblioteca.", "Upload and delete library files.", "Enviar e apagar arquivos da biblioteca.")],
+      ["flows:read", t("Listar Flows y sus respuestas; leer la configuración de consentimiento.", "List Flows and their answers; read the consent configuration.", "Listar Flows e respostas; ler a configuração de consentimento.")],
+      ["flows:write", t("Crear, publicar y borrar Flows; activar y configurar el consentimiento.", "Create, publish and delete Flows; enable and configure consent.", "Criar, publicar e apagar Flows; ativar e configurar o consentimento.")],
+      ["webhooks:read", t("Listar suscripciones y sus opciones.", "List subscriptions and their options.", "Listar assinaturas e opções.")],
+      ["webhooks:write", t("Crear, cambiar, pausar, borrar y reenviar suscripciones.", "Create, change, pause, delete and replay subscriptions.", "Criar, alterar, pausar, apagar e reenviar assinaturas.")],
+      ["onboarding:write", t("Crear sesiones de onboarding y desconectar remitentes.", "Create onboarding sessions and disconnect senders.", "Criar sessões de onboarding e desconectar remetentes.")],
+      ["telephony:read", t("Consultar números, llamadas y configuración de llamadas.", "Read numbers, calls and calling settings.", "Consultar números, chamadas e configuração de chamadas.")],
+      ["telephony:write", t("Comprar números, llamar, enviar SMS y configurar llamadas.", "Buy numbers, call, send SMS and configure calling.", "Comprar números, ligar, enviar SMS e configurar chamadas.")],
+    ],
+    scopesTitle: t("Permisos", "Permissions", "Permissões"),
+    legacy: t(
+      "Las llaves creadas antes de que existiera un permiso conservan su acceso anterior hasta que alguien las edite. Por ejemplo, una llave antigua con `messages:write` puede leer conversaciones de WhatsApp. Al editarla, marca todos los permisos que necesita.",
+      "Keys created before a permission existed keep their previous access until someone edits them. For example, an older key with `messages:write` can read WhatsApp conversations. When editing, select every permission it needs.",
+      "Chaves criadas antes de uma permissão existir mantêm o acesso anterior até alguém editá-las. Por exemplo, uma chave antiga com `messages:write` pode ler conversas do WhatsApp. Ao editar, marque todas as permissões necessárias.",
+    ),
+    sendersTitle: t("Limitar una llave a ciertos remitentes", "Limit a key to some senders", "Limitar uma chave a alguns remetentes"),
+    senders: t(
+      "Al crear o editar la llave en **API**, en **Remitentes** pulsa **Elegir** y marca números de WhatsApp o canales. Una llave limitada:\n\n- Solo envía, lee y recibe webhooks de esos remitentes. Cualquier otro responde `403 sender_not_allowed` antes de cobrar.\n- No puede crear sesiones de onboarding.\n- Puede usar plantillas y Flows compartidos de la cuenta de WhatsApp Business, pero para cambiarlos necesita todos los números activos de esa cuenta.\n\n`GET /v1/me` muestra la restricción en `allowed_numbers` y `allowed_channel_ids`. Si las dos listas están vacías o no aparecen, la llave puede usar todos los remitentes, incluidos los que conectes después.",
+      "When creating or editing the key under **API**, click **Select** in **Senders** and check WhatsApp numbers or channels. A limited key:\n\n- Only sends, reads and receives webhooks for those senders. Anything else answers `403 sender_not_allowed` before charging.\n- Cannot create onboarding sessions.\n- Can use the WhatsApp Business account's shared templates and Flows, but changing them requires every active number of that account.\n\n`GET /v1/me` shows the restriction in `allowed_numbers` and `allowed_channel_ids`. If both lists are empty or absent, the key can use every sender, including ones you connect later.",
+      "Ao criar ou editar a chave em **API**, em **Remetentes** clique em **Escolher** e marque números de WhatsApp ou canais. Uma chave limitada:\n\n- Só envia, lê e recebe webhooks desses remetentes. Qualquer outro responde `403 sender_not_allowed` antes de cobrar.\n- Não pode criar sessões de onboarding.\n- Pode usar modelos e Flows compartilhados da conta do WhatsApp Business, mas para alterá-los precisa de todos os números ativos dessa conta.\n\n`GET /v1/me` mostra a restrição em `allowed_numbers` e `allowed_channel_ids`. Se as duas listas estiverem vazias ou ausentes, a chave pode usar todos os remetentes, incluindo os que você conectar depois.",
+    ),
+    missingTitle: t("Si falta un permiso", "When a permission is missing", "Quando falta uma permissão"),
+    missing: t(
+      "La mayoría de las rutas responden `403 missing_required_scope` con `required_scopes`. Las de Telefonía responden `401 invalid_api_key_or_scope`, y onboarding y desconectar remitentes responden `401 missing_required_scope`.",
+      "Most routes answer `403 missing_required_scope` with `required_scopes`. Telephony routes answer `401 invalid_api_key_or_scope`, and onboarding and sender disconnection answer `401 missing_required_scope`.",
+      "A maioria das rotas responde `403 missing_required_scope` com `required_scopes`. As de Telefonia respondem `401 invalid_api_key_or_scope`, e onboarding e desconectar remetentes respondem `401 missing_required_scope`.",
+    ),
+    title: t("Permisos de llaves", "Key permissions", "Permissões de chaves"),
+    intro: t(
+      "Cada llave tiene permisos por área y puede limitarse a ciertos remitentes. Se configuran en el portal, en **API**, al crear o editar la llave; editarla no cambia el secreto. Dale a cada integración solo lo que usa: una llave para leer conversaciones no necesita `messages:write`.",
+      "Each key has per-area permissions and can be limited to some senders. Set them in the portal under **API** when creating or editing the key; editing does not change the secret. Give each integration only what it uses: a key that reads conversations does not need `messages:write`.",
+      "Cada chave tem permissões por área e pode ser limitada a alguns remetentes. Configure no portal, em **API**, ao criar ou editar a chave; editar não muda o segredo. Dê a cada integração só o que ela usa: uma chave que lê conversas não precisa de `messages:write`.",
+    ),
   },
 };

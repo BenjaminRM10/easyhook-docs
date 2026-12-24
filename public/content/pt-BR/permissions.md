@@ -1,4 +1,40 @@
+# Permissões de chaves {#permissions}
 
+Cada chave tem permissões por área e pode ser limitada a alguns remetentes. Configure no portal, em **API**, ao criar ou editar a chave; editar não muda o segredo. Dê a cada integração só o que ela usa: uma chave que lê conversas não precisa de `messages:write`.
+
+## Permissões {#scopes}
+
+| Permissão | Permite |
+| --- | --- |
+| `messages:read` | Ler conversas, envios agendados e consentimento. |
+| `messages:write` | Enviar mensagens, modelos, Flows e e-mail; registrar consentimento e contatos. |
+| `templates:read` | Listar modelos. |
+| `templates:write` | Criar, sincronizar, revisar e apagar modelos. |
+| `media:read` | Listar e baixar arquivos, incluindo os que seus clientes enviam. |
+| `media:write` | Enviar e apagar arquivos da biblioteca. |
+| `flows:read` | Listar Flows e respostas; ler a configuração de consentimento. |
+| `flows:write` | Criar, publicar e apagar Flows; ativar e configurar o consentimento. |
+| `webhooks:read` | Listar assinaturas e opções. |
+| `webhooks:write` | Criar, alterar, pausar, apagar e reenviar assinaturas. |
+| `onboarding:write` | Criar sessões de onboarding e desconectar remetentes. |
+| `telephony:read` | Consultar números, chamadas e configuração de chamadas. |
+| `telephony:write` | Comprar números, ligar, enviar SMS e configurar chamadas. |
+
+Chaves criadas antes de uma permissão existir mantêm o acesso anterior até alguém editá-las. Por exemplo, uma chave antiga com `messages:write` pode ler conversas do WhatsApp. Ao editar, marque todas as permissões necessárias.
+
+## Limitar uma chave a alguns remetentes {#senders}
+
+Ao criar ou editar a chave em **API**, em **Remetentes** clique em **Escolher** e marque números de WhatsApp ou canais. Uma chave limitada:
+
+- Só envia, lê e recebe webhooks desses remetentes. Qualquer outro responde `403 sender_not_allowed` antes de cobrar.
+- Não pode criar sessões de onboarding.
+- Pode usar modelos e Flows compartilhados da conta do WhatsApp Business, mas para alterá-los precisa de todos os números ativos dessa conta.
+
+`GET /v1/me` mostra a restrição em `allowed_numbers` e `allowed_channel_ids`. Se as duas listas estiverem vazias ou ausentes, a chave pode usar todos os remetentes, incluindo os que você conectar depois.
+
+## Quando falta uma permissão {#missing}
+
+A maioria das rotas responde `403 missing_required_scope` com `required_scopes`. As de Telefonia respondem `401 invalid_api_key_or_scope`, e onboarding e desconectar remetentes respondem `401 missing_required_scope`.
 
 ## Permissão por rota {#by-route}
 

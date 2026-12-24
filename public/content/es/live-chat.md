@@ -33,7 +33,7 @@ bootstrap anónimo.
 Los mensajes y acciones durables consumen wallet con idempotencia. Las lecturas,
 estado y polling no se cobran, por lo que un reconnect o refresh no duplica
 cargos. Consulta los payloads y errores exactos en la
-[referencia completa de la API](/api-reference#easyhook-live-chat).
+[referencia completa de la API](/reference/live-chat).
 
 ## Idioma del widget
 

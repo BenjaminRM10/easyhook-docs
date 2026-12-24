@@ -110,7 +110,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/text \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "@mi_easyhook_bot",
+    "from": "@tienda_ejemplo_bot",
     "to": "123456789",
     "body": "Olá da Easyhook"
   }'
@@ -173,7 +173,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
 Para responder em uma thread existente, envie `reply_to_message_id` com o
 `message.id` da mensagem recebida. Easyhook resolve o tópico e os cabeçalhos
 do Gmail automaticamente. Verifique todos os campos e exemplos em
-[Referência completa](/api-reference#email-gmail-outlook-and-imapsmtp).
+[Referência completa](/reference/email).
 
 Na Inbox, o ícone do filtro aparece ao selecionar uma conta de E-mail.
 O Gmail permite filtrar por categorias, não lidas, com estrela e importantes;

@@ -24,7 +24,7 @@ Open **Connect** and choose the appropriate mode:
 Easyhook shows a visual comparison before opening Meta. Read the full warning:
 Coexistence ends with a QR scan and keeps the app working; Cloud API operates
 the number directly, and migrating an existing number stops it from working in
-WhatsApp apps. See the [complete guide](/onboarding).
+WhatsApp apps. See the [complete guide](/guides/connect-whatsapp).
 
 ## 3. Create an API key
 
@@ -54,6 +54,6 @@ Trigger** node in n8n. Webhook deliveries are free and use HMAC signatures.
 ## Next step
 
 - [Telegram, Gmail, Outlook or other mail](/channels).
-- See the [full API reference](/api-reference).
+- See the [full API reference](/reference).
 - Check the [standard webhooks contract](/webhooks).
-- Install the [n8n](/n8n), [Chatwoot](/chatwoot), or [MCP for agents](/ai-agents) integration.
+- Install the [n8n](/n8n), [Chatwoot](/chatwoot), or [MCP for agents](/mcp) integration.

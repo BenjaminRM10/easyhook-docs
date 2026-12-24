@@ -34,7 +34,7 @@ fluxo de inicialização anônimo.
 Mensagens e ações persistentes consomem o saldo da carteira com idempotência.
 Leituras, consultas de estado e polling são grátis; portanto, reconectar ou
 atualizar não duplica cobranças. Consulte os payloads e erros exatos na
-[referência completa da API](/api-reference#easyhook-live-chat).
+[referência completa da API](/reference/live-chat).
 
 ## Idioma do widget
 

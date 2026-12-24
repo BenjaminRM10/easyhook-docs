@@ -110,7 +110,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/text \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "@mi_easyhook_bot",
+    "from": "@tienda_ejemplo_bot",
     "to": "123456789",
     "body": "Hello from Easyhook"
   }'
@@ -173,7 +173,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
 To reply in an existing thread, send `reply_to_message_id` with the incoming
 message's `message.id`. Easyhook resolves the Gmail thread and headers
 automatically. See every field and example in the
-[Full reference](/api-reference#email-gmail-outlook-and-imapsmtp).
+[Full reference](/reference/email).
 
 In the Inbox, the filter icon appears when selecting a mail account.
 Gmail supports category, unread, starred, and important filters; Outlook
