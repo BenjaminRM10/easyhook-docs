@@ -1,10 +1,10 @@
-# Mailboxes {#mailboxes}
+# mailboxes {#mailboxes}
 
-Conecta Gmail, Outlook o cualquier buzón IMAP/SMTP y úsalo como un canal más: los correos llegan al Inbox y a tus webhooks, y envías, respondes y reenvías con la API. Las tres opciones usan exactamente las mismas rutas, así que puedes cambiar de proveedor sin tocar tu código.
+Connect Gmail, Outlook or any IMAP/SMTP mailbox and use it as another channel: emails reach the Inbox and your webhooks, and you send, reply and forward with the API. All three options use exactly the same routes, so you can change providers without touching your code.
 
-El correo no tiene ventana de 24 horas: puedes escribir cuando quieras, dentro de los límites de tu proveedor.
+Email does not have a 24-hour window: you can write whenever you want, within the limits of your provider.
 
-## 1. Conecta el buzón {#connect}
+## 1. Connect the mailbox {#connect}
 
 | Proveedor | En el portal | Qué necesitas |
 | --- | --- | --- |
@@ -12,11 +12,11 @@ El correo no tiene ventana de 24 horas: puedes escribir cuando quieras, dentro d
 | Outlook | **Conectar canales > Outlook** | Iniciar sesión en Microsoft. |
 | Otro | **Conectar canales > Otro correo (IMAP/SMTP)** | Servidores IMAP y SMTP, puertos, usuario y contraseña de aplicación. |
 
-Con IMAP/SMTP, Easyhook prueba las dos conexiones antes de guardar y exige TLS o STARTTLS. Recibe solo correos que lleguen después de conectar, revisando cada minuto; no importa el buzón anterior. Si tu proveedor ofrece contraseñas de aplicación, usa una en vez de tu contraseña principal.
+With IMAP/SMTP, Easyhook tests both connections before saving and requires TLS or STARTTLS. Receive only emails that arrive after connecting, checking every minute; it doesn't matter the previous mailbox. If your provider offers application passwords, use one instead of your main password.
 
 Al terminar, la dirección aparece en `GET /v1/senders`. Esa dirección es tu `from`.
 
-## 2. Envía un correo {#send}
+## 2. Send an email {#send}
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/email \
@@ -33,7 +33,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
 
 Si mandas `body` y `html`, el correo lleva las dos versiones. Para adjuntar archivos (hasta 10 y 20 MB en total) agrega `attachments` con `filename`, `content_type` y `content_base64`.
 
-## 3. Recibe correos {#receive}
+## 3. Receive emails {#receive}
 
 Suscribe un webhook a `message.*` con `providers: ["gmail"]` (u `outlook`, `imap_smtp`). Cada correo llega así:
 
@@ -57,7 +57,7 @@ Suscribe un webhook a `message.*` con `providers: ["gmail"]` (u `outlook`, `imap
 
 `html` viene del remitente: trátalo como no confiable y sanitízalo antes de mostrarlo. Los adjuntos traen `media_asset_id` para [descargarlos](/reference/media#download-media) con una llave que tenga `media:read`.
 
-## 4. Responde en el mismo hilo {#reply}
+## 4. Reply in the same thread {#reply}
 
 Usa la misma ruta de envío con `reply_to_message_id`, el `message.id` del correo que llegó. Easyhook pone el asunto, el hilo y los encabezados correctos:
 
@@ -74,7 +74,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
   }'
 ```
 
-## Más operaciones {#more}
+## More operations {#more}
 
 | Qué quieres hacer | Ruta |
 | --- | --- |
@@ -84,8 +84,8 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
 | Enviar ese borrador | [`POST /v1/email/drafts/{draft_id}/send`](/reference/email#send-draft) |
 | Leer el historial de un cliente | [`GET /v1/conversations/{contact}/messages`](/reference/conversations#list-messages) con el correo codificado (`cliente%40example.com`) |
 
-Las acciones y los borradores ocurren en el buzón real: un correo archivado por API también aparece archivado en Gmail.
+Actions and drafts occur in the actual mailbox: a mail archived by API also appears archived in Gmail.
 
-## Agentes de IA y correo {#agents}
+## AI and mail agents {#agents}
 
 Un agente puede leer y contestar correo con el [servidor MCP](/mcp) (`list_conversations`, `get_recent_messages`, `send_email`). Si quieres que una persona apruebe cada respuesta, haz que el agente cree borradores en vez de enviar.

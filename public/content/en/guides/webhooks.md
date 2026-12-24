@@ -2,11 +2,11 @@
 
 Cuando un cliente te escribe, Easyhook manda un evento a tu servidor con un `POST`. El formato es el mismo en todos los canales. Esta guía crea la suscripción, verifica la firma y responde bien.
 
-## 1. Prepara una URL {#url}
+## 1. Prepare a URL {#url}
 
 Necesitas una URL HTTPS pública que acepte `POST` con JSON. Para probar sin servidor, usa una URL temporal de un servicio como webhook.site; para desarrollo local, un túnel como `cloudflared` o `ngrok`.
 
-## 2. Crea la suscripción {#create}
+## 2. Create the subscription {#create}
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/webhooks \
@@ -34,9 +34,9 @@ La respuesta trae `secret` **una sola vez**. Guárdalo en una variable de entorn
 - `events` filtra: `message.*` son los mensajes que llegan y `status.*` las confirmaciones de entrega y lectura. La lista está en [Eventos de webhook](/webhooks#filters).
 - `scope` limita a un número (`{ "type": "phone", "from": "15550100002" }`), a una cuenta de WhatsApp Business (`waba`) o a un canal (`channel`).
 
-También puedes crearla en el portal, en **Webhooks**.
+You can also create it in the portal, in **Webhooks**.
 
-## 3. Verifica la firma {#verify}
+## 3. Verify the signature {#verify}
 
 Cada entrega trae `X-Easyhook-Signature: sha256=<hex>`: es el HMAC-SHA256 del cuerpo exacto que recibiste, con tu `secret`. Calcúlalo sobre los bytes crudos, antes de convertirlos a JSON.
 
@@ -90,9 +90,9 @@ def easyhook():
     return "", 200
 ```
 
-## 4. Lee el evento {#event}
+## 4. Read the event {#event}
 
-Un mensaje de texto de WhatsApp llega así:
+A WhatsApp text message arrives like this:
 
 ```json
 {
@@ -112,23 +112,23 @@ Un mensaje de texto de WhatsApp llega así:
 
 Para contestar, usa `account.id` (o el número) como `from` y `contact.id` como `to` en [Enviar un texto](/reference/messages#send-text). Los demás tipos de mensaje y eventos están en [Eventos de webhook](/webhooks).
 
-## 5. Responde rápido {#respond}
+## 5. Respond quickly {#respond}
 
 - Responde `2xx` en menos de 10 segundos. Guarda el evento y procésalo después; no llames a otros servicios antes de responder.
 - Cualquier otra respuesta, o ninguna, cuenta como fallo. Easyhook reintenta hasta cinco veces con espera creciente y respeta `Retry-After`.
-- Easyhook no sigue redirecciones: la URL debe responder directamente.
+- Easyhook does not follow redirects: the URL must respond directly.
 - La misma entrega puede llegar dos veces. Usa `id` del evento (o el encabezado `X-Easyhook-Delivery`) para descartar duplicados.
 - Si tu URL responde `404` o `410` muchas veces seguidas, Easyhook pausa la suscripción y te avisa por correo. Reanúdala con [`POST /v1/webhooks/{id}/resume`](/reference/webhooks#resume-webhook).
 
-Recibir eventos y entregarlos no tiene costo.
+Receiving events and delivering them is free of charge.
 
-## Recuperar eventos perdidos {#recover}
+## Recover lost events {#recover}
 
 - Las entregas que fallaron se reintentan con [`POST /v1/webhooks/{id}/replay`](/reference/webhooks#replay-webhook). Conservan su `id`.
-- Para cargar el historial importado de la app de WhatsApp Business en un sistema nuevo, usa [Reenviar el historial](/reference/webhooks#start-history-replay).
+- To upload imported WhatsApp Business app history to a new system, use [Resend history](/reference/webhooks#start-history-replay).
 - Para pausar sin borrar la suscripción, usa [`POST /v1/webhooks/{id}/pause`](/reference/webhooks#pause-webhook).
 
-## Otras formas de autenticar {#auth-types}
+## Other ways to authenticate {#auth-types}
 
 Si tu servidor no puede verificar HMAC, crea la suscripción con `auth_type`:
 

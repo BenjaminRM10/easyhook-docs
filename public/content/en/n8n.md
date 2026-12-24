@@ -4,46 +4,46 @@ El paquete `n8n-nodes-easyhook` agrega tres nodos a n8n: **Easyhook** para envia
 
 > **Versión.** Esta página describe `n8n-nodes-easyhook` 0.3.0. Los flujos guardados con versiones anteriores siguen funcionando.
 
-## Instalar {#install}
+## Install {#install}
 
-En n8n abre **Settings > Community Nodes**, elige **Install** y escribe:
+In n8n open **Settings > Community Nodes**, choose **Install** and write:
 
 ```text
 n8n-nodes-easyhook
 ```
 
-En n8n autoalojado también puedes instalarlo con npm en la carpeta de nodos personalizados.
+On self-hosted n8n you can also install it with npm in the custom nodes folder.
 
-## Credencial {#credentials}
+## Credential {#credentials}
 
 Crea una credencial **Easyhook API** con tu llave `eh_live_...`. n8n la prueba con `GET /v1/me`, así que no necesitas elegir un número para validarla. Usa una llave con solo los permisos que tus flujos necesitan ([Permisos de llaves](/permissions)).
 
-## Recibir eventos {#trigger}
+## Receive events {#trigger}
 
-1. Agrega **Easyhook Trigger** como primer nodo y elige la credencial.
-2. Elige el proveedor (WhatsApp, Gmail…). El nodo carga solo los eventos y alcances compatibles.
-3. Elige el alcance: toda la organización, una cuenta de WhatsApp Business, un número o un canal.
-4. Activa el flujo.
+1. Add **Easyhook Trigger** as the first node and choose the credential.
+2. Choose the provider (WhatsApp, Gmail...). The node loads only supported events and scopes.
+3. Choose the scope: the entire organization, a WhatsApp Business account, a number or a channel.
+4. Activate the flow.
 
-Al activarlo, n8n crea la suscripción en Easyhook y guarda el secreto HMAC; al desactivarlo, la borra. No copies nada al portal. Cada ejecución recibe el evento en el [formato normal](/webhooks).
+When activated, n8n creates the subscription in Easyhook and saves the HMAC secret; When you deactivate it, you delete it. Do not copy anything to the portal. Each run receives the event in the [normal format](/webhooks).
 
 Para responder, usa `account.id` como remitente y `contact.id` como destinatario en el nodo **Easyhook**.
 
-## Enviar un mensaje {#send}
+## Send a message {#send}
 
-En el nodo **Easyhook**:
+In the **Easyhook** node:
 
 - **Resource:** Message
 - **Operation:** Send Text
-- **Channel:** el número o canal (se llena con tus remitentes)
+- **Channel:** the number or channel (populated with your senders)
 - **To:** `{{ $json.contact.id }}` si viene del Trigger
-- **Body:** el texto
+- **Body:** the text
 
-Con **Delivery: Humanized** marca como leído y muestra "escribiendo…" antes de enviar. Para programar, abre **Additional Options** y llena **Schedule At** (y, si quieres, **Expires At**).
+With **Delivery: Humanized** mark as read and show "typing..." before sending. To schedule, open **Additional Options** and fill out **Schedule At** (and, if you want, **Expires At**).
 
 Si la ventana de 24 horas está cerrada, el nodo falla con `customer_service_window_closed`. Usa **WhatsApp > Send Template**.
 
-## Recursos del nodo Easyhook {#resources}
+## Easyhook node resources {#resources}
 
 | Recurso | Para qué |
 | --- | --- |
@@ -63,29 +63,29 @@ Si la ventana de 24 horas está cerrada, el nodo falla con `customer_service_win
 | Telecom, Call Routing, WhatsApp Calling, Voice Call | Números, reparto de llamadas, permisos de llamada y llamadas humanas o con IA |
 | Live Chat | Firmar identidades y crear conversaciones de tu app |
 
-El recurso **Webhook** es para suscripciones que administras tú. El Trigger maneja la suya; no crees otra para el mismo flujo.
+The **Webhook** resource is for subscriptions that you manage. The Trigger handles his; don't create another one for the same flow.
 
 Cada operación corresponde a una ruta de la API; la lista completa está en el [inventario del paquete](https://github.com/BenjaminRM10/n8n-nodes-easyhook/blob/main/docs/inventory.md). Desconectar remitentes y comprar números no están en n8n: se hacen en el portal.
 
 ## Easyhook Session {#session}
 
-Este nodo no usa la credencial de la organización. Recibe en cada ítem el token de una sesión:
+This node does not use the organization credential. Receive a session token in each item:
 
-- **Visitor:** abre una sesión de Live Chat con la llave pública del widget y el origen permitido, y luego lee, envía y actúa como ese visitante.
-- **Hosted:** consulta una sesión de onboarding y empieza la autorización del proveedor.
+- **Visitor:** Opens a Live Chat session with the widget's public key and allowed origin, and then reads, sends, and acts as that visitor.
+- **Hosted:** consults an onboarding session and begins the authorization of the provider.
 
-Los tokens de sesión, los enlaces de onboarding y los secretos son sensibles. En los flujos que los usan, desactiva el guardado de datos de ejecución y no los mandes a un modelo de IA.
+Session tokens, onboarding links, and secrets are sensitive. For flows that use them, disable saving execution data and do not send it to an AI model.
 
-## Errores {#errors}
+## Errors {#errors}
 
 Cuando una llamada falla, el nodo conserva el código de Easyhook. Con **Continue On Fail**, la salida trae `error_code`, `request_id`, `http_status`, `retryable`, `delivery_state` y `required_action`. Usa esos campos para decidir; un envío fallido nunca cuenta como entregado. Los códigos están en [Errores](/errors).
 
-## Historial de Coexistence {#history}
+## Coexistence History {#history}
 
-Para recibir el historial que importa un número en Coexistence:
+To receive the history that imports a number in Coexistence:
 
 1. Crea un flujo con **Easyhook Trigger**, proveedor WhatsApp y evento **Coexistence history (`history.*`)**.
-2. Actívalo **antes** de conectar el número o de pedir la sincronización.
+2. Activate it **before** connecting the number or requesting synchronization.
 3. Cada lote llega en una ejecución con hasta 100 ítems. `message.direction` dice si es entrante (`in`) o saliente (`out`) y `message.source` es `history`.
 
-Si el flujo estaba apagado o falló, corrígelo y usa **Reenviar historial** en el portal o **Webhook > Replay History**. No hace falta reconectar el número.
+If the flow was off or failed, fix it and use **Replay History** in the portal or **Webhook > Replay History**. There is no need to reconnect the number.

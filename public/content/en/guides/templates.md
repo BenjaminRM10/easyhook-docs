@@ -1,10 +1,10 @@
 # Templates {#templates}
 
-Una plantilla es un mensaje que Meta aprueba antes de que lo uses. Es lo único que puedes enviar a alguien que no te ha escrito en las últimas 24 horas: confirmaciones, recordatorios, avisos de envío, promociones.
+A template is a message that Meta approves before you use it. It's the only thing you can send to someone who hasn't written to you in the last 24 hours: confirmations, reminders, shipping notices, promotions.
 
-Las plantillas viven en la cuenta de WhatsApp Business: todos los números de esa cuenta las comparten.
+The templates live in the WhatsApp Business account: all numbers in that account share them.
 
-## Categorías {#categories}
+## Categories {#categories}
 
 | Categoría | Para qué | Ejemplo |
 | --- | --- | --- |
@@ -12,9 +12,9 @@ Las plantillas viven en la cuenta de WhatsApp Business: todos los números de es
 | `MARKETING` | Promociones y novedades | "Este fin de semana, 20% en toda la tienda." |
 | `AUTHENTICATION` | Códigos de verificación | "Tu código es 482913." |
 
-Meta revisa el texto y puede cambiar la categoría. Antes de enviarla a aprobación puedes [revisar la categoría](/reference/templates#classify-template) con Easyhook.
+Meta reviews the text and can change the category. Before sending it for approval you can [check the category](/reference/templates#classify-template) with Easyhook.
 
-## 1. Crea la plantilla {#create}
+## 1. Create the template {#create}
 
 Puedes crearla en el portal (**Plantillas**), en WhatsApp Manager o por API. Las variables van como `{{1}}`, `{{2}}` y cada una necesita un ejemplo:
 
@@ -45,11 +45,11 @@ curl "https://api.easyhook.dev/v1/templates?from=15550100002" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
-Si la creaste en WhatsApp Manager, primero [sincronízala](/reference/templates#sync-templates) para que Easyhook la conozca.
+If you created it in WhatsApp Manager, first [sync it](/reference/templates#sync-templates) so Easyhook knows about it.
 
-## 2. Asegura el consentimiento {#consent}
+## 2. Secure consent {#consent}
 
-Easyhook solo envía plantillas a contactos con opt-in registrado. Si ya juntaste el permiso en tu sitio o CRM, regístralo una vez por contacto:
+Easyhook only sends templates to contacts with registered opt-in. If you already collected the permission on your site or CRM, register it once per contact:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent \
@@ -67,9 +67,9 @@ curl -X POST https://api.easyhook.dev/v1/consent \
 
 Usa `scope: "marketing"` para plantillas de marketing. Otras formas de obtenerlo están en [Consentimiento](/guides/consent).
 
-## 3. Envía la plantilla {#send}
+## 3. Send the template {#send}
 
-Elige la plantilla por nombre e idioma y pasa las variables en orden:
+Choose the template by name and language and pass the variables in order:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/template \
@@ -88,7 +88,7 @@ Con `Idempotency-Key`, si repites la llamada con la misma llave durante 25 horas
 
 Si la plantilla usa variables con nombre (`{{nombre}}`), pásalas como objeto: `"parameters": { "body": { "nombre": "Ana" } }`.
 
-## Encabezado con imagen, video o documento {#media-header}
+## Header with image, video or document {#media-header}
 
 Para aprobarla, Meta pide un archivo de ejemplo. Súbelo con [Subir el medio de un encabezado](/reference/templates#upload-template-media) y usa el `handle` que devuelve en `components[].example.header_handle`.
 
@@ -101,7 +101,7 @@ Al enviar, Easyhook usa ese mismo archivo. Para mandar otro, agrega `media` con 
 }
 ```
 
-## Errores frecuentes {#errors}
+## Frequent errors {#errors}
 
 | Código | Causa |
 | --- | --- |

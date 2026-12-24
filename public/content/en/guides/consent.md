@@ -2,9 +2,9 @@
 
 Meta exige permiso del cliente para recibir mensajes del negocio, y Easyhook lo aplica: las plantillas solo salen a contactos con opt-in registrado. Cada contacto tiene dos permisos separados, `service` (avisos de servicio) y `marketing`.
 
-Easyhook guarda el registro, pero juntar un permiso válido y respetar las bajas es responsabilidad de tu organización.
+Easyhook keeps the record, but collecting a valid permit and honoring withdrawals is your organization's responsibility.
 
-## Qué se bloquea {#rules}
+## What is blocked {#rules}
 
 | Estado del contacto | Plantillas | Texto libre dentro de las 24 horas |
 | --- | --- | --- |
@@ -12,11 +12,11 @@ Easyhook guarda el registro, pero juntar un permiso válido y respetar las bajas
 | `unknown` (sin registro) | `409 opt_in_required` | Se envían |
 | `opt_out` | `409 recipient_opted_out` | Se envían |
 
-El texto libre sigue permitido con opt-out porque el cliente escribió primero.
+Free text is still allowed with opt-out because the customer wrote first.
 
-## Opción 1: registra el permiso que ya tienes {#record}
+## Option 1: Register the permission you already have {#record}
 
-Si el cliente aceptó en tu sitio, tu app o tu CRM, registra el opt-in con la evidencia: qué aceptó y cuándo.
+If the customer accepted on your site, your app or your CRM, record the opt-in with the evidence: what they accepted and when.
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent \
@@ -34,9 +34,9 @@ curl -X POST https://api.easyhook.dev/v1/consent \
 
 Si el cliente se da de baja por otro medio, registra `"status": "opt_out"` de inmediato.
 
-## Opción 2: pídelo por WhatsApp {#flow}
+## Option 2: order it by WhatsApp {#flow}
 
-Easyhook tiene dos Flows listos: uno para aceptar y otro para darse de baja. Actívalos una vez por cuenta de WhatsApp Business:
+Easyhook has two Flows ready: one to accept and one to unsubscribe. Activate them once per WhatsApp Business account:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent/enable \
@@ -48,7 +48,7 @@ curl -X POST https://api.easyhook.dev/v1/consent/enable \
   }'
 ```
 
-Después, cuando el cliente te escriba, mándale el Flow. Como es un mensaje interactivo, necesita la ventana de 24 horas abierta:
+Then, when the client writes to you, send them the Flow. Since it's an interactive message, you need the 24-hour window open:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent \
@@ -61,13 +61,13 @@ La respuesta del cliente se guarda sola y llega por webhook como `consent.update
 
 Con `auto_opt_in_enabled: true`, Easyhook manda el Flow solo, 23 horas después del primer mensaje de cada contacto, si la ventana sigue abierta y el contacto no ha decidido.
 
-## Bajas por palabra clave {#keywords}
+## Unsubscribes by keyword {#keywords}
 
 Si un cliente escribe frases como "ya no quiero recibir mensajes", "dame de baja" o "stop", Easyhook no lo da de baja en el acto: marca `pending_opt_out` y, si el consentimiento está activo, le manda el Flow de baja para que confirme. La marca dura una hora.
 
 Puedes agregar frases propias con `custom_keywords` en [Cambiar la configuración](/reference/consent#update-consent-config).
 
-## Consultar el estado {#status}
+## Check status {#status}
 
 ```bash
 curl "https://api.easyhook.dev/v1/consent/status?from=15550100002&contact=15550100003" \
@@ -76,6 +76,6 @@ curl "https://api.easyhook.dev/v1/consent/status?from=15550100002&contact=155501
 
 `unknown` significa que no hay registro, no que el cliente aceptó. Para no consultar a cada rato, suscríbete a `consent.updated`.
 
-## Llamadas con IA {#voice}
+## AI Calling {#voice}
 
 Las llamadas salientes con agente de voz necesitan un opt-in de voz aparte, por número de Easyhook y destino. Se registra con la misma ruta y `channel: "voice"`. Ver [Telefonía](/telecom).

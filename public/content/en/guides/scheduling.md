@@ -1,8 +1,8 @@
-# Schedule messages {#scheduling}
+# Schedule shipments {#scheduling}
 
 Para mandar un recordatorio mañana a las 9, agrega `at` al envío. Easyhook lo guarda y lo envía a esa hora. Funciona con texto, archivos y plantillas.
 
-## Programa un mensaje {#schedule}
+## Schedule a message {#schedule}
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/template \
@@ -42,11 +42,11 @@ La API responde `202` con el ID del envío:
 - `client_reference` es tu ID. Vuelve en los webhooks del envío.
 - `Idempotency-Key` evita programar dos veces el mismo recordatorio si repites la llamada.
 
-## Texto libre o plantilla {#window}
+## Free text or template {#window}
 
 Un texto o archivo programado solo se envía si a la hora de `at` la ventana de 24 horas sigue abierta. Si Easyhook ya sabe que no lo estará, responde `409 scheduled_customer_service_window_closed` al programarlo. Para recordatorios lejanos usa una plantilla.
 
-## Consulta y cancela {#manage}
+## Check and cancel {#manage}
 
 ```bash
 curl https://api.easyhook.dev/v1/scheduled-messages/8d4f2b6a-3e1c-4a7d-9f50-6c2b8e1a0d37 \
@@ -62,13 +62,13 @@ curl -X DELETE https://api.easyhook.dev/v1/scheduled-messages/8d4f2b6a-3e1c-4a7d
   -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
-También puedes verlos y cancelarlos en el portal, en **Programados**.
+You can also view and cancel them in the portal, under **Scheduled**.
 
-## Entérate por webhook {#webhooks}
+## Find out by webhook {#webhooks}
 
 Suscríbete a `scheduled.*` para recibir cuando se crea, se envía, falla o se cancela, sin consultar. Cada evento trae tu `client_reference`.
 
-## Si falla {#failures}
+## If it fails {#failures}
 
 Easyhook reintenta solo si sabe que el intento anterior no llegó, hasta cinco veces y nunca después de `expires_at`. El error final dice qué hacer:
 
