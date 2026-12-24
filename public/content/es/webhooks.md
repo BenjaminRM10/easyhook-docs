@@ -1521,16 +1521,3 @@ El trigger obtiene estas opciones de `GET /v1/webhooks/options`. El endpoint est
 - Las entregas utilizan una caja de salida persistente y retratar solicitudes fallidas hasta cinco veces con backoff. Easyhook honra una válida `Retry-After` respuesta y soporte la repetición controlada a través `POST /v1/webhooks/{id}/replay`.
 
 Los medios de comunicación entrantes se mantienen durante hasta seis meses. Cada organización incluye `10 GB/month` transferencias y `100 GB` almacenamiento activo recibido-media; los excesos documentados se aplican más allá de esas cuotas.
-
-## Puntos finales internos de Meta
-
-Los clientes no llaman estos puntos finales:
-
-```http
-GET  /v1/meta/whatsapp/webhook
-POST /v1/meta/whatsapp/webhook
-GET  /v1/meta/messaging/webhook
-POST /v1/meta/messaging/webhook
-```
-
-Easyhook verifica Meta firmas, almacena cada evento, actualiza el portal, luego entrega sólo las suscripciones de clientes coincidentes.

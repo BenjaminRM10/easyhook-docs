@@ -124,7 +124,7 @@ No lo edites a mano.
 
 | Ruta | Tipo | es | en | pt-BR |
 | --- | --- | --- | --- | --- |
-| `GET /v1/meta/messaging/webhook` | provider | sí | sí | sí |
-| `GET /v1/meta/whatsapp/webhook` | provider | sí | sí | sí |
-| `POST /v1/meta/messaging/webhook` | provider | sí | sí | sí |
-| `POST /v1/meta/whatsapp/webhook` | provider | sí | sí | sí |
+| `GET /v1/meta/messaging/webhook` | provider | — | — | sí |
+| `GET /v1/meta/whatsapp/webhook` | provider | — | — | sí |
+| `POST /v1/meta/messaging/webhook` | provider | — | — | sí |
+| `POST /v1/meta/whatsapp/webhook` | provider | — | — | sí |

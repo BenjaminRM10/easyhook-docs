@@ -1491,16 +1491,3 @@ The trigger obtains these choices from `GET /v1/webhooks/options`. The endpoint 
 - Deliveries use a persistent outbox and retry failed requests up to five times with backoff. Easyhook honors a valid `Retry-After` response and supports controlled replay through `POST /v1/webhooks/{id}/replay`.
 
 Inbound media is retained for up to six months. Each organization includes `10 GB/month` transfer and `100 GB` active received-media storage; documented overages apply beyond those quotas.
-
-## Internal Meta Endpoints
-
-Customers do not call these endpoints:
-
-```http
-GET  /v1/meta/whatsapp/webhook
-POST /v1/meta/whatsapp/webhook
-GET  /v1/meta/messaging/webhook
-POST /v1/meta/messaging/webhook
-```
-
-Easyhook verifies Meta signatures, stores each event, updates the portal, then delivers only matching customer subscriptions.
