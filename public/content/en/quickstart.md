@@ -1,40 +1,40 @@
 # Quickstart {#quickstart}
 
-En unos 10 minutos vas a conectar un número de WhatsApp, crear una llave de API y enviar un mensaje desde tu código. Necesitas un número de WhatsApp Business y acceso a la cuenta de Meta de tu negocio.
+Connect WhatsApp Business, create an API key, and send your first message in about 10 minutes. You need a WhatsApp Business number and access to your Meta business account.
 
-Tu primer mensaje no cuesta: cada cuenta tiene 100 envíos al mes sin cargo de Easyhook.
+Your first message is free. Each account has 100 Easyhook sends per month at no charge.
 
-## 1. Crea tu cuenta {#account}
+## 1. Create your account {#account}
 
-Entra a [easyhook.dev](https://www.easyhook.dev/portal) y regístrate. Se crea una organización: ahí viven tus números, tus llaves y tu saldo.
+Open [easyhook.dev](https://www.easyhook.dev/portal), sign up, and create an organization. Your numbers, keys, and balance belong to that organization.
 
-## 2. Conecta tu número {#connect}
+## 2. Connect your number {#connect}
 
-En el portal abre **Conectar canales** y elige cómo conectar el número:
+In the portal, open **Connect channels** and choose a mode:
 
-| Modo | Cuándo usarlo |
+| Mode | Use it when |
 | --- | --- |
-| **Coexistence** | El número ya está en la app de WhatsApp Business y quieres seguir usándola. |
-| **Cloud API** | Es un número nuevo o lo vas a usar solo por API. |
+| **Coexistence** | The number already uses WhatsApp Business and must keep working in the app. |
+| **Cloud API** | The number is new or will be used only through the API. |
 
-Sigue los pasos de Meta. Al terminar, el número aparece como conectado. Si algo falla, revisa [Conectar un número](/guides/connect-whatsapp).
+Follow Meta's steps. When you finish, the number appears as connected. If anything fails, see [Connect a number](/guides/connect-whatsapp).
 
-## 3. Crea una llave de API {#key}
+## 3. Create an API key {#key}
 
-En el portal abre **API** y crea una llave. Cópiala: solo se muestra una vez. Guárdala en una variable de entorno:
+Open **API**, create a key, and copy it. The full key is shown once. Store it in an environment variable:
 
 ```bash
 export EASYHOOK_API_KEY="eh_live_tu_llave"
 ```
 
-Comprueba que funciona y mira qué números puede usar:
+Check the key and list the senders it can use:
 
 ```bash
 curl https://api.easyhook.dev/v1/senders \
   -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
-La respuesta lista tus remitentes. En WhatsApp, `address` es tu número en dígitos internacionales. Ese valor va en `from`.
+For WhatsApp, `address` is the phone number in international digits. Use it as `from`.
 
 ```json
 {
@@ -44,15 +44,13 @@ La respuesta lista tus remitentes. En WhatsApp, `address` es tu número en dígi
 }
 ```
 
-## 4. Escríbele a tu número {#open-window}
+## 4. Open the service window {#open-window}
 
-Desde tu celular personal, manda "hola" al número que conectaste.
+From your personal phone, send “hello” to the connected number. WhatsApp allows free-form text for 24 hours after the customer's message. To contact someone first, use an approved [template](/guides/templates).
 
-WhatsApp solo deja que un negocio mande texto libre a alguien que le escribió en las últimas 24 horas. Ese "hola" abre la ventana. Para escribir primero a un cliente se usa una [plantilla](/guides/templates).
+## 5. Send your first message {#send}
 
-## 5. Envía tu primer mensaje {#send}
-
-Cambia `from` por tu número y `to` por tu celular, los dos con código de país y sin `+`:
+Replace `from` and `to` with your numbers, including the country code and no `+`:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/text \
@@ -90,29 +88,27 @@ response = requests.post(
 print(response.status_code, response.json())
 ```
 
-Si todo salió bien, el mensaje llega a tu celular y la API responde:
+A successful response looks like this:
 
 ```json
 { "ok": true, "wamid": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY" }
 ```
 
-`wamid` es el ID del mensaje en WhatsApp. Te sirve para seguir su entrega.
+## If something fails {#troubleshooting}
 
-## Si algo falla {#troubleshooting}
+Every API error includes an `error` code. Look it up in [Errors](/errors).
 
-La API siempre responde un `error` con un código que puedes buscar en [Errores](/errors).
-
-| Código | Qué hacer |
+| Code | Fix |
 | --- | --- |
-| `invalid_api_key` | Revisa que la llave esté completa y empiece con `eh_live_`. |
-| `phone_not_found` | `from` no es un número de tu organización. Copia `address` de `GET /v1/senders`. |
-| `customer_service_window_closed` | No hay un mensaje tuyo en las últimas 24 horas. Repite el paso 4. |
-| `invalid_whatsapp_recipient` | A `to` le falta el código de país. |
-| `sender_not_allowed` | La llave está limitada a otros números. Edítala en **API**. |
+| `invalid_api_key` | Check the complete key and make sure it starts with `eh_live_`. |
+| `phone_not_found` | `from` is not connected to this organization. Copy `address` from `GET /v1/senders`. |
+| `customer_service_window_closed` | Send a message from the customer phone, then retry. |
+| `invalid_whatsapp_recipient` | Add the recipient country code to `to`. |
+| `sender_not_allowed` | Edit the key in **API** to allow this sender. |
 
-## Siguiente paso {#next}
+## Next step {#next}
 
-- [Recibe los mensajes](/guides/webhooks) de tus clientes en tu servidor.
-- [Envía una plantilla](/guides/templates) para escribir primero a un cliente.
-- [Programa un recordatorio](/guides/scheduling).
-- Conecta un agente de IA con el [servidor MCP](/mcp) o automatiza con [n8n](/n8n).
+- [Receive customer messages](/guides/webhooks) on your server.
+- [Send a template](/guides/templates) outside the service window.
+- [Schedule a reminder](/guides/scheduling).
+- Connect an AI agent with [MCP](/mcp) or automate with [n8n](/n8n).

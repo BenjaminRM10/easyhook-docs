@@ -1,40 +1,40 @@
 # Início rápido {#quickstart}
 
-En unos 10 minutos vas a conectar un número de WhatsApp, crear una llave de API y enviar un mensaje desde tu código. Necesitas un número de WhatsApp Business y acceso a la cuenta de Meta de tu negocio.
+Em cerca de 10 minutos você conecta um número do WhatsApp, cria uma chave de API e envia sua primeira mensagem. Você precisa de um número do WhatsApp Business e acesso à conta Meta da empresa.
 
-Tu primer mensaje no cuesta: cada cuenta tiene 100 envíos al mes sin cargo de Easyhook.
+A primeira mensagem é gratuita. Cada conta tem 100 envios Easyhook por mês sem cobrança.
 
-## 1. Crea tu cuenta {#account}
+## 1. Crie sua conta {#account}
 
-Entra a [easyhook.dev](https://www.easyhook.dev/portal) y regístrate. Se crea una organización: ahí viven tus números, tus llaves y tu saldo.
+Acesse [easyhook.dev](https://www.easyhook.dev/portal) e crie sua conta. A organização reúne seus números, suas chaves e seu saldo.
 
-## 2. Conecta tu número {#connect}
+## 2. Conecte seu número {#connect}
 
-En el portal abre **Conectar canales** y elige cómo conectar el número:
+No portal, abra **Conectar canales** e escolha como conectar o número:
 
-| Modo | Cuándo usarlo |
+| Modo | Quando usar |
 | --- | --- |
 | **Coexistence** | El número ya está en la app de WhatsApp Business y quieres seguir usándola. |
-| **Cloud API** | Es un número nuevo o lo vas a usar solo por API. |
+| **Cloud API** | É um número novo ou será usado somente pela API. |
 
-Sigue los pasos de Meta. Al terminar, el número aparece como conectado. Si algo falla, revisa [Conectar un número](/guides/connect-whatsapp).
+Siga os passos da Meta. Ao terminar, o número aparecerá conectado. Se algo falhar, revisa [Conectar un número](/guides/connect-whatsapp).
 
-## 3. Crea una llave de API {#key}
+## 3. Crie uma chave de API {#key}
 
-En el portal abre **API** y crea una llave. Cópiala: solo se muestra una vez. Guárdala en una variable de entorno:
+No portal, abra **API** y crea una llave. Copie-a. A chave completa aparece uma única vez. Guarde-a em uma variável de ambiente:
 
 ```bash
 export EASYHOOK_API_KEY="eh_live_tu_llave"
 ```
 
-Comprueba que funciona y mira qué números puede usar:
+Confira se funciona e veja quais números ela pode usar:
 
 ```bash
 curl https://api.easyhook.dev/v1/senders \
   -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
-La respuesta lista tus remitentes. En WhatsApp, `address` es tu número en dígitos internacionales. Ese valor va en `from`.
+A resposta lista seus remetentes. En WhatsApp, `address` es tu número en dígitos internacionales. Ese valor va en `from`.
 
 ```json
 {
@@ -44,15 +44,15 @@ La respuesta lista tus remitentes. En WhatsApp, `address` es tu número en dígi
 }
 ```
 
-## 4. Escríbele a tu número {#open-window}
+## 4. Abra a janela de atendimento {#open-window}
 
-Desde tu celular personal, manda "hola" al número que conectaste.
+Do seu celular pessoal, envie “olá” para o número conectado.
 
 WhatsApp solo deja que un negocio mande texto libre a alguien que le escribió en las últimas 24 horas. Ese "hola" abre la ventana. Para escribir primero a un cliente se usa una [plantilla](/guides/templates).
 
-## 5. Envía tu primer mensaje {#send}
+## 5. Envie sua primeira mensagem {#send}
 
-Cambia `from` por tu número y `to` por tu celular, los dos con código de país y sin `+`:
+Troque `from` pelo seu número e `to` por tu celular, los dos con código de país y sin `+`:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/text \
@@ -90,7 +90,7 @@ response = requests.post(
 print(response.status_code, response.json())
 ```
 
-Si todo salió bien, el mensaje llega a tu celular y la API responde:
+Se tudo deu certo, a mensagem chega ao celular e a API responde:
 
 ```json
 { "ok": true, "wamid": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY" }
@@ -98,11 +98,11 @@ Si todo salió bien, el mensaje llega a tu celular y la API responde:
 
 `wamid` es el ID del mensaje en WhatsApp. Te sirve para seguir su entrega.
 
-## Si algo falla {#troubleshooting}
+## Se algo falhar {#troubleshooting}
 
 La API siempre responde un `error` con un código que puedes buscar en [Errores](/errors).
 
-| Código | Qué hacer |
+| Código | Como corrigir |
 | --- | --- |
 | `invalid_api_key` | Revisa que la llave esté completa y empiece con `eh_live_`. |
 | `phone_not_found` | `from` no es un número de tu organización. Copia `address` de `GET /v1/senders`. |
@@ -110,7 +110,7 @@ La API siempre responde un `error` con un código que puedes buscar en [Errores]
 | `invalid_whatsapp_recipient` | A `to` le falta el código de país. |
 | `sender_not_allowed` | La llave está limitada a otros números. Edítala en **API**. |
 
-## Siguiente paso {#next}
+## Próximo passo {#next}
 
 - [Recibe los mensajes](/guides/webhooks) de tus clientes en tu servidor.
 - [Envía una plantilla](/guides/templates) para escribir primero a un cliente.
