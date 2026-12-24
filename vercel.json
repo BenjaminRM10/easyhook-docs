@@ -1,3 +1,4 @@
 {
+  "git": { "deploymentEnabled": { "main": false } },
   "rewrites": [{ "source": "/((?!content/|assets/|easyhook-logo.png).*)", "destination": "/index.html" }]
 }
