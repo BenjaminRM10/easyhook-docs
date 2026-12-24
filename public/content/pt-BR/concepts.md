@@ -1,14 +1,14 @@
 # Como funciona {#concepts}
 
-Easyhook es una sola API para WhatsApp, SMS, Messenger, Instagram, Telegram, TikTok, Mercado Libre, correo y Live Chat. Conectas cada canal una vez en el portal y después envías y recibes con las mismas rutas.
+Easyhook é uma API única para WhatsApp, SMS, Messenger, Instagram, Telegram, TikTok, Mercado Libre, email e Live Chat. Você conecta cada canal uma vez no portal e depois envia e recebe com as mesmas rotas.
 
-## Organización {#organization}
+## Organização {#organization}
 
 Todo pertenece a una organización: números y canales, llaves de API, saldo, webhooks e integraciones. Una llave trabaja solo dentro de su organización. Nunca mandes `tenant_id`: la organización sale de la llave, y si lo mandas la API responde `tenant_id_not_allowed`.
 
-Puedes invitar a tu equipo desde el portal. Cada persona entra con su propia cuenta.
+Você pode convidar sua equipe do portal. Cada pessoa entra com sua própria conta.
 
-## Remitentes y `from` {#senders}
+## Remetentes e `de` {#senders}
 
 Un remitente es cada número o canal conectado. En cada envío, `from` dice cuál usar:
 
@@ -22,34 +22,34 @@ Un remitente es cada número o canal conectado. En cada envío, `from` dice cuá
 
 `GET /v1/senders` lista los tuyos. Si el mismo valor existe en dos canales, la API responde `409 ambiguous_sender` y tienes que mandar `channel`. Easyhook nunca usa otro remitente por su cuenta.
 
-## Llaves y permisos {#keys}
+## Chaves e permissões {#keys}
 
 Las llaves se crean en el portal, en **API**. Van en el encabezado `Authorization: Bearer eh_live_...`.
 
 Cada llave tiene permisos por área (`messages:write`, `templates:read`, `webhooks:write`…) y puede limitarse a ciertos números o canales. Una llave para un agente de IA debería tener solo lo que necesita. La lista completa está en [Permisos de llaves](/permissions).
 
-## La ventana de 24 horas de WhatsApp {#service-window}
+## Janela de 24 horas do WhatsApp {#service-window}
 
-WhatsApp deja enviar texto libre, archivos, botones y Flows solo durante las 24 horas siguientes al último mensaje del cliente. Fuera de esa ventana solo se pueden enviar [plantillas](/guides/templates) aprobadas por Meta.
+O WhatsApp permite o envio gratuito de textos, arquivos, botões e Flows apenas nas 24 horas seguintes à última mensagem do cliente. Fora dessa janela, apenas [modelos](/guides/templates) meta-aprovados podem ser enviados.
 
 Si la ventana está cerrada, la API responde `409 customer_service_window_closed` y no envía nada. Los demás canales tienen sus propias reglas: Messenger e Instagram también limitan las respuestas en el tiempo; el correo no.
 
-## Mensajes que llegan {#inbound}
+## Mensagens que chegam {#inbound}
 
 Los mensajes de tus clientes llegan al Inbox del portal y, si creas una suscripción, a tu servidor por [webhook](/guides/webhooks). Todos los canales usan el mismo formato de evento: cambia `channel` y los IDs del proveedor. También puedes leer el historial con [Conversaciones](/reference/conversations).
 
-## Cobro {#billing}
+## Coleção {#billing}
 
-Easyhook cobra por uso, sin plan mensual. El saldo se recarga en el portal y no vence.
+Easyhook cobra por uso, sem plano mensal. O saldo é recarregado no portal e não expira.
 
-- Cada dueño tiene 100 envíos al mes sin cargo de Easyhook, compartidos entre sus organizaciones.
-- Recibir mensajes y las entregas de webhook no se cobran.
-- Meta cobra aparte sus tarifas de WhatsApp, directo a tu cuenta de Meta.
-- Los números de Telefonía tienen activación, renta mensual y consumo. Ver [Telefonía](/telecom).
+- Cada proprietário tem 100 remessas Easyhook gratuitas por mês, compartilhadas entre suas organizações.
+- O recebimento de mensagens e entregas de webhook não são cobrados.
+- A Meta cobra suas taxas do WhatsApp separadamente, diretamente na sua conta Meta.
+- Os números de telefone possuem ativação, renda mensal e consumo. Consulte [Telefonia](/telecom).
 
 Si el saldo no alcanza, la API responde `402 insufficient_balance` y no ejecuta la operación.
 
-## Reintentos seguros {#idempotency}
+## Novas tentativas seguras {#idempotency}
 
 Manda el encabezado `Idempotency-Key` con un valor único por operación, por ejemplo el ID del pedido. Si la red falla y repites la llamada con la misma llave, Easyhook no cobra dos veces, y en plantillas y envíos programados tampoco envía dos veces.
 
