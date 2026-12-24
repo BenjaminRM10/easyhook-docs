@@ -1,50 +1,56 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, extname, join, resolve } from "node:path";
+// Checks every internal link and anchor in every language, plus public assets.
+// Anchors come from headings ("## Title {#id}" or the slugified title) and HTML ids.
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { headingParts, languages, pages, resolveSlug } from "../src/pages.js";
 
-const contentDir = resolve("public/content");
 const publicDir = resolve("public");
-const files = readdirSync(contentDir).filter((file) => file.endsWith(".md"));
-const routes = new Set(files.map((file) => `/${file.replace(/\.md$/, "")}`));
 const errors = [];
 
-function validateRoute(file, target) {
-  const clean = target.split("#")[0].split("?")[0];
-  if (!clean) return;
-
-  if (clean.startsWith("https://docs.easyhook.dev/")) {
-    const route = new URL(clean).pathname.replace(/\/$/, "");
-    if (!routes.has(route)) errors.push(`${file}: unknown docs route ${target}`);
-    return;
+export function anchorsOf(markdown) {
+  const ids = new Set();
+  const text = markdown.replace(/```[\s\S]*?```/g, "");
+  for (const match of text.matchAll(/^#{1,6} (.+)$/gm)) {
+    ids.add(headingParts(match[1].trim()).id);
   }
-
-  if (clean.startsWith("/downloads/") || clean.startsWith("/brand/")) {
-    if (!existsSync(join(publicDir, clean))) errors.push(`${file}: missing public asset ${target}`);
-    return;
-  }
-
-  if (clean.startsWith("/")) {
-    if (!routes.has(clean.replace(/\/$/, ""))) errors.push(`${file}: unknown docs route ${target}`);
-    return;
-  }
-
-  if (clean.startsWith("./") || clean.startsWith("../")) {
-    const destination = resolve(dirname(join(contentDir, file)), clean);
-    if (!existsSync(destination)) errors.push(`${file}: missing relative target ${target}`);
-  }
+  for (const match of text.matchAll(/\bid="([^"]+)"/g)) ids.add(match[1]);
+  return ids;
 }
 
-for (const file of files) {
-  const source = readFileSync(join(contentDir, file), "utf8");
-  for (const match of source.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
-    const target = match[1].trim().replace(/^<|>$/g, "");
-    if (!target || target.startsWith("#") || target.startsWith("mailto:") || target.startsWith("http://") || (target.startsWith("https://") && !target.startsWith("https://docs.easyhook.dev/"))) continue;
-    validateRoute(file, target);
+const file = (language, slug) => join(publicDir, "content", language, `${slug}.md`);
+const sources = new Map();
+for (const language of languages) {
+  for (const page of pages) {
+    const path = file(language, page.slug);
+    if (!existsSync(path)) { errors.push(`${language}/${page.slug}: page is missing`); continue; }
+    sources.set(`${language}:${page.slug}`, readFileSync(path, "utf8"));
+  }
+}
+const anchors = new Map([...sources].map(([key, markdown]) => [key, anchorsOf(markdown)]));
+
+let checked = 0;
+for (const [key, markdown] of sources) {
+  const [language, slug] = key.split(/:(.+)/);
+  const prose = markdown.replace(/```[\s\S]*?```/g, "");
+  const targets = [...prose.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g), ...prose.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  for (const raw of targets) {
+    const target = raw.replace(/^<|>$/g, "");
+    if (/^(mailto:|tel:)/.test(target) || (/^https?:\/\//.test(target) && !target.startsWith("https://docs.easyhook.dev"))) continue;
+    checked += 1;
+    const url = new URL(target, `https://docs.easyhook.dev/${slug}`);
+    if (url.pathname.startsWith("/downloads/") || /\.(png|svg|zip|json)$/.test(url.pathname)) {
+      if (!existsSync(join(publicDir, url.pathname))) errors.push(`${language}/${slug}: missing asset ${target}`);
+      continue;
+    }
+    const destination = target.startsWith("#") ? slug : resolveSlug(url.pathname);
+    if (!destination) { errors.push(`${language}/${slug}: unknown page ${target}`); continue; }
+    const hash = decodeURIComponent(url.hash.slice(1));
+    if (hash && !anchors.get(`${language}:${destination}`)?.has(hash)) errors.push(`${language}/${slug}: missing anchor ${target}`);
   }
 }
 
 if (errors.length) {
-  console.error("Broken documentation links:\n" + errors.map((error) => `- ${error}`).join("\n"));
+  console.error(`Broken documentation links (${errors.length}):\n${errors.map((error) => `- ${error}`).join("\n")}`);
   process.exit(1);
 }
-
-console.log(`Validated links in ${files.length} documentation pages.`);
+console.log(`Checked ${checked} internal links and anchors in ${sources.size} pages (${pages.length} × ${languages.length}).`);

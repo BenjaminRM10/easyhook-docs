@@ -1,0 +1,140 @@
+import { SAMPLE, f, field, t } from "./common.mjs";
+
+const WABA = "102938475610293";
+const fromBody = () => field("from", "string", true, t(
+  "Número de WhatsApp de tu organización. Easyhook usa su cuenta de WhatsApp Business. También acepta `phone_id` o `waba_id`.",
+  "WhatsApp number in your organization. Easyhook uses its WhatsApp Business account. `phone_id` or `waba_id` also work.",
+  "Número de WhatsApp da sua organização. O Easyhook usa a conta do WhatsApp Business dele. `phone_id` ou `waba_id` também funcionam.",
+));
+const template = { id: "4e2a7c10-9b3d-4f61-8a25-1c7e0d9b3f48", template_id: "987654321098765", meta_waba_id: WABA, name: "pedido_listo", lang: "es_MX", status: "APPROVED", parameter_format: "POSITIONAL" };
+
+export default {
+  title: t("Plantillas", "Templates", "Modelos"),
+  intro: t(
+    "Las plantillas son mensajes aprobados por Meta. Son lo único que puedes enviar fuera de la ventana de 24 horas. Viven en la cuenta de WhatsApp Business (WABA): todos sus números las comparten. Para enviarlas usa [Enviar una plantilla](/reference/messages#send-template); el paso a paso está en la [guía](/guides/templates).",
+    "Templates are messages approved by Meta. They are the only thing you can send outside the 24-hour window. They live in the WhatsApp Business account (WABA), shared by all its numbers. To send one use [Send a template](/reference/messages#send-template); the walkthrough is in the [guide](/guides/templates).",
+    "Modelos são mensagens aprovadas pela Meta. São a única coisa que você pode enviar fora da janela de 24 horas. Ficam na conta do WhatsApp Business (WABA), compartilhados por todos os números. Para enviar use [Enviar um modelo](/reference/messages#send-template); o passo a passo está no [guia](/guides/templates).",
+  ),
+  endpoints: [
+    {
+      id: "list-templates",
+      method: "GET",
+      path: "/v1/templates",
+      scope: "templates:read",
+      title: t("Listar plantillas", "List templates", "Listar modelos"),
+      summary: t(
+        "Devuelve las plantillas de la cuenta de WhatsApp Business de `from`, con su estado en Meta. Si acabas de crear una en WhatsApp Manager, primero [sincroniza](#sync-templates).",
+        "Returns the templates of `from`'s WhatsApp Business account with their Meta status. If you just created one in WhatsApp Manager, [sync](#sync-templates) first.",
+        "Devolve os modelos da conta do WhatsApp Business de `from`, com o status na Meta. Se acabou de criar um no WhatsApp Manager, [sincronize](#sync-templates) antes.",
+      ),
+      query: [fromBody(), f.wabaId()],
+      example: { query: { from: SAMPLE.from } },
+      response: { status: 200, body: { meta_waba_id: WABA, templates: [template] }, note: t("`id` es el ID de Easyhook; `template_id` es el de Meta.", "`id` is the Easyhook ID; `template_id` is Meta's.", "`id` é o ID do Easyhook; `template_id` é o da Meta.") },
+      errors: ["phone_not_found", "sender_waba_mismatch"],
+    },
+    {
+      id: "sync-templates",
+      method: "POST",
+      path: "/v1/templates/sync",
+      scope: "templates:write",
+      title: t("Sincronizar con Meta", "Sync with Meta", "Sincronizar com a Meta"),
+      summary: t("Trae de Meta las plantillas de la cuenta y actualiza estado, calidad, idioma, categoría y componentes.", "Pulls the account's templates from Meta and refreshes status, quality, language, category and components.", "Traz da Meta os modelos da conta e atualiza status, qualidade, idioma, categoria e componentes."),
+      body: [fromBody()],
+      example: { body: { from: SAMPLE.from } },
+      response: { status: 200, body: { ok: true, meta_waba_id: WABA, count: 1, templates: [{ id: "987654321098765", meta_waba_id: WABA, name: "pedido_listo", language: "es_MX", category: "UTILITY", status: "APPROVED", parameter_format: "POSITIONAL", components: [] }] } },
+      errors: ["phone_not_found", "sender_waba_mismatch"],
+    },
+    {
+      id: "classify-template",
+      method: "POST",
+      path: "/v1/templates/classify",
+      scope: "templates:write",
+      title: t("Revisar la categoría", "Check the category", "Verificar a categoria"),
+      summary: t(
+        "Revisa el texto antes de enviarlo a aprobación y avisa si parece de otra categoría (por ejemplo, una promoción marcada como `UTILITY`). No llama a Meta y no bloquea; Meta decide al final.",
+        "Reviews the text before you submit it and warns if it looks like another category (for example, a promotion marked `UTILITY`). It does not call Meta or block anything; Meta decides in the end.",
+        "Revisa o texto antes de enviar para aprovação e avisa se parece de outra categoria (por exemplo, uma promoção marcada como `UTILITY`). Não chama a Meta nem bloqueia; a Meta decide no fim.",
+      ),
+      body: [
+        field("category", "string", true, t("`UTILITY`, `MARKETING` o `AUTHENTICATION`.", "`UTILITY`, `MARKETING` or `AUTHENTICATION`.", "`UTILITY`, `MARKETING` ou `AUTHENTICATION`.")),
+        field("components", "array", true, t("Componentes como en la creación.", "Components as in creation.", "Componentes como na criação.")),
+      ],
+      example: { body: { category: "UTILITY", components: [{ type: "BODY", text: "Aprovecha 20% de descuento hoy." }] } },
+      response: { status: 200, body: { ok: true, category_advice: { selected_category: "UTILITY", suggested_category: "MARKETING", likely_match: false, confidence: "medium", warning: "The content looks more consistent with MARKETING than UTILITY. Meta may reclassify or reject this template.", signals: ["discount"] } } },
+    },
+    {
+      id: "create-template",
+      method: "POST",
+      path: "/v1/templates",
+      scope: "templates:write",
+      title: t("Crear una plantilla", "Create a template", "Criar um modelo"),
+      summary: t(
+        "Envía la plantilla a Meta para aprobación y guarda una copia. Llega como `PENDING`; el cambio de estado llega por webhook (`template.status_updated`) o al sincronizar.",
+        "Submits the template to Meta for approval and stores a copy. It starts as `PENDING`; the status change arrives by webhook (`template.status_updated`) or on sync.",
+        "Envia o modelo para aprovação da Meta e guarda uma cópia. Começa como `PENDING`; a mudança de status chega por webhook (`template.status_updated`) ou ao sincronizar.",
+      ),
+      notes: [t(
+        "Con `Idempotency-Key`, repetir la misma petición devuelve el resultado original con `idempotent_replay: true` y no llama otra vez a Meta.",
+        "With `Idempotency-Key`, repeating the same request returns the original result with `idempotent_replay: true` and does not call Meta again.",
+        "Com `Idempotency-Key`, repetir a mesma requisição devolve o resultado original com `idempotent_replay: true` e não chama a Meta de novo.",
+      )],
+      body: [
+        fromBody(),
+        field("name", "string", true, t("Minúsculas, números y `_`.", "Lowercase letters, numbers and `_`.", "Minúsculas, números e `_`.")),
+        field("language", "string", true, t("Código de Meta: `es_MX`, `en_US`, `pt_BR`…", "Meta code: `es_MX`, `en_US`, `pt_BR`…", "Código da Meta: `es_MX`, `en_US`, `pt_BR`…")),
+        field("category", "string", true, t("`UTILITY`, `MARKETING` o `AUTHENTICATION`.", "`UTILITY`, `MARKETING` or `AUTHENTICATION`.", "`UTILITY`, `MARKETING` ou `AUTHENTICATION`.")),
+        field("components", "array", true, t("Componentes de Meta (`HEADER`, `BODY`, `FOOTER`, `BUTTONS`) con ejemplos de cada variable.", "Meta components (`HEADER`, `BODY`, `FOOTER`, `BUTTONS`) with an example for each variable.", "Componentes da Meta (`HEADER`, `BODY`, `FOOTER`, `BUTTONS`) com exemplo de cada variável.")),
+        field("parameter_format", "string", false, t("`POSITIONAL` (`{{1}}`, por defecto) o `NAMED` (`{{nombre}}`).", "`POSITIONAL` (`{{1}}`, default) or `NAMED` (`{{nombre}}`).", "`POSITIONAL` (`{{1}}`, padrão) ou `NAMED` (`{{nombre}}`).")),
+        field("message_send_ttl_seconds", "integer", false, t("Cuánto intenta Meta entregar el mensaje, si la categoría lo permite.", "How long Meta keeps trying to deliver, when the category allows it.", "Quanto tempo a Meta tenta entregar, se a categoria permitir.")),
+      ],
+      example: {
+        headers: { "Idempotency-Key": "plantilla-pedido-listo-v1" },
+        body: { from: SAMPLE.from, name: "pedido_listo", language: "es_MX", category: "UTILITY", components: [{ type: "BODY", text: "Hola {{1}}, tu pedido {{2}} está listo para recoger.", example: { body_text: [["Ana", "A-1024"]] } }] },
+      },
+      response: { status: 200, body: { ok: true, meta_waba_id: WABA, template_id: "987654321098765", status: "PENDING", parameter_format: "POSITIONAL", category_advice: { selected_category: "UTILITY", suggested_category: "UTILITY", likely_match: true, confidence: "medium", warning: null, signals: ["order"] } } },
+      errors: ["phone_not_found", "sender_waba_mismatch", "idempotency_key_reused_with_different_request"],
+    },
+    {
+      id: "upload-template-media",
+      method: "POST",
+      path: "/v1/templates/media",
+      scope: "templates:write",
+      title: t("Subir el medio de un encabezado", "Upload header media", "Enviar a mídia do cabeçalho"),
+      summary: t(
+        "Sube la imagen, video o documento de ejemplo que Meta pide para aprobar una plantilla con encabezado. Devuelve el `handle` para `components[].example.header_handle`.",
+        "Uploads the sample image, video or document Meta requires to approve a template with a media header. Returns the `handle` for `components[].example.header_handle`.",
+        "Envia a imagem, vídeo ou documento de exemplo que a Meta pede para aprovar um modelo com cabeçalho. Devolve o `handle` para `components[].example.header_handle`.",
+      ),
+      notes: [t(
+        "Si mandas `template_name`, `template_language` y `media_type`, ese archivo queda como medio por defecto al enviar la plantilla.",
+        "If you send `template_name`, `template_language` and `media_type`, the file becomes the default media when sending the template.",
+        "Se enviar `template_name`, `template_language` e `media_type`, o arquivo vira a mídia padrão ao enviar o modelo.",
+      )],
+      body: [
+        fromBody(),
+        field("source_url", "string", false, t("URL HTTPS pública del archivo. Mejor para archivos grandes. Usa esto o `file_base64`.", "Public HTTPS URL of the file. Better for large files. Use this or `file_base64`.", "URL HTTPS pública do arquivo. Melhor para arquivos grandes. Use isto ou `file_base64`.")),
+        field("file_base64", "string", false, t("Contenido en base64, con `file_name` y `file_type`.", "Base64 contents, with `file_name` and `file_type`.", "Conteúdo em base64, com `file_name` e `file_type`.")),
+        field("file_name", "string", false, t("Nombre del archivo (con `file_base64`).", "File name (with `file_base64`).", "Nome do arquivo (com `file_base64`).")),
+        field("file_type", "string", false, t("Tipo MIME (con `file_base64`).", "MIME type (with `file_base64`).", "Tipo MIME (com `file_base64`).")),
+        field("template_name", "string", false, t("Plantilla a la que se asocia el medio por defecto.", "Template that gets this default media.", "Modelo que recebe essa mídia padrão.")),
+        field("template_language", "string", false, t("Idioma de esa plantilla.", "That template's language.", "Idioma desse modelo.")),
+        field("media_type", "string", false, t("`image`, `video` o `document`.", "`image`, `video` or `document`.", "`image`, `video` ou `document`.")),
+      ],
+      example: { body: { from: SAMPLE.from, source_url: "https://example.com/oferta-enero.jpg", template_name: "oferta_enero", template_language: "es_MX", media_type: "image" } },
+      response: { status: 200, body: { ok: true, handle: "4::aW1hZ2UvanBlZw==:ARZxY2…" } },
+      errors: ["phone_not_found", "invalid_media_url", "unsupported_or_too_large_media"],
+    },
+    {
+      id: "delete-template",
+      method: "POST",
+      path: "/v1/templates/delete",
+      scope: "templates:write",
+      title: t("Borrar una plantilla", "Delete a template", "Apagar um modelo"),
+      summary: t("Borra la plantilla en Meta y en Easyhook. Meta no deja reutilizar el nombre durante 30 días.", "Deletes the template in Meta and in Easyhook. Meta blocks the name for 30 days.", "Apaga o modelo na Meta e no Easyhook. A Meta bloqueia o nome por 30 dias."),
+      body: [fromBody(), field("template_id", "string", true, t("`id` de Easyhook que devuelve [Listar plantillas](#list-templates).", "Easyhook `id` returned by [List templates](#list-templates).", "`id` do Easyhook que [Listar modelos](#list-templates) devolve."))],
+      example: { body: { from: SAMPLE.from, template_id: template.id } },
+      response: { status: 200, body: { ok: true } },
+      errors: ["phone_or_template_not_found", "sender_waba_mismatch"],
+    },
+  ],
+};
