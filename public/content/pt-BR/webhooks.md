@@ -1527,16 +1527,3 @@ O gatilho obtém essas escolhas a partir de `GET /v1/webhooks/options`. O endpoi
 - As entregas usam uma caixa de saída persistente e voltam a tentar requisições falhadas até cinco vezes com o backoff. Easyhook honra uma válida `Retry-After` resposta e suporta replay controlado através `POST /v1/webhooks/{id}/replay`.
 
 Os meios de comunicação de entrada são retidos por até seis meses. `10 GB/month` transferência e `100 GB` armazenamento activo de meios de comunicação social recebidos; o excesso documentado aplica-se para além dessas quotas.
-
-## Endpoints internos da Meta
-
-Os clientes não chamam a estes objectivos:
-
-```http
-GET  /v1/meta/whatsapp/webhook
-POST /v1/meta/whatsapp/webhook
-GET  /v1/meta/messaging/webhook
-POST /v1/meta/messaging/webhook
-```
-
-Easyhook verifica Meta assinaturas, armazena cada evento, atualiza o portal e, em seguida, fornece apenas assinaturas correspondentes ao cliente.

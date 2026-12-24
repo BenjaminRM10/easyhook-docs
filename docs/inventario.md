@@ -16,8 +16,8 @@ La tabla completa se regenera con `node scripts/inventory.mjs --write` y está e
   incluye el formato JSON, reglas de reintento, `delivery_state`, `retryable` y
   códigos de Meta.
 - Las rutas del portal, callbacks de proveedores y mantenimiento interno se
-  excluyeron de la referencia pública. La tabla conserva cuatro menciones
-  heredadas que siguen pendientes de retirar de contenido histórico.
+  excluyeron de la referencia pública. El inventario no conserva menciones de
+  rutas no públicas.
 
 ## Estructura publicada
 
