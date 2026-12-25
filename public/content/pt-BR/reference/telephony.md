@@ -131,7 +131,7 @@ print(response.status_code, response.json())
       "id": "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5968",
       "provider": "telnyx",
       "phone_number": "+13125550100",
-      "display_name": "Ventas Chicago",
+      "display_name": "Vendas Chicago",
       "status": "active",
       "capabilities": [
         "sms.outbound",
@@ -460,7 +460,7 @@ print(response.status_code, response.json())
   "destinations": [
     {
       "kind": "portal_app",
-      "label": "Equipo",
+      "label": "Equipe",
       "phone_number": null,
       "priority": 1
     }
@@ -516,7 +516,7 @@ curl -X PATCH "https://api.easyhook.dev/v1/call-routing?phone_id=8e7d6c5b-4a39-4
     "destinations": [
       {
         "kind": "portal_app",
-        "label": "Equipo",
+        "label": "Equipe",
         "priority": 1
       }
     ]
@@ -536,7 +536,7 @@ const response = await fetch("https://api.easyhook.dev/v1/call-routing?phone_id=
     "destinations": [
       {
         "kind": "portal_app",
-        "label": "Equipo",
+        "label": "Equipe",
         "priority": 1
       }
     ]
@@ -559,7 +559,7 @@ response = requests.patch(
         "destinations": [
             {
                 "kind": "portal_app",
-                "label": "Equipo",
+                "label": "Equipe",
                 "priority": 1
             }
         ]
@@ -580,7 +580,7 @@ print(response.status_code, response.json())
   "destinations": [
     {
       "kind": "portal_app",
-      "label": "Equipo",
+      "label": "Equipe",
       "phone_number": null,
       "priority": 1
     }
@@ -861,7 +861,7 @@ curl -X POST "https://api.easyhook.dev/v1/whatsapp/calling/permissions" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "¿Podemos llamarte para ayudarte con tu pedido?"
+    "body": "Podemos ligar para ajudar com seu pedido?"
   }'
 ```
 
@@ -875,7 +875,7 @@ const response = await fetch("https://api.easyhook.dev/v1/whatsapp/calling/permi
   body: JSON.stringify({
     "from": "15550100002",
     "to": "15550100003",
-    "body": "¿Podemos llamarte para ayudarte con tu pedido?"
+    "body": "Podemos ligar para ajudar com seu pedido?"
   }),
 });
 console.log(response.status, await response.json());
@@ -892,7 +892,7 @@ response = requests.post(
     json={
         "from": "15550100002",
         "to": "15550100003",
-        "body": "¿Podemos llamarte para ayudarte con tu pedido?"
+        "body": "Podemos ligar para ajudar com seu pedido?"
     },
 )
 print(response.status_code, response.json())
@@ -1105,7 +1105,7 @@ Liga por telefone (`channel: "phone"`) ou WhatsApp (`channel: "whatsapp"`). O cu
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/calls" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: llamada-crm-1842" \
+  -H "Idempotency-Key: chamada-crm-1842" \
   -H "Content-Type: application/json" \
   -d '{
     "channel": "phone",
@@ -1121,7 +1121,7 @@ const response = await fetch("https://api.easyhook.dev/v1/calls", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.EASYHOOK_API_KEY}`,
-    "Idempotency-Key": "llamada-crm-1842",
+    "Idempotency-Key": "chamada-crm-1842",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -1142,7 +1142,7 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/calls",
-    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "llamada-crm-1842"},
+    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "chamada-crm-1842"},
     json={
         "channel": "phone",
         "from": "+13125550100",

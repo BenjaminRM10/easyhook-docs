@@ -52,7 +52,7 @@ print(response.status_code, response.json())
 {
   "scheduled_message": {
     "id": "8d4f2b6a-3e1c-4a7d-9f50-6c2b8e1a0d37",
-    "client_reference": "recordatorio-cita-311",
+    "client_reference": "lembrete-consulta-311",
     "kind": "whatsapp_template",
     "status": "sent",
     "scheduled_at": "2027-01-09T15:00:00.000Z",

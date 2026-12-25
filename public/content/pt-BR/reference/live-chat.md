@@ -209,7 +209,7 @@ O navegador abre uma sessão de visitante. Devolve um `access_token` de 15 minut
 
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -H "Content-Type: application/json" \
   -d '{
     "public_key": "eh_chat_pk_Q2xpZW50ZTQy_vB3kR8mN1pX6sT9wY2zA5cD7",
@@ -222,7 +222,7 @@ curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions" \
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions", {
   method: "POST",
   headers: {
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -239,7 +239,7 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/live-chat/sessions",
-    headers={"Origin": "https://tienda.example.com"},
+    headers={"Origin": "https://loja.example.com"},
     json={
         "public_key": "eh_chat_pk_Q2xpZW50ZTQy_vB3kR8mN1pX6sT9wY2zA5cD7",
         "turnstile_token": "TURNSTILE_RESPONSE",
@@ -260,7 +260,7 @@ print(response.status_code, response.json())
   "user_id": "ehusr_7h3k1m9q2w5x",
   "conversation_id": "ehconv_4k2m9q7x1p3v8w5z",
   "channel": {
-    "name": "Soporte Tienda"
+    "name": "Suporte da Loja"
   }
 }
 ```
@@ -291,7 +291,7 @@ Troca o `refresh_token` por um par novo antes do `access_token` vencer. Os dois 
 
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions/refresh" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -H "Content-Type: application/json" \
   -d '{
     "refresh_token": "eh_chat_refresh_Hq3nV8kP2xR7mT4wZ9bC6dF1gJ5sL0aE3uY8iO2"
@@ -302,7 +302,7 @@ curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions/refresh" \
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/refresh", {
   method: "POST",
   headers: {
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -317,7 +317,7 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/live-chat/sessions/refresh",
-    headers={"Origin": "https://tienda.example.com"},
+    headers={"Origin": "https://loja.example.com"},
     json={
         "refresh_token": "eh_chat_refresh_Hq3nV8kP2xR7mT4wZ9bC6dF1gJ5sL0aE3uY8iO2"
     },
@@ -367,10 +367,10 @@ O visitante escreve na conversa com a sua equipe. Chega ao Inbox e aos webhooks 
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions/current/messages" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -H "Content-Type: application/json" \
   -d '{
-    "body": "Necesito ayuda con mi pedido",
+    "body": "Preciso de ajuda com meu pedido",
     "client_message_id": "web_01JABCDEF"
   }'
 ```
@@ -380,11 +380,11 @@ const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/cur
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "body": "Necesito ayuda con mi pedido",
+    "body": "Preciso de ajuda com meu pedido",
     "client_message_id": "web_01JABCDEF"
   }),
 });
@@ -398,9 +398,9 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/messages",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
     json={
-        "body": "Necesito ayuda con mi pedido",
+        "body": "Preciso de ajuda com meu pedido",
         "client_message_id": "web_01JABCDEF"
     },
 )
@@ -446,14 +446,14 @@ Devolve as mensagens da conversa do visitante, com edições, exclusões e reaç
 ```bash
 curl "https://api.easyhook.dev/v1/live-chat/sessions/current/messages?after=2027-01-09T17%3A00%3A00.000Z&limit=50" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com"
+  -H "Origin: https://loja.example.com"
 ```
 
 ```javascript
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/current/messages?after=2027-01-09T17%3A00%3A00.000Z&limit=50", {
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
   },
 });
 console.log(response.status, await response.json());
@@ -466,7 +466,7 @@ import requests
 
 response = requests.get(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/messages?after=2027-01-09T17%3A00%3A00.000Z&limit=50",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
 )
 print(response.status_code, response.json())
 ```
@@ -483,7 +483,7 @@ print(response.status_code, response.json())
       "direction": "in",
       "type": "text",
       "status": "received",
-      "body": "Necesito ayuda con mi pedido",
+      "body": "Preciso de ajuda com meu pedido",
       "media": null,
       "sent_at": "2027-01-09T18:00:00.000Z",
       "edited": false,
@@ -533,7 +533,7 @@ Aplica uma ação na conversa do visitante. Repetir o mesmo `client_action_id` n
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions/current/actions" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -H "Content-Type: application/json" \
   -d '{
     "action": "reaction",
@@ -548,7 +548,7 @@ const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/cur
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -568,7 +568,7 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/actions",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
     json={
         "action": "reaction",
         "message_id": "lc_9f3a2b7c1d4e5f60",
@@ -611,14 +611,14 @@ Diz se alguém está digitando e até onde cada lado leu.
 ```bash
 curl "https://api.easyhook.dev/v1/live-chat/sessions/current/state" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com"
+  -H "Origin: https://loja.example.com"
 ```
 
 ```javascript
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/current/state", {
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
   },
 });
 console.log(response.status, await response.json());
@@ -631,7 +631,7 @@ import requests
 
 response = requests.get(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/state",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
 )
 print(response.status_code, response.json())
 ```
@@ -676,7 +676,7 @@ Devolve um arquivo da conversa do visitante. Não dá acesso a arquivos de outra
 ```bash
 curl "https://api.easyhook.dev/v1/live-chat/sessions/current/media/0c2b6f9e-7a41-4d1e-9b35-8f2a6d4c1e90" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -L -o archivo
 ```
 
@@ -686,7 +686,7 @@ import { writeFile } from "node:fs/promises";
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/current/media/0c2b6f9e-7a41-4d1e-9b35-8f2a6d4c1e90", {
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
   },
 });
 if (!response.ok) throw new Error(JSON.stringify(await response.json()));
@@ -700,7 +700,7 @@ import requests
 
 response = requests.get(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/media/0c2b6f9e-7a41-4d1e-9b35-8f2a6d4c1e90",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
 )
 response.raise_for_status()
 with open("archivo", "wb") as file:
@@ -735,14 +735,14 @@ Devolve as conversas diretas e grupos do usuário da sessão.
 ```bash
 curl "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com"
+  -H "Origin: https://loja.example.com"
 ```
 
 ```javascript
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/current/conversations", {
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
   },
 });
 console.log(response.status, await response.json());
@@ -755,7 +755,7 @@ import requests
 
 response = requests.get(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
 )
 print(response.status_code, response.json())
 ```
@@ -815,14 +815,14 @@ Devolve as mensagens de uma conversa da qual o usuário é membro.
 ```bash
 curl "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/messages?limit=50" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com"
+  -H "Origin: https://loja.example.com"
 ```
 
 ```javascript
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/messages?limit=50", {
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
   },
 });
 console.log(response.status, await response.json());
@@ -835,7 +835,7 @@ import requests
 
 response = requests.get(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/messages?limit=50",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
 )
 print(response.status_code, response.json())
 ```
@@ -852,7 +852,7 @@ print(response.status_code, response.json())
       "direction": "in",
       "type": "text",
       "status": "received",
-      "body": "Necesito ayuda con mi pedido",
+      "body": "Preciso de ajuda com meu pedido",
       "media": null,
       "sent_at": "2027-01-09T18:00:00.000Z",
       "edited": false,
@@ -906,10 +906,10 @@ Envia uma mensagem como o usuário da sessão. O remetente sempre vem da sessão
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/messages" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -H "Content-Type: application/json" \
   -d '{
-    "body": "¿Lo vemos mañana?",
+    "body": "Podemos ver isso amanhã?",
     "client_message_id": "web_01JABCDEG"
   }'
 ```
@@ -919,11 +919,11 @@ const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/cur
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "body": "¿Lo vemos mañana?",
+    "body": "Podemos ver isso amanhã?",
     "client_message_id": "web_01JABCDEG"
   }),
 });
@@ -937,9 +937,9 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/messages",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
     json={
-        "body": "¿Lo vemos mañana?",
+        "body": "Podemos ver isso amanhã?",
         "client_message_id": "web_01JABCDEG"
     },
 )
@@ -996,7 +996,7 @@ As mesmas ações do visitante, em uma conversa do app.
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/actions" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com" \
+  -H "Origin: https://loja.example.com" \
   -H "Content-Type: application/json" \
   -d '{
     "action": "read",
@@ -1009,7 +1009,7 @@ const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/cur
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -1027,7 +1027,7 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/actions",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
     json={
         "action": "read",
         "client_action_id": "action_01JABCDEH"
@@ -1075,14 +1075,14 @@ Diz quais membros estão digitando.
 ```bash
 curl "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/state" \
   -H "Authorization: Bearer $LIVE_CHAT_ACCESS_TOKEN" \
-  -H "Origin: https://tienda.example.com"
+  -H "Origin: https://loja.example.com"
 ```
 
 ```javascript
 const response = await fetch("https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/state", {
   headers: {
     Authorization: `Bearer ${process.env.LIVE_CHAT_ACCESS_TOKEN}`,
-    "Origin": "https://tienda.example.com",
+    "Origin": "https://loja.example.com",
   },
 });
 console.log(response.status, await response.json());
@@ -1095,7 +1095,7 @@ import requests
 
 response = requests.get(
     "https://api.easyhook.dev/v1/live-chat/sessions/current/conversations/ehconv_4k2m9q7x1p3v8w5z/state",
-    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://tienda.example.com"},
+    headers={"Authorization": f"Bearer {os.environ['LIVE_CHAT_ACCESS_TOKEN']}", "Origin": "https://loja.example.com"},
 )
 print(response.status_code, response.json())
 ```

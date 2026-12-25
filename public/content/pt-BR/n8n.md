@@ -1,91 +1,91 @@
 # n8n {#n8n}
 
-El paquete `n8n-nodes-easyhook` agrega tres nodos a n8n: **Easyhook** para enviar y administrar, **Easyhook Trigger** para recibir eventos y **Easyhook Session** para Live Chat y onboarding sin llave de organización.
+O pacote `n8n-nodes-easyhook` adiciona três nós ao n8n: **Easyhook** para enviar e administrar, **Easyhook Trigger** para receber eventos e **Easyhook Session** para Live Chat e onboarding sem chave da organização.
 
-> **Versión.** Esta página describe `n8n-nodes-easyhook` 0.3.0. Los flujos guardados con versiones anteriores siguen funcionando.
+> **Versão.** Esta página descreve o `n8n-nodes-easyhook` 0.3.0. Os workflows salvos com versões anteriores continuam funcionando.
 
 ## Instalar {#install}
 
-En n8n abre **Settings > Community Nodes**, elige **Install** y escribe:
+No n8n, abra **Settings > Community Nodes**, escolha **Install** e digite:
 
 ```text
 n8n-nodes-easyhook
 ```
 
-En n8n autoalojado también puedes instalarlo con npm en la carpeta de nodos personalizados.
+No n8n auto-hospedado, você também pode instalá-lo com npm na pasta de nós personalizados.
 
 ## Credencial {#credentials}
 
-Crea una credencial **Easyhook API** con tu llave `eh_live_...`. n8n la prueba con `GET /v1/me`, así que no necesitas elegir un número para validarla. Usa una llave con solo los permisos que tus flujos necesitan ([Permisos de llaves](/permissions)).
+Crie uma credencial **Easyhook API** com a sua chave `eh_live_...`. O n8n a testa com `GET /v1/me`, então você não precisa escolher um número para validá-la. Use uma chave só com as permissões de que seus workflows precisam ([Permissões de chaves](/permissions)).
 
-## Recibir eventos {#trigger}
+## Receber eventos {#trigger}
 
-1. Agrega **Easyhook Trigger** como primer nodo y elige la credencial.
-2. Elige el proveedor (WhatsApp, Gmail…). El nodo carga solo los eventos y alcances compatibles.
-3. Elige el alcance: toda la organización, una cuenta de WhatsApp Business, un número o un canal.
-4. Activa el flujo.
+1. Adicione o **Easyhook Trigger** como primeiro nó e escolha a credencial.
+2. Escolha o provedor (WhatsApp, Gmail…). O nó carrega só os eventos e escopos compatíveis.
+3. Escolha o escopo: a organização inteira, uma conta do WhatsApp Business, um número ou um canal.
+4. Ative o workflow.
 
-Al activarlo, n8n crea la suscripción en Easyhook y guarda el secreto HMAC; al desactivarlo, la borra. No copies nada al portal. Cada ejecución recibe el evento en el [formato normal](/webhooks).
+Ao ativá-lo, o n8n cria a assinatura no Easyhook e guarda o segredo HMAC; ao desativá-lo, a assinatura é excluída. Não é preciso copiar nada para o portal. Cada execução recebe o evento no [formato padrão](/webhooks).
 
-Para responder, usa `account.id` como remitente y `contact.id` como destinatario en el nodo **Easyhook**.
+Para responder, use `account.id` como remetente e `contact.id` como destinatário no nó **Easyhook**.
 
-## Enviar un mensaje {#send}
+## Enviar uma mensagem {#send}
 
-En el nodo **Easyhook**:
+No nó **Easyhook**:
 
 - **Resource:** Message
 - **Operation:** Send Text
-- **Channel:** el número o canal (se llena con tus remitentes)
-- **To:** `{{ $json.contact.id }}` si viene del Trigger
-- **Body:** el texto
+- **Channel:** o número ou canal (preenchido com seus remetentes)
+- **To:** `{{ $json.contact.id }}` quando vem do Trigger
+- **Body:** o texto
 
-Con **Delivery: Humanized** marca como leído y muestra "escribiendo…" antes de enviar. Para programar, abre **Additional Options** y llena **Schedule At** (y, si quieres, **Expires At**).
+Com **Delivery: Humanized**, a mensagem é marcada como lida e aparece "digitando…" antes do envio. Para agendar, abra **Additional Options** e preencha **Schedule At** (e, se quiser, **Expires At**).
 
-Si la ventana de 24 horas está cerrada, el nodo falla con `customer_service_window_closed`. Usa **WhatsApp > Send Template**.
+Se a janela de 24 horas estiver fechada, o nó falha com `customer_service_window_closed`. Use **WhatsApp > Send Template**.
 
-## Recursos del nodo Easyhook {#resources}
+## Recursos do nó Easyhook {#resources}
 
-| Recurso | Para qué |
+| Recurso | Para que serve |
 | --- | --- |
-| Message | Texto, archivos, botones y respuestas rápidas en cualquier canal |
-| Message Control | Leído, escribiendo, responder citando y reaccionar |
-| WhatsApp | Plantillas, Flows y registrar o pedir consentimiento |
-| Template | Listar, sincronizar, revisar categoría, crear, subir encabezado y borrar plantillas |
-| WhatsApp Flow | Crear, publicar, borrar y leer respuestas de Flows |
-| WhatsApp Consent | Configurar y activar el consentimiento de la cuenta |
-| Email | Enviar, responder, reenviar, marcar, archivar y borradores |
-| Conversation | Listar conversaciones, leer mensajes y esperar el siguiente |
-| Scheduled Message | Consultar o cancelar un envío programado |
-| Media | Subir, listar, descargar y borrar archivos; enviar un archivo temporal por Messenger o Instagram |
-| Account | Probar la llave, listar remitentes, revisar su salud y guardar nombres de contactos |
-| Webhook | Administrar suscripciones propias: crear, pausar, reanudar, reintentar y reenviar historial |
-| Onboarding | Crear o mandar enlaces de onboarding para tus clientes |
-| Telecom, Call Routing, WhatsApp Calling, Voice Call | Números, reparto de llamadas, permisos de llamada y llamadas humanas o con IA |
-| Live Chat | Firmar identidades y crear conversaciones de tu app |
+| Message | Texto, arquivos, botões e respostas rápidas em qualquer canal |
+| Message Control | Lido, digitando, responder citando e reagir |
+| WhatsApp | Modelos, Flows e registrar ou pedir consentimento |
+| Template | Listar, sincronizar, revisar categoria, criar, enviar cabeçalho e excluir modelos |
+| WhatsApp Flow | Criar, publicar e excluir Flows e ler as respostas |
+| WhatsApp Consent | Configurar e ativar o consentimento da conta |
+| Email | Enviar, responder, encaminhar, marcar, arquivar e rascunhos |
+| Conversation | Listar conversas, ler mensagens e esperar a próxima |
+| Scheduled Message | Consultar ou cancelar um envio agendado |
+| Media | Enviar, listar, baixar e excluir arquivos; enviar um arquivo temporário pelo Messenger ou Instagram |
+| Account | Testar a chave, listar remetentes, verificar a saúde deles e salvar nomes de contatos |
+| Webhook | Administrar suas próprias assinaturas: criar, pausar, retomar, reenviar entregas e reenviar histórico |
+| Onboarding | Criar ou enviar links de onboarding para seus clientes |
+| Telecom, Call Routing, WhatsApp Calling, Voice Call | Números, distribuição de chamadas, permissões para ligar e chamadas humanas ou com IA |
+| Live Chat | Assinar identidades e criar conversas do seu app |
 
-El recurso **Webhook** es para suscripciones que administras tú. El Trigger maneja la suya; no crees otra para el mismo flujo.
+O recurso **Webhook** é para assinaturas que você mesmo administra. O Trigger cuida da dele; não crie outra para o mesmo workflow.
 
-Cada operación corresponde a una ruta de la API; la lista completa está en el [inventario del paquete](https://github.com/BenjaminRM10/n8n-nodes-easyhook/blob/main/docs/inventory.md). Desconectar remitentes y comprar números no están en n8n: se hacen en el portal.
+Cada operação corresponde a uma rota da API; a lista completa está no [inventário do pacote](https://github.com/BenjaminRM10/n8n-nodes-easyhook/blob/main/docs/inventory.md). Desconectar remetentes e comprar números não estão disponíveis no n8n: isso é feito no portal.
 
 ## Easyhook Session {#session}
 
-Este nodo no usa la credencial de la organización. Recibe en cada ítem el token de una sesión:
+Este nó não usa a credencial da organização. Ele recebe em cada item o token de uma sessão:
 
-- **Visitor:** abre una sesión de Live Chat con la llave pública del widget y el origen permitido, y luego lee, envía y actúa como ese visitante.
-- **Hosted:** consulta una sesión de onboarding y empieza la autorización del proveedor.
+- **Visitor:** abre uma sessão de Live Chat com a chave pública do widget e a origem permitida e, em seguida, lê, envia e age como esse visitante.
+- **Hosted:** consulta uma sessão de onboarding e inicia a autorização do provedor.
 
-Los tokens de sesión, los enlaces de onboarding y los secretos son sensibles. En los flujos que los usan, desactiva el guardado de datos de ejecución y no los mandes a un modelo de IA.
+Tokens de sessão, links de onboarding e segredos são sensíveis. Nos workflows que os usam, desative o salvamento dos dados de execução e não os envie a um modelo de IA.
 
-## Errores {#errors}
+## Erros {#errors}
 
-Cuando una llamada falla, el nodo conserva el código de Easyhook. Con **Continue On Fail**, la salida trae `error_code`, `request_id`, `http_status`, `retryable`, `delivery_state` y `required_action`. Usa esos campos para decidir; un envío fallido nunca cuenta como entregado. Los códigos están en [Errores](/errors).
+Quando uma chamada falha, o nó mantém o código do Easyhook. Com **Continue On Fail**, a saída traz `error_code`, `request_id`, `http_status`, `retryable`, `delivery_state` e `required_action`. Use esses campos para decidir; um envio que falhou nunca conta como entregue. Os códigos estão em [Erros](/errors).
 
-## Historial de Coexistence {#history}
+## Histórico do Coexistence {#history}
 
-Para recibir el historial que importa un número en Coexistence:
+Para receber o histórico que um número em Coexistence importa:
 
-1. Crea un flujo con **Easyhook Trigger**, proveedor WhatsApp y evento **Coexistence history (`history.*`)**.
-2. Actívalo **antes** de conectar el número o de pedir la sincronización.
-3. Cada lote llega en una ejecución con hasta 100 ítems. `message.direction` dice si es entrante (`in`) o saliente (`out`) y `message.source` es `history`.
+1. Crie um workflow com **Easyhook Trigger**, provedor WhatsApp e evento **Coexistence history (`history.*`)**.
+2. Ative-o **antes** de conectar o número ou de pedir a sincronização.
+3. Cada lote chega em uma execução com até 100 itens. `message.direction` indica se é recebida (`in`) ou enviada (`out`) e `message.source` é `history`.
 
-Si el flujo estaba apagado o falló, corrígelo y usa **Reenviar historial** en el portal o **Webhook > Replay History**. No hace falta reconectar el número.
+Se o workflow estava desligado ou falhou, corrija-o e use **Reenviar histórico** no portal ou **Webhook > Replay History**. Não é preciso reconectar o número.

@@ -1,19 +1,19 @@
 # Receber mensagens {#receive}
 
-Cuando un cliente te escribe, Easyhook manda un evento a tu servidor con un `POST`. El formato es el mismo en todos los canales. Esta guía crea la suscripción, verifica la firma y responde bien.
+Quando um cliente escreve para você, o Easyhook envia um evento ao seu servidor com um `POST`. O formato é o mesmo em todos os canais. Este guia cria a assinatura do webhook, valida a assinatura HMAC de cada entrega e mostra como responder corretamente.
 
-## 1. Prepara una URL {#url}
+## 1. Prepare uma URL {#url}
 
-Necesitas una URL HTTPS pública que acepte `POST` con JSON. Para probar sin servidor, usa una URL temporal de un servicio como webhook.site; para desarrollo local, un túnel como `cloudflared` o `ngrok`.
+Você precisa de uma URL HTTPS pública que aceite `POST` com JSON. Para testar sem servidor, use uma URL temporária de um serviço como o webhook.site; para desenvolvimento local, um túnel como `cloudflared` ou `ngrok`.
 
-## 2. Crea la suscripción {#create}
+## 2. Crie a assinatura {#create}
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/webhooks \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Mi servidor",
+    "name": "Meu servidor",
     "url": "https://example.com/webhooks/easyhook",
     "providers": ["whatsapp"],
     "events": ["message.*", "status.*"],
@@ -21,7 +21,7 @@ curl -X POST https://api.easyhook.dev/v1/webhooks \
   }'
 ```
 
-La respuesta trae `secret` **una sola vez**. Guárdalo en una variable de entorno: con él verificas cada entrega.
+A resposta traz `secret` **uma única vez**. Guarde-o em uma variável de ambiente: com ele você verifica cada entrega.
 
 ```json
 {
@@ -30,15 +30,15 @@ La respuesta trae `secret` **una sola vez**. Guárdalo en una variable de entorn
 }
 ```
 
-- `providers` elige los canales; `["*"]` los recibe todos.
-- `events` filtra: `message.*` son los mensajes que llegan y `status.*` las confirmaciones de entrega y lectura. La lista está en [Eventos de webhook](/webhooks#filters).
-- `scope` limita a un número (`{ "type": "phone", "from": "15550100002" }`), a una cuenta de WhatsApp Business (`waba`) o a un canal (`channel`).
+- `providers` escolhe os canais; `["*"]` recebe todos.
+- `events` filtra: `message.*` são as mensagens recebidas e `status.*` as confirmações de entrega e leitura. A lista está em [Eventos de webhook](/webhooks#filters).
+- `scope` limita a um número (`{ "type": "phone", "from": "15550100002" }`), a uma conta do WhatsApp Business (`waba`) ou a um canal (`channel`).
 
-También puedes crearla en el portal, en **Webhooks**.
+Você também pode criá-la no portal, em **Webhooks**.
 
-## 3. Verifica la firma {#verify}
+## 3. Verifique a assinatura {#verify}
 
-Cada entrega trae `X-Easyhook-Signature: sha256=<hex>`: es el HMAC-SHA256 del cuerpo exacto que recibiste, con tu `secret`. Calcúlalo sobre los bytes crudos, antes de convertirlos a JSON.
+Cada entrega traz `X-Easyhook-Signature: sha256=<hex>`: é o HMAC-SHA256 do corpo exato que você recebeu, calculado com o seu `secret`. Calcule-o sobre os bytes brutos, antes de convertê-los para JSON.
 
 ```javascript
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -90,9 +90,9 @@ def easyhook():
     return "", 200
 ```
 
-## 4. Lee el evento {#event}
+## 4. Leia o evento {#event}
 
-Un mensaje de texto de WhatsApp llega así:
+Uma mensagem de texto do WhatsApp chega assim:
 
 ```json
 {
@@ -104,37 +104,37 @@ Un mensaje de texto de WhatsApp llega así:
   "message": {
     "id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
     "type": "text",
-    "text": "¿Ya quedó mi pedido?",
+    "text": "Meu pedido já está pronto?",
     "timestamp": "2027-01-08T16:00:00.000Z"
   }
 }
 ```
 
-Para contestar, usa `account.id` (o el número) como `from` y `contact.id` como `to` en [Enviar un texto](/reference/messages#send-text). Los demás tipos de mensaje y eventos están en [Eventos de webhook](/webhooks).
+Para responder, use `account.id` (ou o número) como `from` e `contact.id` como `to` em [Enviar um texto](/reference/messages#send-text). Os outros tipos de mensagem e eventos estão em [Eventos de webhook](/webhooks).
 
-## 5. Responde rápido {#respond}
+## 5. Responda rápido {#respond}
 
-- Responde `2xx` en menos de 10 segundos. Guarda el evento y procésalo después; no llames a otros servicios antes de responder.
-- Cualquier otra respuesta, o ninguna, cuenta como fallo. Easyhook reintenta hasta cinco veces con espera creciente y respeta `Retry-After`.
-- Easyhook no sigue redirecciones: la URL debe responder directamente.
-- La misma entrega puede llegar dos veces. Usa `id` del evento (o el encabezado `X-Easyhook-Delivery`) para descartar duplicados.
-- Si tu URL responde `404` o `410` muchas veces seguidas, Easyhook pausa la suscripción y te avisa por correo. Reanúdala con [`POST /v1/webhooks/{id}/resume`](/reference/webhooks#resume-webhook).
+- Responda `2xx` em menos de 10 segundos. Guarde o evento e processe-o depois; não chame outros serviços antes de responder.
+- Qualquer outra resposta, ou nenhuma, conta como falha. O Easyhook tenta de novo até cinco vezes, com espera crescente, e respeita `Retry-After`.
+- O Easyhook não segue redirecionamentos: a URL deve responder diretamente.
+- A mesma entrega pode chegar duas vezes. Use o `id` do evento (ou o cabeçalho `X-Easyhook-Delivery`) para descartar duplicados.
+- Se a sua URL responder `404` ou `410` muitas vezes seguidas, o Easyhook pausa a assinatura e avisa você por e-mail. Retome-a com [`POST /v1/webhooks/{id}/resume`](/reference/webhooks#resume-webhook).
 
-Recibir eventos y entregarlos no tiene costo.
+Receber e entregar eventos não tem custo.
 
 ## Recuperar eventos perdidos {#recover}
 
-- Las entregas que fallaron se reintentan con [`POST /v1/webhooks/{id}/replay`](/reference/webhooks#replay-webhook). Conservan su `id`.
-- Para cargar el historial importado de la app de WhatsApp Business en un sistema nuevo, usa [Reenviar el historial](/reference/webhooks#start-history-replay).
-- Para pausar sin borrar la suscripción, usa [`POST /v1/webhooks/{id}/pause`](/reference/webhooks#pause-webhook).
+- As entregas que falharam podem ser reenviadas com [`POST /v1/webhooks/{id}/replay`](/reference/webhooks#replay-webhook). Elas mantêm o `id`.
+- Para carregar em um sistema novo o histórico importado do app WhatsApp Business, use [Reenviar o histórico](/reference/webhooks#start-history-replay).
+- Para pausar sem apagar a assinatura, use [`POST /v1/webhooks/{id}/pause`](/reference/webhooks#pause-webhook).
 
-## Otras formas de autenticar {#auth-types}
+## Outras formas de autenticar {#auth-types}
 
-Si tu servidor no puede verificar HMAC, crea la suscripción con `auth_type`:
+Se o seu servidor não puder verificar HMAC, crie a assinatura com `auth_type`:
 
-| `auth_type` | Qué recibes |
+| `auth_type` | O que você recebe |
 | --- | --- |
-| `hmac` (por defecto) | `X-Easyhook-Signature: sha256=<hex>` |
+| `hmac` (padrão) | `X-Easyhook-Signature: sha256=<hex>` |
 | `bearer` | `Authorization: Bearer <secret>` |
-| `custom_header` | El encabezado que nombres en `auth_header_name`, con el secreto |
-| `none` | Nada. Solo para pruebas. |
+| `custom_header` | O cabeçalho que você indicar em `auth_header_name`, com o segredo |
+| `none` | Nada. Só para testes. |

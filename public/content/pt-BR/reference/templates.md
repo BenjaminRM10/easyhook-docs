@@ -53,8 +53,8 @@ print(response.status_code, response.json())
       "id": "4e2a7c10-9b3d-4f61-8a25-1c7e0d9b3f48",
       "template_id": "987654321098765",
       "meta_waba_id": "102938475610293",
-      "name": "pedido_listo",
-      "lang": "es_MX",
+      "name": "pedido_pronto",
+      "lang": "pt_BR",
       "status": "APPROVED",
       "parameter_format": "POSITIONAL"
     }
@@ -136,8 +136,8 @@ print(response.status_code, response.json())
     {
       "id": "987654321098765",
       "meta_waba_id": "102938475610293",
-      "name": "pedido_listo",
-      "language": "es_MX",
+      "name": "pedido_pronto",
+      "language": "pt_BR",
       "category": "UTILITY",
       "status": "APPROVED",
       "parameter_format": "POSITIONAL",
@@ -180,7 +180,7 @@ curl -X POST "https://api.easyhook.dev/v1/templates/classify" \
     "components": [
       {
         "type": "BODY",
-        "text": "Aprovecha 20% de descuento hoy."
+        "text": "Aproveite 20% de desconto hoje."
       }
     ]
   }'
@@ -198,7 +198,7 @@ const response = await fetch("https://api.easyhook.dev/v1/templates/classify", {
     "components": [
       {
         "type": "BODY",
-        "text": "Aprovecha 20% de descuento hoy."
+        "text": "Aproveite 20% de desconto hoje."
       }
     ]
   }),
@@ -219,7 +219,7 @@ response = requests.post(
         "components": [
             {
                 "type": "BODY",
-                "text": "Aprovecha 20% de descuento hoy."
+                "text": "Aproveite 20% de desconto hoje."
             }
         ]
     },
@@ -270,17 +270,17 @@ Envia o modelo para aprovação da Meta e guarda uma cópia. Começa como `PENDI
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/templates" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: plantilla-pedido-listo-v1" \
+  -H "Idempotency-Key: modelo-pedido-pronto-v1" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
-    "name": "pedido_listo",
-    "language": "es_MX",
+    "name": "pedido_pronto",
+    "language": "pt_BR",
     "category": "UTILITY",
     "components": [
       {
         "type": "BODY",
-        "text": "Hola {{1}}, tu pedido {{2}} está listo para recoger.",
+        "text": "Olá {{1}}, seu pedido {{2}} está pronto para retirada.",
         "example": {
           "body_text": [
             [
@@ -299,18 +299,18 @@ const response = await fetch("https://api.easyhook.dev/v1/templates", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.EASYHOOK_API_KEY}`,
-    "Idempotency-Key": "plantilla-pedido-listo-v1",
+    "Idempotency-Key": "modelo-pedido-pronto-v1",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
     "from": "15550100002",
-    "name": "pedido_listo",
-    "language": "es_MX",
+    "name": "pedido_pronto",
+    "language": "pt_BR",
     "category": "UTILITY",
     "components": [
       {
         "type": "BODY",
-        "text": "Hola {{1}}, tu pedido {{2}} está listo para recoger.",
+        "text": "Olá {{1}}, seu pedido {{2}} está pronto para retirada.",
         "example": {
           "body_text": [
             [
@@ -333,16 +333,16 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/templates",
-    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "plantilla-pedido-listo-v1"},
+    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "modelo-pedido-pronto-v1"},
     json={
         "from": "15550100002",
-        "name": "pedido_listo",
-        "language": "es_MX",
+        "name": "pedido_pronto",
+        "language": "pt_BR",
         "category": "UTILITY",
         "components": [
             {
                 "type": "BODY",
-                "text": "Hola {{1}}, tu pedido {{2}} está listo para recoger.",
+                "text": "Olá {{1}}, seu pedido {{2}} está pronto para retirada.",
                 "example": {
                     "body_text": [
                         [
@@ -420,8 +420,8 @@ curl -X POST "https://api.easyhook.dev/v1/templates/media" \
   -d '{
     "from": "15550100002",
     "source_url": "https://example.com/oferta-enero.jpg",
-    "template_name": "oferta_enero",
-    "template_language": "es_MX",
+    "template_name": "oferta_janeiro",
+    "template_language": "pt_BR",
     "media_type": "image"
   }'
 ```
@@ -436,8 +436,8 @@ const response = await fetch("https://api.easyhook.dev/v1/templates/media", {
   body: JSON.stringify({
     "from": "15550100002",
     "source_url": "https://example.com/oferta-enero.jpg",
-    "template_name": "oferta_enero",
-    "template_language": "es_MX",
+    "template_name": "oferta_janeiro",
+    "template_language": "pt_BR",
     "media_type": "image"
   }),
 });
@@ -455,8 +455,8 @@ response = requests.post(
     json={
         "from": "15550100002",
         "source_url": "https://example.com/oferta-enero.jpg",
-        "template_name": "oferta_enero",
-        "template_language": "es_MX",
+        "template_name": "oferta_janeiro",
+        "template_language": "pt_BR",
         "media_type": "image"
     },
 )

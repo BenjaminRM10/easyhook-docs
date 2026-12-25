@@ -34,7 +34,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/text" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Hola, tu pedido ya salió."
+    "body": "Olá, seu pedido já foi enviado."
   }'
 ```
 
@@ -48,7 +48,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/text", {
   body: JSON.stringify({
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Hola, tu pedido ya salió."
+    "body": "Olá, seu pedido já foi enviado."
   }),
 });
 console.log(response.status, await response.json());
@@ -65,7 +65,7 @@ response = requests.post(
     json={
         "from": "15550100002",
         "to": "15550100003",
-        "body": "Hola, tu pedido ya salió."
+        "body": "Olá, seu pedido já foi enviado."
     },
 )
 print(response.status_code, response.json())
@@ -134,7 +134,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/media" \
     "to": "15550100003",
     "type": "document",
     "media_name": "catalogo-2027",
-    "caption": "Este es el catálogo."
+    "caption": "Aqui está o catálogo."
   }'
 ```
 
@@ -150,7 +150,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/media", {
     "to": "15550100003",
     "type": "document",
     "media_name": "catalogo-2027",
-    "caption": "Este es el catálogo."
+    "caption": "Aqui está o catálogo."
   }),
 });
 console.log(response.status, await response.json());
@@ -169,7 +169,7 @@ response = requests.post(
         "to": "15550100003",
         "type": "document",
         "media_name": "catalogo-2027",
-        "caption": "Este es el catálogo."
+        "caption": "Aqui está o catálogo."
     },
 )
 print(response.status_code, response.json())
@@ -230,14 +230,14 @@ Envia um modelo de WhatsApp aprovado pela Meta. É a única forma de escrever a 
 ```bash
 curl -X POST "https://api.easyhook.dev/v1/messages/template" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: pedido-A-1024-listo" \
+  -H "Idempotency-Key: pedido-A-1024-pronto" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
     "template": {
-      "name": "pedido_listo",
-      "language": "es_MX"
+      "name": "pedido_pronto",
+      "language": "pt_BR"
     },
     "parameters": {
       "body": [
@@ -253,15 +253,15 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/template", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${process.env.EASYHOOK_API_KEY}`,
-    "Idempotency-Key": "pedido-A-1024-listo",
+    "Idempotency-Key": "pedido-A-1024-pronto",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
     "from": "15550100002",
     "to": "15550100003",
     "template": {
-      "name": "pedido_listo",
-      "language": "es_MX"
+      "name": "pedido_pronto",
+      "language": "pt_BR"
     },
     "parameters": {
       "body": [
@@ -281,13 +281,13 @@ import requests
 
 response = requests.post(
     "https://api.easyhook.dev/v1/messages/template",
-    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "pedido-A-1024-listo"},
+    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "pedido-A-1024-pronto"},
     json={
         "from": "15550100002",
         "to": "15550100003",
         "template": {
-            "name": "pedido_listo",
-            "language": "es_MX"
+            "name": "pedido_pronto",
+            "language": "pt_BR"
         },
         "parameters": {
             "body": [
@@ -353,17 +353,17 @@ curl -X POST "https://api.easyhook.dev/v1/messages/interactive" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "¿Confirmas tu cita del viernes?",
+    "body": "Você confirma seu horário de sexta-feira?",
     "buttons": [
       {
         "type": "reply",
         "title": "Confirmar",
-        "payload": "cita_ok"
+        "payload": "consulta_ok"
       },
       {
         "type": "reply",
-        "title": "Cambiar",
-        "payload": "cita_cambio"
+        "title": "Remarcar",
+        "payload": "consulta_mudanca"
       }
     ]
   }'
@@ -379,17 +379,17 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/interactive",
   body: JSON.stringify({
     "from": "15550100002",
     "to": "15550100003",
-    "body": "¿Confirmas tu cita del viernes?",
+    "body": "Você confirma seu horário de sexta-feira?",
     "buttons": [
       {
         "type": "reply",
         "title": "Confirmar",
-        "payload": "cita_ok"
+        "payload": "consulta_ok"
       },
       {
         "type": "reply",
-        "title": "Cambiar",
-        "payload": "cita_cambio"
+        "title": "Remarcar",
+        "payload": "consulta_mudanca"
       }
     ]
   }),
@@ -408,17 +408,17 @@ response = requests.post(
     json={
         "from": "15550100002",
         "to": "15550100003",
-        "body": "¿Confirmas tu cita del viernes?",
+        "body": "Você confirma seu horário de sexta-feira?",
         "buttons": [
             {
                 "type": "reply",
                 "title": "Confirmar",
-                "payload": "cita_ok"
+                "payload": "consulta_ok"
             },
             {
                 "type": "reply",
-                "title": "Cambiar",
-                "payload": "cita_cambio"
+                "title": "Remarcar",
+                "payload": "consulta_mudanca"
             }
         ]
     },
@@ -470,14 +470,14 @@ curl -X POST "https://api.easyhook.dev/v1/messages/quick-replies" \
   -d '{
     "from": "1784140173180435",
     "to": "27481212444850810",
-    "body": "¿Con quién quieres hablar?",
+    "body": "Com quem você quer falar?",
     "quick_replies": [
       {
-        "title": "Ventas",
+        "title": "Vendas",
         "payload": "sales"
       },
       {
-        "title": "Soporte",
+        "title": "Suporte",
         "payload": "support"
       }
     ]
@@ -494,14 +494,14 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/quick-replies
   body: JSON.stringify({
     "from": "1784140173180435",
     "to": "27481212444850810",
-    "body": "¿Con quién quieres hablar?",
+    "body": "Com quem você quer falar?",
     "quick_replies": [
       {
-        "title": "Ventas",
+        "title": "Vendas",
         "payload": "sales"
       },
       {
-        "title": "Soporte",
+        "title": "Suporte",
         "payload": "support"
       }
     ]
@@ -521,14 +521,14 @@ response = requests.post(
     json={
         "from": "1784140173180435",
         "to": "27481212444850810",
-        "body": "¿Con quién quieres hablar?",
+        "body": "Com quem você quer falar?",
         "quick_replies": [
             {
-                "title": "Ventas",
+                "title": "Vendas",
                 "payload": "sales"
             },
             {
-                "title": "Soporte",
+                "title": "Suporte",
                 "payload": "support"
             }
         ]
@@ -583,8 +583,8 @@ curl -X POST "https://api.easyhook.dev/v1/messages/flow" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "flow_name": "encuesta_servicio",
-    "body": "Cuéntanos cómo te fue.",
+    "flow_name": "pesquisa_servico",
+    "body": "Conte para a gente como foi.",
     "cta": "Responder",
     "flow_token": "pedido-A-1024"
   }'
@@ -600,8 +600,8 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/flow", {
   body: JSON.stringify({
     "from": "15550100002",
     "to": "15550100003",
-    "flow_name": "encuesta_servicio",
-    "body": "Cuéntanos cómo te fue.",
+    "flow_name": "pesquisa_servico",
+    "body": "Conte para a gente como foi.",
     "cta": "Responder",
     "flow_token": "pedido-A-1024"
   }),
@@ -620,8 +620,8 @@ response = requests.post(
     json={
         "from": "15550100002",
         "to": "15550100003",
-        "flow_name": "encuesta_servicio",
-        "body": "Cuéntanos cómo te fue.",
+        "flow_name": "pesquisa_servico",
+        "body": "Conte para a gente como foi.",
         "cta": "Responder",
         "flow_token": "pedido-A-1024"
     },
@@ -676,7 +676,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/reply" \
     "from": "15550100002",
     "to": "15550100003",
     "message_id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
-    "body": "Sí, lo tenemos en talla M."
+    "body": "Sim, temos no tamanho M."
   }'
 ```
 
@@ -691,7 +691,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/reply", {
     "from": "15550100002",
     "to": "15550100003",
     "message_id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
-    "body": "Sí, lo tenemos en talla M."
+    "body": "Sim, temos no tamanho M."
   }),
 });
 console.log(response.status, await response.json());
@@ -709,7 +709,7 @@ response = requests.post(
         "from": "15550100002",
         "to": "15550100003",
         "message_id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
-        "body": "Sí, lo tenemos en talla M."
+        "body": "Sim, temos no tamanho M."
     },
 )
 print(response.status_code, response.json())
@@ -993,7 +993,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/humanized-text" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Déjame revisarlo. Sí tenemos disponibilidad."
+    "body": "Deixa eu verificar. Sim, temos disponibilidade."
   }'
 ```
 
@@ -1007,7 +1007,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/humanized-tex
   body: JSON.stringify({
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Déjame revisarlo. Sí tenemos disponibilidad."
+    "body": "Deixa eu verificar. Sim, temos disponibilidade."
   }),
 });
 console.log(response.status, await response.json());
@@ -1024,7 +1024,7 @@ response = requests.post(
     json={
         "from": "15550100002",
         "to": "15550100003",
-        "body": "Déjame revisarlo. Sí tenemos disponibilidad."
+        "body": "Deixa eu verificar. Sim, temos disponibilidade."
     },
 )
 print(response.status_code, response.json())
@@ -1266,7 +1266,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/channel/text" \
   -d '{
     "from": "1784140173180435",
     "to": "27481212444850810",
-    "body": "Hola, ¿en qué te ayudo?"
+    "body": "Olá, como posso ajudar?"
   }'
 ```
 
@@ -1280,7 +1280,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/channel/text"
   body: JSON.stringify({
     "from": "1784140173180435",
     "to": "27481212444850810",
-    "body": "Hola, ¿en qué te ayudo?"
+    "body": "Olá, como posso ajudar?"
   }),
 });
 console.log(response.status, await response.json());
@@ -1297,7 +1297,7 @@ response = requests.post(
     json={
         "from": "1784140173180435",
         "to": "27481212444850810",
-        "body": "Hola, ¿en qué te ayudo?"
+        "body": "Olá, como posso ajudar?"
     },
 )
 print(response.status_code, response.json())
@@ -1350,7 +1350,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/send" \
     "from": "15550100002",
     "to": "15550100003",
     "type": "text",
-    "body": "Hola"
+    "body": "Olá"
   }'
 ```
 
@@ -1365,7 +1365,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/send", {
     "from": "15550100002",
     "to": "15550100003",
     "type": "text",
-    "body": "Hola"
+    "body": "Olá"
   }),
 });
 console.log(response.status, await response.json());
@@ -1383,7 +1383,7 @@ response = requests.post(
         "from": "15550100002",
         "to": "15550100003",
         "type": "text",
-        "body": "Hola"
+        "body": "Olá"
     },
 )
 print(response.status_code, response.json())
@@ -1433,7 +1433,7 @@ curl -X POST "https://api.easyhook.dev/v1/messages/sms" \
   -d '{
     "from": "+13125550100",
     "to": "+13125550199",
-    "body": "Tu código es 482913"
+    "body": "Seu código é 482913"
   }'
 ```
 
@@ -1447,7 +1447,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/sms", {
   body: JSON.stringify({
     "from": "+13125550100",
     "to": "+13125550199",
-    "body": "Tu código es 482913"
+    "body": "Seu código é 482913"
   }),
 });
 console.log(response.status, await response.json());
@@ -1464,7 +1464,7 @@ response = requests.post(
     json={
         "from": "+13125550100",
         "to": "+13125550199",
-        "body": "Tu código es 482913"
+        "body": "Seu código é 482913"
     },
 )
 print(response.status_code, response.json())

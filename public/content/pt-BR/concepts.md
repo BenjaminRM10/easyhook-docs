@@ -1,56 +1,56 @@
 # Como funciona {#concepts}
 
-Easyhook é uma API única para WhatsApp, SMS, Messenger, Instagram, Telegram, TikTok, Mercado Libre, email e Live Chat. Você conecta cada canal uma vez no portal e depois envia e recebe com as mesmas rotas.
+O Easyhook é uma única API para WhatsApp, SMS, Messenger, Instagram, Telegram, TikTok, Mercado Libre, e-mail e Live Chat. Você conecta cada canal uma vez no portal e depois envia e recebe pelas mesmas rotas.
 
 ## Organização {#organization}
 
-Todo pertenece a una organización: números y canales, llaves de API, saldo, webhooks e integraciones. Una llave trabaja solo dentro de su organización. Nunca mandes `tenant_id`: la organización sale de la llave, y si lo mandas la API responde `tenant_id_not_allowed`.
+Tudo pertence a uma organização: números e canais, chaves de API, saldo, webhooks e integrações. Uma chave só funciona dentro da própria organização. Nunca envie `tenant_id`: a organização vem da chave e, se você enviar esse campo, a API responde `tenant_id_not_allowed`.
 
-Você pode convidar sua equipe do portal. Cada pessoa entra com sua própria conta.
+Você pode convidar sua equipe pelo portal. Cada pessoa entra com a própria conta.
 
-## Remetentes e `de` {#senders}
+## Remetentes e `from` {#senders}
 
-Un remitente es cada número o canal conectado. En cada envío, `from` dice cuál usar:
+Um remetente é cada número ou canal conectado. Em cada envio, `from` indica qual usar:
 
-| Canal | Qué va en `from` |
+| Canal | O que vai em `from` |
 | --- | --- |
-| WhatsApp | Tu número en dígitos internacionales (`15550100002`) o su Phone Number ID. |
-| SMS | Tu número de Easyhook en E.164 (`+13125550100`). |
-| Messenger, Instagram | El ID de la página o de la cuenta. |
-| Telegram | El ID de la cuenta o el `@usuario` del bot. |
-| Correo | La dirección del buzón (`ventas@example.com`). |
+| WhatsApp | Seu número em dígitos internacionais (`15550100002`) ou o Phone Number ID. |
+| SMS | Seu número do Easyhook em E.164 (`+13125550100`). |
+| Messenger, Instagram | O ID da página ou da conta. |
+| Telegram | O ID da conta ou o `@usuario` do bot. |
+| E-mail | O endereço da caixa de e-mail (`vendas@example.com`). |
 
-`GET /v1/senders` lista los tuyos. Si el mismo valor existe en dos canales, la API responde `409 ambiguous_sender` y tienes que mandar `channel`. Easyhook nunca usa otro remitente por su cuenta.
+`GET /v1/senders` lista os seus. Se o mesmo valor existir em dois canais, a API responde `409 ambiguous_sender` e você precisa enviar `channel`. O Easyhook nunca usa outro remetente por conta própria.
 
 ## Chaves e permissões {#keys}
 
-Las llaves se crean en el portal, en **API**. Van en el encabezado `Authorization: Bearer eh_live_...`.
+As chaves são criadas no portal, em **API**. Elas vão no cabeçalho `Authorization: Bearer eh_live_...`.
 
-Cada llave tiene permisos por área (`messages:write`, `templates:read`, `webhooks:write`…) y puede limitarse a ciertos números o canales. Una llave para un agente de IA debería tener solo lo que necesita. La lista completa está en [Permisos de llaves](/permissions).
+Cada chave tem permissões por área (`messages:write`, `templates:read`, `webhooks:write`…) e pode ser limitada a determinados números ou canais. Uma chave para um agente de IA deve ter só o que ele precisa. A lista completa está em [Permissões de chaves](/permissions).
 
-## Janela de 24 horas do WhatsApp {#service-window}
+## A janela de 24 horas do WhatsApp {#service-window}
 
-O WhatsApp permite o envio gratuito de textos, arquivos, botões e Flows apenas nas 24 horas seguintes à última mensagem do cliente. Fora dessa janela, apenas [modelos](/guides/templates) meta-aprovados podem ser enviados.
+O WhatsApp só permite enviar texto livre, arquivos, botões e Flows nas 24 horas seguintes à última mensagem do cliente. Fora dessa janela, só é possível enviar [modelos](/guides/templates) aprovados pela Meta.
 
-Si la ventana está cerrada, la API responde `409 customer_service_window_closed` y no envía nada. Los demás canales tienen sus propias reglas: Messenger e Instagram también limitan las respuestas en el tiempo; el correo no.
+Se a janela estiver fechada, a API responde `409 customer_service_window_closed` e não envia nada. Os outros canais têm regras próprias: Messenger e Instagram também limitam o prazo para responder; o e-mail, não.
 
-## Mensagens que chegam {#inbound}
+## Mensagens recebidas {#inbound}
 
-Los mensajes de tus clientes llegan al Inbox del portal y, si creas una suscripción, a tu servidor por [webhook](/guides/webhooks). Todos los canales usan el mismo formato de evento: cambia `channel` y los IDs del proveedor. También puedes leer el historial con [Conversaciones](/reference/conversations).
+As mensagens dos seus clientes chegam à Inbox do portal e, se você criar uma assinatura, ao seu servidor por [webhook](/guides/webhooks). Todos os canais usam o mesmo formato de evento: mudam apenas `channel` e os IDs do provedor. Você também pode ler o histórico com [Conversas](/reference/conversations).
 
-## Coleção {#billing}
+## Cobrança {#billing}
 
-Easyhook cobra por uso, sem plano mensal. O saldo é recarregado no portal e não expira.
+O Easyhook cobra por uso, sem plano mensal. O saldo é recarregado no portal e não expira.
 
-- Cada proprietário tem 100 remessas Easyhook gratuitas por mês, compartilhadas entre suas organizações.
-- O recebimento de mensagens e entregas de webhook não são cobrados.
-- A Meta cobra suas taxas do WhatsApp separadamente, diretamente na sua conta Meta.
-- Os números de telefone possuem ativação, renda mensal e consumo. Consulte [Telefonia](/telecom).
+- Cada proprietário tem 100 envios por mês sem cobrança do Easyhook, compartilhados entre suas organizações.
+- Receber mensagens e as entregas de webhook não são cobradas.
+- A Meta cobra suas tarifas do WhatsApp à parte, diretamente na sua conta da Meta.
+- Os números de Telefonia têm ativação, mensalidade e consumo. Veja [Telefonia](/telecom).
 
-Si el saldo no alcanza, la API responde `402 insufficient_balance` y no ejecuta la operación.
+Se o saldo não for suficiente, a API responde `402 insufficient_balance` e não executa a operação.
 
 ## Novas tentativas seguras {#idempotency}
 
-Manda el encabezado `Idempotency-Key` con un valor único por operación, por ejemplo el ID del pedido. Si la red falla y repites la llamada con la misma llave, Easyhook no cobra dos veces, y en plantillas y envíos programados tampoco envía dos veces.
+Envie o cabeçalho `Idempotency-Key` com um valor único por operação, por exemplo o ID do pedido. Se a rede falhar e você repetir a chamada com a mesma chave, o Easyhook não cobra duas vezes e, em modelos e envios agendados, também não envia duas vezes.
 
-Cada error trae `retryable` y `delivery_state`. Solo reintenta cuando `retryable` es `true`. Con `delivery_state: "unknown"` el mensaje pudo haber llegado: revisa antes de reenviar. Más detalle en [Errores](/errors#format).
+Todo erro traz `retryable` e `delivery_state`. Só tente de novo quando `retryable` for `true`. Com `delivery_state: "unknown"`, a mensagem pode ter chegado: confira antes de reenviar. Mais detalhes em [Erros](/errors#format).

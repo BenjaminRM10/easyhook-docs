@@ -1,31 +1,31 @@
 # Telefonia {#telecom}
 
-Con Telefonía compras números propios de Estados Unidos, Canadá o México para enviar y recibir SMS y MMS y para hacer y recibir llamadas. También puedes llamar por WhatsApp desde tus números de WhatsApp. Las llamadas se contestan desde el portal, la app móvil, tu propio software o un agente de voz con IA.
+Com a Telefonia você compra números próprios dos Estados Unidos, do Canadá ou do México para enviar e receber SMS e MMS e para fazer e receber chamadas. Também é possível ligar pelo WhatsApp a partir dos seus números do WhatsApp. As chamadas podem ser atendidas pelo portal, pelo app móvel, pelo seu próprio software ou por um agente de voz com IA.
 
 ## Comprar um número {#buy}
 
-Desde el portal (**Organización > Números**) o por API:
+Pelo portal (**Organização > Números**) ou pela API:
 
-1. Busca números con [`GET /v1/telecom/numbers/available`](/reference/telephony#search-numbers). Cada resultado trae `activation_price`, `initial_period_price`, `monthly_price` y `due_today` en la moneda de tu saldo.
-2. Compra con [`POST /v1/telecom/numbers/orders`](/reference/telephony#order-number), mandando los mismos importes. Si el precio cambió, la orden se rechaza con `telecom_price_changed` y no se cobra nada.
+1. Busque números com [`GET /v1/telecom/numbers/available`](/reference/telephony#search-numbers). Cada resultado traz `activation_price`, `initial_period_price`, `monthly_price` e `due_today` na moeda do seu saldo.
+2. Compre com [`POST /v1/telecom/numbers/orders`](/reference/telephony#order-number), enviando os mesmos valores. Se o preço mudou, o pedido é recusado com `telecom_price_changed` e nada é cobrado.
 
-Algunos países piden documentos regulatorios antes de comprar; el portal te los pide si hacen falta. Un número con SMS necesita un perfil de mensajería activo para el país de destino.
+Alguns países exigem documentos regulatórios antes da compra; o portal os solicita quando necessário. Um número com SMS precisa de um perfil de mensagens ativo para o país de destino.
 
-## Preços {#pricing}
+## Quanto custa {#pricing}
 
-| Concepto | Cómo se cobra |
+| Item | Como é cobrado |
 | --- | --- |
-| Activación | Una vez, al comprar. |
-| Primer periodo | Los días que quedan del mes de compra, incluido el día de hoy. Va en `due_today`. |
-| Renta | Por adelantado, el día 1 de cada mes a las 00:00 UTC. |
-| SMS y MMS | Por segmento o mensaje, entrantes y salientes, según la cotización. |
-| Llamadas | Por segundo conectado; el costo depende de la dirección y el destino. |
+| Ativação | Uma vez, na compra. |
+| Primeiro período | Os dias restantes do mês da compra, incluindo hoje. Vai em `due_today`. |
+| Mensalidade | Antecipada, no dia 1º de cada mês às 00:00 UTC. |
+| SMS e MMS | Por segmento ou mensagem, recebidos e enviados, conforme a cotação. |
+| Chamadas | Por segundo conectado; o custo depende da direção e do destino. |
 
-Las cotizaciones en MXN ya incluyen la protección cambiaria: lo que ves es lo que se cobra. Si el saldo no alcanza para la renta, el número entra en periodo de gracia y después se libera; te enteras con los eventos `number.renewal_due`, `number.grace` y `number.released`.
+As cotações em MXN já incluem a proteção cambial: o que você vê é o que será cobrado. Se o saldo não cobrir a mensalidade, o número entra em período de carência e depois é liberado; você fica sabendo pelos eventos `number.renewal_due`, `number.grace` e `number.released`.
 
 ## SMS e MMS {#sms}
 
-Envía con [Enviar un texto](/reference/messages#send-text) y tu número en `from`, en E.164:
+Envie com [Enviar um texto](/reference/messages#send-text) e o seu número em `from`, no formato E.164:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/text \
@@ -35,24 +35,24 @@ curl -X POST https://api.easyhook.dev/v1/messages/text \
   -d '{
     "from": "+13125550100",
     "to": "+13125550199",
-    "body": "Tu pedido A-1024 salió hoy."
+    "body": "Seu pedido A-1024 foi enviado hoje."
   }'
 ```
 
-Si el mismo número también está conectado a WhatsApp, agrega `"channel": "sms"`.
+Se o mesmo número também estiver conectado ao WhatsApp, adicione `"channel": "sms"`.
 
-Antes de enviar, Easyhook aparta en tu saldo el costo máximo posible (`maximum_reserved_cost`). Cuando el operador confirma los segmentos, cobra lo real y devuelve el resto. Los SMS que recibes llegan al Inbox y a tus webhooks como `message.received` con `channel: "sms"`.
+Antes de enviar, o Easyhook reserva no seu saldo o custo máximo possível (`maximum_reserved_cost`). Quando a operadora confirma os segmentos, cobra o valor real e devolve o restante. Os SMS recebidos chegam à Inbox e aos seus webhooks como `message.received` com `channel: "sms"`.
 
-## Llamadas {#calls}
+## Chamadas {#calls}
 
-Para llamar, primero registra dónde se contesta: un navegador, la app, tu servidor o una dirección SIP ([Registrar un punto de atención](/reference/telephony#register-call-endpoint)). Web, Android e iOS reciben un token WebRTC.
+Para ligar, primeiro registre onde a chamada será atendida: um navegador, o app, o seu servidor ou um endereço SIP ([Registrar um ponto de atendimento](/reference/telephony#register-call-endpoint)). Web, Android e iOS recebem um token WebRTC.
 
-Después inicia la llamada:
+Depois, inicie a chamada:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/calls \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: llamada-crm-1842" \
+  -H "Idempotency-Key: chamada-crm-1842" \
   -H "Content-Type: application/json" \
   -d '{
     "channel": "phone",
@@ -63,40 +63,40 @@ curl -X POST https://api.easyhook.dev/v1/calls \
   }'
 ```
 
-`max_duration_seconds` es obligatorio (de 30 a 14,400). Easyhook aparta el costo de esa duración y corta la llamada al llegar al límite. Solo se cobra lo conectado; una llamada sin contestar cuesta cero.
+`max_duration_seconds` é obrigatório (de 30 a 14.400). O Easyhook reserva o custo dessa duração e encerra a chamada ao atingir o limite. Só o tempo conectado é cobrado; uma chamada não atendida custa zero.
 
 ## Chamadas recebidas {#inbound}
 
-Cuando entra una llamada, Easyhook la ofrece a un solo punto de atención a la vez y te avisa con el webhook `call.offered`:
+Quando entra uma chamada, o Easyhook a oferece a um ponto de atendimento por vez e avisa você com o webhook `call.offered`:
 
-1. El punto que contesta la [toma](/reference/telephony#claim-call). Solo uno gana.
-2. En llamadas de WhatsApp, [preacepta](/reference/telephony#pre-accept-call) con tu respuesta SDP, conecta el audio y [acepta](/reference/telephony#accept-call) con el mismo SDP.
-3. Si no puede, la [rechaza](/reference/telephony#decline-call) y pasa al siguiente.
+1. O ponto que atende [assume](/reference/telephony#claim-call) a chamada. Só um consegue.
+2. Em chamadas do WhatsApp, ele [pré-aceita](/reference/telephony#pre-accept-call) com a sua resposta SDP, conecta o áudio e [aceita](/reference/telephony#accept-call) com o mesmo SDP.
+3. Se não puder atender, ele [recusa](/reference/telephony#decline-call) e a chamada passa para o próximo.
 
-Por defecto suena primero el agente asignado al contacto, después el que lleva más tiempo sin recibir llamadas, y al final los dueños y administradores. Cada intento suena 20 segundos. Lo cambias con [el reparto de llamadas](/reference/telephony#update-call-routing).
+Por padrão, toca primeiro para o agente atribuído ao contato, depois para quem está há mais tempo sem receber chamadas e, por fim, para os proprietários e administradores. Cada tentativa toca por 20 segundos. Você pode mudar isso na [distribuição de chamadas](/reference/telephony#update-call-routing).
 
 ## Chamadas do WhatsApp {#whatsapp-calling}
 
-Para llamar a un cliente por WhatsApp necesitas su permiso:
+Para ligar para um cliente pelo WhatsApp, você precisa da permissão dele:
 
-1. [Consulta el permiso](/reference/telephony#get-whatsapp-calling-permission). Si `start_call` está permitido, ya puedes llamar.
-2. Si no, y Meta permite `send_call_permission_request`, [pídelo](/reference/telephony#request-whatsapp-calling-permission). La respuesta llega por webhook.
-3. Llama con `POST /v1/calls`, `channel: "whatsapp"` y la oferta SDP de tu cliente WebRTC en `session`.
+1. [Consulte a permissão](/reference/telephony#get-whatsapp-calling-permission). Se `start_call` estiver permitido, você já pode ligar.
+2. Se não, e a Meta permitir `send_call_permission_request`, [peça a permissão](/reference/telephony#request-whatsapp-calling-permission). A resposta chega por webhook.
+3. Ligue com `POST /v1/calls`, `channel: "whatsapp"` e a oferta SDP do seu cliente WebRTC em `session`.
 
-Meta cobra las llamadas de WhatsApp directo a tu cuenta; Easyhook cobra su tarifa por minuto. El audio nunca pasa por Easyhook.
+A Meta cobra as chamadas do WhatsApp diretamente na sua conta; o Easyhook cobra a tarifa por minuto dele. O áudio nunca passa pelo Easyhook.
 
 ## Agentes de voz com IA {#voice-ai}
 
-Puedes conectar tu cuenta de ElevenLabs en **Integraciones** y asignar un agente a cada número: uno para contestar y, si quieres, otro para llamar. El audio va directo entre el operador y ElevenLabs; el prompt, la voz y las herramientas se configuran en ElevenLabs.
+Você pode conectar sua conta do ElevenLabs em **Integrações** e atribuir um agente a cada número: um para atender e, se quiser, outro para ligar. O áudio vai direto entre a operadora e o ElevenLabs; o prompt, a voz e as ferramentas são configurados no ElevenLabs.
 
-Para llamadas entrantes, el agente puede contestar siempre o solo primero y pasar a tu equipo. Si activas la transferencia a humano, el agente puede pasar la llamada a tu equipo.
+Em chamadas recebidas, o agente pode atender sempre ou atender primeiro e depois passar para a sua equipe. Se você ativar a transferência para humano, o agente pode transferir a chamada para a sua equipe.
 
-Para llamadas salientes con `handler: "ai"`:
+Para chamadas de saída com `handler: "ai"`:
 
-- El contacto necesita un opt-in de voz registrado con [`POST /v1/consent`](/reference/consent#record-consent) y `channel: "voice"`.
-- Easyhook permite un intento por hora y tres cada 24 horas por número y contacto.
-- Solo funcionan por teléfono, no por WhatsApp.
-- Puedes pasar datos al agente en `context` (valores simples, sin credenciales).
+- O contato precisa de um opt-in de voz registrado com [`POST /v1/consent`](/reference/consent#record-consent) e `channel: "voice"`.
+- O Easyhook permite uma tentativa por hora e três a cada 24 horas por número e contato.
+- Elas só funcionam por telefone, não pelo WhatsApp.
+- Você pode passar dados ao agente em `context` (valores simples, sem credenciais).
 
 ```json
 {
@@ -105,20 +105,20 @@ Para llamadas salientes con `handler: "ai"`:
   "from": "+13125550100",
   "to": "+13125550199",
   "max_duration_seconds": 900,
-  "context": { "cliente_id": "crm-1842", "idioma": "es" }
+  "context": { "cliente_id": "crm-1842", "idioma": "pt-BR" }
 }
 ```
 
 ## Eventos {#webhooks}
 
-Suscríbete con `providers: ["sms"]` o `["voice"]`. Las llamadas de WhatsApp usan `voice`.
+Assine com `providers: ["sms"]` ou `["voice"]`. As chamadas do WhatsApp usam `voice`.
 
-| Evento | Cuándo llega |
+| Evento | Quando chega |
 | --- | --- |
-| `message.received`, `message.status` | SMS o MMS recibido, y cambios de entrega de los que envías |
-| `call.initiated`, `call.ringing`, `call.answered`, `call.ended` | Ciclo de una llamada |
-| `call.offered` | Una llamada entrante espera que un punto de atención la tome |
-| `call.cost_updated` | Se calculó el costo final de la llamada |
-| `number.renewal_due`, `number.renewed`, `number.grace`, `number.released` | Renta del número |
+| `message.received`, `message.status` | SMS ou MMS recebido e mudanças de entrega dos que você envia |
+| `call.initiated`, `call.ringing`, `call.answered`, `call.ended` | Ciclo de uma chamada |
+| `call.offered` | Uma chamada recebida aguarda que um ponto de atendimento a assuma |
+| `call.cost_updated` | O custo final da chamada foi calculado |
+| `number.renewal_due`, `number.renewed`, `number.grace`, `number.released` | Mensalidade do número |
 
-El formato de cada evento está en [Eventos de webhook](/webhooks).
+O formato de cada evento está em [Eventos de webhook](/webhooks).

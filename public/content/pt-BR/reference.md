@@ -1,6 +1,6 @@
-# Referência de API {#reference}
+# Referência da API {#reference}
 
-API Easyhook é REST com JSON. Esta seção documenta as 104 rotas públicas: cada uma com seus campos, um exemplo em curl, Node.js e Python, a resposta e seus erros.
+A API do Easyhook é REST com JSON. Esta seção documenta as 104 rotas públicas, cada uma com seus campos, um exemplo em curl, Node.js e Python, a resposta e os erros.
 
 ## URL base {#base-url}
 
@@ -8,53 +8,53 @@ API Easyhook é REST com JSON. Esta seção documenta as 104 rotas públicas: ca
 https://api.easyhook.dev
 ```
 
-Todas las rutas empiezan con `/v1`. No hay ambiente de pruebas separado: usa una organización y un número de prueba.
+Todas as rotas começam com `/v1`. Não há ambiente de testes separado: use uma organização e um número de teste.
 
 ## Autenticação {#authentication}
 
-Envie sua chave com cada solicitação:
+Envie sua chave em cada requisição:
 
 ```http
-Authorization: Bearer eh_live_tu_llave
+Authorization: Bearer eh_live_sua_chave
 ```
 
-La llave decide la organización y los permisos. Créala en el portal, en **API**, y guárdala en tu servidor: nunca en el navegador, en una app móvil ni en un repositorio. Prueba una llave con [`GET /v1/me`](/reference/account#get-me).
+A chave define a organização e as permissões. Crie-a no portal, em **API**, e guarde-a no seu servidor: nunca no navegador, em um app móvel ou em um repositório. Teste uma chave com [`GET /v1/me`](/reference/account#get-me).
 
 Dois grupos de rotas usam outra autenticação:
 
-- As rotas dos visitantes do [Live Chat](/reference/live-chat) usam um token de sessão do navegador.
-- As rotas para uma sessão [onboarding](/reference/onboarding) usam o token de URL da sessão.
+- As rotas do visitante do [Live Chat](/reference/live-chat) usam o token de uma sessão do navegador.
+- As rotas de uma sessão de [onboarding](/reference/onboarding) usam o token da URL da sessão.
 
-## Solicitações {#requests}
+## Requisições {#requests}
 
-- Manda el cuerpo como JSON con `Content-Type: application/json`.
-- Los teléfonos van en dígitos internacionales con código de país (`15550100002`); los de Telefonía, en E.164 (`+13125550100`).
-- As datas são ISO 8601. Sem fuso horário são consideradas UTC.
-- No mandes `tenant_id`.
+- Envie o corpo como JSON com `Content-Type: application/json`.
+- Os telefones vão em dígitos internacionais com código do país (`15550100002`); os da Telefonia, em E.164 (`+13125550100`).
+- As datas são ISO 8601. Sem fuso horário, são consideradas UTC.
+- Não envie `tenant_id`.
 
 ## Respostas {#responses}
 
-Una operación correcta responde `200`, `201` (creado) o `202` (aceptado para hacerse después, como un envío programado). Un error responde `4xx` o `5xx` con un JSON que siempre trae `error`:
+Uma operação bem-sucedida responde `200`, `201` (criado) ou `202` (aceito para ser feito depois, como um envio agendado). Um erro responde `4xx` ou `5xx` com um JSON que sempre traz `error`:
 
 ```json
 { "error": "customer_service_window_closed", "allowed_message_type": "template" }
 ```
 
-Todos os códigos, quando tentar novamente e códigos Meta estão em [Erros](/errors).
+Todos os códigos, quando tentar de novo e os códigos da Meta estão em [Erros](/errors).
 
 ## Idempotência {#idempotency}
 
-Manda `Idempotency-Key` en las operaciones que cobran o envían, con un valor único por operación (hasta 255 caracteres):
+Envie `Idempotency-Key` nas operações que cobram ou enviam, com um valor único por operação (até 255 caracteres):
 
 ```http
-Idempotency-Key: pedido-A-1024-confirmacion
+Idempotency-Key: pedido-A-1024-confirmacao
 ```
 
-Si repites la petición con la misma llave, Easyhook no cobra otra vez. En plantillas, envíos programados, creación de plantillas y compras de números tampoco repite la operación: devuelve el resultado original. Una llave reutilizada con un cuerpo distinto responde `409 idempotency_key_reused_with_different_request`.
+Se você repetir a requisição com a mesma chave, o Easyhook não cobra de novo. Em modelos, envios agendados, criação de modelos e compras de números, ele também não repete a operação: devolve o resultado original. Uma chave reutilizada com um corpo diferente responde `409 idempotency_key_reused_with_different_request`.
 
 ## Paginação {#pagination}
 
-Las listas largas devuelven `pagination.next_cursor`. Para la página siguiente, cópialo tal cual en `before`. Cuando `has_more` es `false`, ya no hay más.
+As listas longas devolvem `pagination.next_cursor`. Para a próxima página, copie o valor exatamente como está em `before`. Quando `has_more` for `false`, não há mais resultados.
 
 ```json
 { "pagination": { "next_cursor": "2027-01-08T15:59:58.000Z", "has_more": true } }
@@ -62,36 +62,36 @@ Las listas largas devuelven `pagination.next_cursor`. Para la página siguiente,
 
 ## Limites {#limits}
 
-- Cada chave pode ter duas [esperas de mensagens](/reference/conversations#wait-for-message) abertas por vez.
-- O Live Chat limita as solicitações por sessão e por widget.
-- Meta limita cuántos mensajes manda cada número por segundo y por día. Si lo pasas, la API responde `429` con `retry_after_seconds`.
+- Cada chave pode ter duas [esperas de mensagem](/reference/conversations#wait-for-message) abertas ao mesmo tempo.
+- O Live Chat limita as requisições por sessão e por widget.
+- A Meta limita quantas mensagens cada número envia por segundo e por dia. Se você ultrapassar o limite, a API responde `429` com `retry_after_seconds`.
 
-Un `429` siempre se puede reintentar después de esperar.
+Um `429` sempre pode ser tentado de novo depois de esperar.
 
 ## Compatibilidade {#compatibility}
 
-Easyhook no rompe integraciones que ya funcionan. Los campos nuevos se agregan sin quitar los anteriores, así que ignora los que no conozcas. Las rutas antiguas siguen respondiendo y se marcan como obsoletas con el encabezado `Deprecation: true` y un enlace a la ruta nueva.
+O Easyhook não quebra integrações que já funcionam. Os campos novos são adicionados sem remover os anteriores, então ignore os que você não conhece. As rotas antigas continuam respondendo e são marcadas como obsoletas com o cabeçalho `Deprecation: true` e um link para a rota nova.
 
 ## Cobrança por operação {#billing}
 
-Los envíos, las lecturas de conversaciones y algunas operaciones se cobran del saldo de la organización. Recibir mensajes, los webhooks, probar la llave y esperar mensajes no se cobran. Los precios están en el portal. Si el saldo no alcanza, la API responde `402 insufficient_balance` y no ejecuta nada.
+Os envios, as leituras de conversas e algumas operações são cobrados do saldo da organização. Receber mensagens, os webhooks, testar a chave e esperar mensagens não são cobrados. Os preços estão no portal. Se o saldo não for suficiente, a API responde `402 insufficient_balance` e não executa nada.
 
 ## Rotas por tema {#routes}
 
-| Tema | Qué incluye |
+| Tema | O que inclui |
 | --- | --- |
-| [Mensajes](/reference/messages) | Texto, archivos, plantillas, botones, Flows, respuestas, reacciones, leído y escribiendo |
-| [Conversaciones](/reference/conversations) | Historial de WhatsApp y correo, y espera del siguiente mensaje |
-| [Medios](/reference/media) | Biblioteca de archivos y descargas |
-| [Plantillas](/reference/templates) | Crear, sincronizar, revisar y borrar plantillas |
-| [Flows](/reference/flows) | Formularios de WhatsApp y sus respuestas |
-| [Envíos programados](/reference/scheduled-messages) | Consultar y cancelar |
-| [Webhooks](/reference/webhooks) | Suscripciones, pausa y reenvíos |
-| [Consentimiento](/reference/consent) | Opt-in, opt-out y Flows de consentimiento |
-| [Cuenta y remitentes](/reference/account) | Llave, remitentes, salud y contactos |
-| [Correo](/reference/email) | Enviar, responder, reenviar, acciones y borradores |
-| [Onboarding](/reference/onboarding) | Conexión de canales para tus clientes |
-| [Live Chat](/reference/live-chat) | Chat de tu sitio o app |
-| [Telefonía](/reference/telephony) | Números, llamadas y llamadas de WhatsApp |
+| [Mensagens](/reference/messages) | Texto, arquivos, modelos, botões, Flows, respostas, reações, lido e digitando |
+| [Conversas](/reference/conversations) | Histórico do WhatsApp e do e-mail e espera da próxima mensagem |
+| [Mídia](/reference/media) | Biblioteca de arquivos e downloads |
+| [Modelos](/reference/templates) | Criar, sincronizar, revisar e excluir modelos |
+| [Flows](/reference/flows) | Formulários do WhatsApp e suas respostas |
+| [Envios agendados](/reference/scheduled-messages) | Consultar e cancelar |
+| [Webhooks](/reference/webhooks) | Assinaturas, pausa e reenvios |
+| [Consentimento](/reference/consent) | Opt-in, opt-out e Flows de consentimento |
+| [Conta e remetentes](/reference/account) | Chave, remetentes, saúde e contatos |
+| [E-mail](/reference/email) | Enviar, responder, encaminhar, ações e rascunhos |
+| [Onboarding](/reference/onboarding) | Conexão de canais para seus clientes |
+| [Live Chat](/reference/live-chat) | Chat do seu site ou app |
+| [Telefonia](/reference/telephony) | Números, chamadas e chamadas do WhatsApp |
 
-Uma tabela com as permissões para cada rota está em [Key Permissions](/permissions#by-route).
+Uma tabela com a permissão de cada rota está em [Permissões de chaves](/permissions#by-route).

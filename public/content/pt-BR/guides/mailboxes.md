@@ -1,91 +1,91 @@
 # Caixas de e-mail {#mailboxes}
 
-Conecta Gmail, Outlook o cualquier buzón IMAP/SMTP y úsalo como un canal más: los correos llegan al Inbox y a tus webhooks, y envías, respondes y reenvías con la API. Las tres opciones usan exactamente las mismas rutas, así que puedes cambiar de proveedor sin tocar tu código.
+Conecte o Gmail, o Outlook ou qualquer caixa IMAP/SMTP e use-a como mais um canal: os e-mails chegam à Inbox e aos seus webhooks, e você envia, responde e encaminha pela API. As três opções usam exatamente as mesmas rotas, então você pode trocar de provedor sem mexer no seu código.
 
-El correo no tiene ventana de 24 horas: puedes escribir cuando quieras, dentro de los límites de tu proveedor.
+O e-mail não tem janela de 24 horas: você pode escrever quando quiser, dentro dos limites do seu provedor.
 
-## 1. Conecta el buzón {#connect}
+## 1. Conecte a caixa {#connect}
 
-| Proveedor | En el portal | Qué necesitas |
+| Provedor | No portal | O que você precisa |
 | --- | --- | --- |
-| Gmail | **Conectar canales > Gmail** | Iniciar sesión en Google y aceptar los permisos. |
-| Outlook | **Conectar canales > Outlook** | Iniciar sesión en Microsoft. |
-| Otro | **Conectar canales > Otro correo (IMAP/SMTP)** | Servidores IMAP y SMTP, puertos, usuario y contraseña de aplicación. |
+| Gmail | **Conectar canais > Gmail** | Entrar na conta do Google e aceitar as permissões. |
+| Outlook | **Conectar canais > Outlook** | Entrar na conta da Microsoft. |
+| Outro | **Conectar canais > Outro e-mail (IMAP/SMTP)** | Servidores IMAP e SMTP, portas, usuário e senha de app. |
 
-Con IMAP/SMTP, Easyhook prueba las dos conexiones antes de guardar y exige TLS o STARTTLS. Recibe solo correos que lleguen después de conectar, revisando cada minuto; no importa el buzón anterior. Si tu proveedor ofrece contraseñas de aplicación, usa una en vez de tu contraseña principal.
+Com IMAP/SMTP, o Easyhook testa as duas conexões antes de salvar e exige TLS ou STARTTLS. Ele só recebe e-mails que chegarem depois da conexão, verificando a cada minuto; a caixa anterior não é importada. Se o seu provedor oferece senhas de app, use uma em vez da sua senha principal.
 
-Al terminar, la dirección aparece en `GET /v1/senders`. Esa dirección es tu `from`.
+Ao terminar, o endereço aparece em `GET /v1/senders`. Esse endereço é o seu `from`.
 
-## 2. Envía un correo {#send}
+## 2. Envie um e-mail {#send}
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/email \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
+    "from": "vendas@example.com",
     "to": "cliente@example.com",
-    "subject": "Tu cotización",
-    "body": "Hola, adjunto la cotización que pediste.",
-    "html": "<p>Hola, adjunto la <strong>cotización</strong> que pediste.</p>"
+    "subject": "Seu orçamento",
+    "body": "Olá, segue em anexo o orçamento que você pediu.",
+    "html": "<p>Olá, segue em anexo o <strong>orçamento</strong> que você pediu.</p>"
   }'
 ```
 
-Si mandas `body` y `html`, el correo lleva las dos versiones. Para adjuntar archivos (hasta 10 y 20 MB en total) agrega `attachments` con `filename`, `content_type` y `content_base64`.
+Se você enviar `body` e `html`, o e-mail leva as duas versões. Para anexar arquivos (até 10, com 20 MB no total), adicione `attachments` com `filename`, `content_type` e `content_base64`.
 
-## 3. Recibe correos {#receive}
+## 3. Receba e-mails {#receive}
 
-Suscribe un webhook a `message.*` con `providers: ["gmail"]` (u `outlook`, `imap_smtp`). Cada correo llega así:
+Assine um webhook para `message.*` com `providers: ["gmail"]` (ou `outlook`, `imap_smtp`). Cada e-mail chega assim:
 
 ```json
 {
   "type": "message.received",
   "channel": "gmail",
-  "account": { "id": "ventas@example.com" },
+  "account": { "id": "vendas@example.com" },
   "contact": { "id": "cliente@example.com", "name": "Ana" },
   "message": {
     "id": "18f3c2a9b7e4d610",
     "type": "text",
-    "subject": "Re: Tu cotización",
-    "text": "Gracias, ¿incluye envío?",
-    "html": "<p>Gracias, ¿incluye envío?</p>",
+    "subject": "Re: Seu orçamento",
+    "text": "Obrigada, o frete está incluído?",
+    "html": "<p>Obrigada, o frete está incluído?</p>",
     "thread_id": "18f3c2a9b7e4d600",
     "attachments": []
   }
 }
 ```
 
-`html` viene del remitente: trátalo como no confiable y sanitízalo antes de mostrarlo. Los adjuntos traen `media_asset_id` para [descargarlos](/reference/media#download-media) con una llave que tenga `media:read`.
+O `html` vem do remetente: trate-o como não confiável e sanitize-o antes de exibi-lo. Os anexos trazem `media_asset_id` para você [baixá-los](/reference/media#download-media) com uma chave que tenha `media:read`.
 
-## 4. Responde en el mismo hilo {#reply}
+## 4. Responda no mesmo fio {#reply}
 
-Usa la misma ruta de envío con `reply_to_message_id`, el `message.id` del correo que llegó. Easyhook pone el asunto, el hilo y los encabezados correctos:
+Use a mesma rota de envio com `reply_to_message_id`, o `message.id` do e-mail recebido. O Easyhook define o assunto, o fio e os cabeçalhos corretos:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/email \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
+    "from": "vendas@example.com",
     "to": "cliente@example.com",
-    "subject": "Re: Tu cotización",
-    "body": "Sí, el envío está incluido.",
+    "subject": "Re: Seu orçamento",
+    "body": "Sim, o frete está incluído.",
     "reply_to_message_id": "18f3c2a9b7e4d610"
   }'
 ```
 
-## Más operaciones {#more}
+## Mais operações {#more}
 
-| Qué quieres hacer | Ruta |
+| O que você quer fazer | Rota |
 | --- | --- |
-| Reenviar con una nota | [`POST /v1/messages/email/forward`](/reference/email#forward-email) |
-| Marcar leído, no leído o archivar | [`POST /v1/email/actions`](/reference/email#email-action) |
-| Dejar un borrador para que alguien lo revise | [`POST /v1/email/drafts`](/reference/email#create-draft) |
-| Enviar ese borrador | [`POST /v1/email/drafts/{draft_id}/send`](/reference/email#send-draft) |
-| Leer el historial de un cliente | [`GET /v1/conversations/{contact}/messages`](/reference/conversations#list-messages) con el correo codificado (`cliente%40example.com`) |
+| Encaminhar com uma nota | [`POST /v1/messages/email/forward`](/reference/email#forward-email) |
+| Marcar como lido, não lido ou arquivar | [`POST /v1/email/actions`](/reference/email#email-action) |
+| Deixar um rascunho para alguém revisar | [`POST /v1/email/drafts`](/reference/email#create-draft) |
+| Enviar esse rascunho | [`POST /v1/email/drafts/{draft_id}/send`](/reference/email#send-draft) |
+| Ler o histórico de um cliente | [`GET /v1/conversations/{contact}/messages`](/reference/conversations#list-messages) com o e-mail codificado para URL (`cliente%40example.com`) |
 
-Las acciones y los borradores ocurren en el buzón real: un correo archivado por API también aparece archivado en Gmail.
+As ações e os rascunhos acontecem na caixa real: um e-mail arquivado pela API também aparece arquivado no Gmail.
 
-## Agentes de IA y correo {#agents}
+## Agentes de IA e e-mail {#agents}
 
-Un agente puede leer y contestar correo con el [servidor MCP](/mcp) (`list_conversations`, `get_recent_messages`, `send_email`). Si quieres que una persona apruebe cada respuesta, haz que el agente cree borradores en vez de enviar.
+Um agente pode ler e responder e-mails com o [servidor MCP](/mcp) (`list_conversations`, `get_recent_messages`, `send_email`). Se você quiser que uma pessoa aprove cada resposta, faça o agente criar rascunhos em vez de enviar.

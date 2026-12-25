@@ -36,8 +36,8 @@ curl -X POST "https://api.easyhook.dev/v1/consent" \
     "status": "opt_in",
     "source": "customer_form",
     "evidence": {
-      "form": "registro-tienda-v3",
-      "url": "https://example.com/registro",
+      "form": "cadastro-loja-v3",
+      "url": "https://example.com/cadastro",
       "accepted_at": "2027-01-08T18:00:00.000Z"
     }
   }'
@@ -57,8 +57,8 @@ const response = await fetch("https://api.easyhook.dev/v1/consent", {
     "status": "opt_in",
     "source": "customer_form",
     "evidence": {
-      "form": "registro-tienda-v3",
-      "url": "https://example.com/registro",
+      "form": "cadastro-loja-v3",
+      "url": "https://example.com/cadastro",
       "accepted_at": "2027-01-08T18:00:00.000Z"
     }
   }),
@@ -81,8 +81,8 @@ response = requests.post(
         "status": "opt_in",
         "source": "customer_form",
         "evidence": {
-            "form": "registro-tienda-v3",
-            "url": "https://example.com/registro",
+            "form": "cadastro-loja-v3",
+            "url": "https://example.com/cadastro",
             "accepted_at": "2027-01-08T18:00:00.000Z"
         }
     },
@@ -309,8 +309,8 @@ curl -X POST "https://api.easyhook.dev/v1/consent/enable" \
   -d '{
     "from": "15550100002",
     "copy": {
-      "language": "es",
-      "business_name": "Tienda Ejemplo"
+      "language": "pt-BR",
+      "business_name": "Loja Exemplo"
     }
   }'
 ```
@@ -325,8 +325,8 @@ const response = await fetch("https://api.easyhook.dev/v1/consent/enable", {
   body: JSON.stringify({
     "from": "15550100002",
     "copy": {
-      "language": "es",
-      "business_name": "Tienda Ejemplo"
+      "language": "pt-BR",
+      "business_name": "Loja Exemplo"
     }
   }),
 });
@@ -344,8 +344,8 @@ response = requests.post(
     json={
         "from": "15550100002",
         "copy": {
-            "language": "es",
-            "business_name": "Tienda Ejemplo"
+            "language": "pt-BR",
+            "business_name": "Loja Exemplo"
         }
     },
 )
@@ -373,11 +373,11 @@ print(response.status_code, response.json())
       "…"
     ],
     "custom_keywords": [
-      "ya no me manden promociones"
+      "parem de mandar promoções"
     ],
     "copy": {
-      "language": "es",
-      "business_name": "Tienda Ejemplo"
+      "language": "pt-BR",
+      "business_name": "Loja Exemplo"
     },
     "status": "active",
     "last_error": null
@@ -454,11 +454,11 @@ print(response.status_code, response.json())
       "…"
     ],
     "custom_keywords": [
-      "ya no me manden promociones"
+      "parem de mandar promoções"
     ],
     "copy": {
-      "language": "es",
-      "business_name": "Tienda Ejemplo"
+      "language": "pt-BR",
+      "business_name": "Loja Exemplo"
     },
     "status": "active",
     "last_error": null
@@ -498,7 +498,7 @@ curl -X PATCH "https://api.easyhook.dev/v1/consent/config" \
   -d '{
     "from": "15550100002",
     "custom_keywords": [
-      "ya no me manden promociones"
+      "parem de mandar promoções"
     ]
   }'
 ```
@@ -513,7 +513,7 @@ const response = await fetch("https://api.easyhook.dev/v1/consent/config", {
   body: JSON.stringify({
     "from": "15550100002",
     "custom_keywords": [
-      "ya no me manden promociones"
+      "parem de mandar promoções"
     ]
   }),
 });
@@ -531,7 +531,7 @@ response = requests.patch(
     json={
         "from": "15550100002",
         "custom_keywords": [
-            "ya no me manden promociones"
+            "parem de mandar promoções"
         ]
     },
 )
@@ -559,11 +559,11 @@ print(response.status_code, response.json())
       "…"
     ],
     "custom_keywords": [
-      "ya no me manden promociones"
+      "parem de mandar promoções"
     ],
     "copy": {
-      "language": "es",
-      "business_name": "Tienda Ejemplo"
+      "language": "pt-BR",
+      "business_name": "Loja Exemplo"
     },
     "status": "active",
     "last_error": null

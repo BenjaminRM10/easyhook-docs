@@ -32,7 +32,7 @@ curl -X POST "https://api.easyhook.dev/v1/onboarding/sessions" \
   -d '{
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     }
@@ -49,7 +49,7 @@ const response = await fetch("https://api.easyhook.dev/v1/onboarding/sessions", 
   body: JSON.stringify({
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     }
@@ -69,7 +69,7 @@ response = requests.post(
     json={
         "provider": "whatsapp",
         "signup_mode": "coexistence",
-        "return_url": "https://app.example.com/ajustes/whatsapp",
+        "return_url": "https://app.example.com/configuracoes/whatsapp",
         "metadata": {
             "cliente_id": "cus_123"
         }
@@ -88,14 +88,14 @@ print(response.status_code, response.json())
     "status": "pending",
     "url": "https://www.easyhook.dev/connect/onboarding/onb_6Yq2m8Lk1Pz4Rt7v",
     "organization": {
-      "name": "Tienda Ejemplo",
-      "slug": "tienda-ejemplo",
+      "name": "Loja Exemplo",
+      "slug": "loja-exemplo",
       "logo_url": null
     },
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "language": "es",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "language": "pt-BR",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     },
@@ -148,7 +148,7 @@ curl -X POST "https://api.easyhook.dev/v1/onboarding/sessions/send" \
     "to": "15550100003",
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "language": "es"
+    "language": "pt-BR"
   }'
 ```
 
@@ -164,7 +164,7 @@ const response = await fetch("https://api.easyhook.dev/v1/onboarding/sessions/se
     "to": "15550100003",
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "language": "es"
+    "language": "pt-BR"
   }),
 });
 console.log(response.status, await response.json());
@@ -183,7 +183,7 @@ response = requests.post(
         "to": "15550100003",
         "provider": "whatsapp",
         "signup_mode": "coexistence",
-        "language": "es"
+        "language": "pt-BR"
     },
 )
 print(response.status_code, response.json())
@@ -198,14 +198,14 @@ print(response.status_code, response.json())
     "status": "pending",
     "url": "https://www.easyhook.dev/connect/onboarding/onb_6Yq2m8Lk1Pz4Rt7v",
     "organization": {
-      "name": "Tienda Ejemplo",
-      "slug": "tienda-ejemplo",
+      "name": "Loja Exemplo",
+      "slug": "loja-exemplo",
       "logo_url": null
     },
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "language": "es",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "language": "pt-BR",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     },
@@ -274,14 +274,14 @@ print(response.status_code, response.json())
     "status": "opened",
     "url": "https://www.easyhook.dev/connect/onboarding/onb_6Yq2m8Lk1Pz4Rt7v",
     "organization": {
-      "name": "Tienda Ejemplo",
-      "slug": "tienda-ejemplo",
+      "name": "Loja Exemplo",
+      "slug": "loja-exemplo",
       "logo_url": null
     },
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "language": "es",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "language": "pt-BR",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     },
@@ -371,14 +371,14 @@ print(response.status_code, response.json())
     "status": "completed",
     "url": "https://www.easyhook.dev/connect/onboarding/onb_6Yq2m8Lk1Pz4Rt7v",
     "organization": {
-      "name": "Tienda Ejemplo",
-      "slug": "tienda-ejemplo",
+      "name": "Loja Exemplo",
+      "slug": "loja-exemplo",
       "logo_url": null
     },
     "provider": "whatsapp",
     "signup_mode": "coexistence",
-    "language": "es",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "language": "pt-BR",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     },
@@ -467,14 +467,14 @@ print(response.status_code, response.json())
     "status": "completed",
     "url": "https://www.easyhook.dev/connect/onboarding/onb_6Yq2m8Lk1Pz4Rt7v",
     "organization": {
-      "name": "Tienda Ejemplo",
-      "slug": "tienda-ejemplo",
+      "name": "Loja Exemplo",
+      "slug": "loja-exemplo",
       "logo_url": null
     },
     "provider": "telegram",
     "signup_mode": "coexistence",
-    "language": "es",
-    "return_url": "https://app.example.com/ajustes/whatsapp",
+    "language": "pt-BR",
+    "return_url": "https://app.example.com/configuracoes/whatsapp",
     "metadata": {
       "cliente_id": "cus_123"
     },

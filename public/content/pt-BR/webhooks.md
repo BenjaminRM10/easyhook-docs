@@ -73,7 +73,7 @@ Número de negócios em `account.id`.
   "message": {
     "id": "wamid.HBg...",
     "type": "text",
-    "text": "como estas",
+    "text": "tudo bem?",
     "timestamp": "2026-07-10T23:03:40.000Z"
   }
 }
@@ -618,9 +618,9 @@ definição do template. A Easyhook preserva os valores fornecidos pela Meta:
 {
   "message": {
     "type": "button",
-    "text": "Confirmar asistencia",
+    "text": "Confirmar presença",
     "button": {
-      "text": "Confirmar asistencia",
+      "text": "Confirmar presença",
       "payload": "confirm_attendance"
     }
   }
@@ -669,9 +669,9 @@ filtro de eventos `message.quick_reply`. O evento público é normalizado como:
     "id": "mid...",
     "direction": "in",
     "type": "quick_reply",
-    "text": "Ventas",
+    "text": "Vendas",
     "quick_reply": {
-      "title": "Ventas",
+      "title": "Vendas",
       "payload": "sales"
     }
   }
@@ -728,11 +728,11 @@ encaminhe a operação por `message.type`:
   "message": {
     "id": "wamid.edit-event",
     "type": "edit",
-    "text": "Texto corregido",
+    "text": "Texto corrigido",
     "edit": {
       "original_message_id": "wamid.original",
       "type": "text",
-      "text": "Texto corregido"
+      "text": "Texto corrigido"
     },
     "timestamp": "2026-07-31T13:33:03.000Z"
   }
@@ -836,7 +836,7 @@ sem assumir um esquema de erro de provedor fixo.
 | --- | --- | --- |
 | `id` | string | Identificador da sessão de bordo hospedado. |
 | `status` | string | Situação da sessão. |
-| `url` | string | Alojado em URL de bordo, quando aplicável. |
+| `url` | string | URL do onboarding hospedado, quando aplicável. |
 | `expires_at` | string ISO 8601 | Expiração da sessão. |
 | `organization` | objeto | Possuindo dados de exibição de organização Easyhook: `name`, `slug`, e facultativo público `logo_url`. |
 | `signup_mode` | string | `cloud_api` ou `coexistence`. |
@@ -979,7 +979,7 @@ Envelope completo em lote:
 }
 ```
 
-O lote externo utiliza `provider` para compatibilidade para trás enquanto cada
+O lote externo usa `provider` por compatibilidade com versões anteriores enquanto cada
 usos de eventos internos normalizados `channel`. Replay lotes contêm adicionalmente
 `sync.replay: true`; os seus `sync.id` é o ID de repetição e `phase`,
 `chunk_order`, ou `progress` pode estar ausente.
@@ -1043,7 +1043,7 @@ Tratar cada elemento de `events` como uma mensagem normalizada. O objeto externo
 - Ordenar as mensagens importadas por `message.timestamp`, não por hora de chegada webhook. Conversas separadas podem ser processadas simultaneamente, então a ordem de entrega global não é significativa.
 - Para `message.direction: in`, `contact` é o remetente e `account` é o número Easyhook que recebe.
 - Para `message.direction: out`, `account` é o remetente e `contact` é o destinatário.
-- Os nomes de usuário do WhatsApp podem ocultar o número de telefone da pessoa. Meta, em seguida, identifica o contato com um ID de usuário Comercializado (BSUID), como `MX.EXAMPLE_CONTACT_ID`. Easyhook armazena telefone / BSUID aliases quando Meta fornece tanto e preserva o BSUID em `contact.user_id`; as carteiras ligadas elegíveis também recebem `contact.parent_user_id`. `contact.phone` e status `recipient_id` pode estar ausente, enquanto normalizado `message.from`/`message.to` permanecer routable com o telefone ou BSUID. Nunca exigir dígitos, inventar um telefone, ou strip letras e pontuação a partir destes identificadores.
+- Os nomes de usuário do WhatsApp podem ocultar o telefone da pessoa. Nesse caso, a Meta identifica o contato com um identificador de usuário limitado à empresa (BSUID), como `MX.EXAMPLE_CONTACT_ID`. O Easyhook guarda os aliases de telefone e BSUID quando a Meta fornece os dois e preserva o BSUID em `contact.user_id`; os portfólios vinculados elegíveis também recebem `contact.parent_user_id`. `contact.phone` e o `recipient_id` dos status podem estar ausentes, enquanto `message.from`/`message.to` normalizados continuam roteáveis com o telefone ou o BSUID. Nunca exija dígitos, invente um telefone nem remova letras e pontuação desses identificadores.
 - Durante a janela de transição do Meta, um webhook pode conter ambos `contact.phone` e `contact.user_id`; armazenar ambos. Um webhook posterior pode conter apenas o BSUID e ainda pertence ao mesmo contato.
 - Em registros históricos raros, o Meta pode omitir cada campo de contato remoto. Easyhook emite `type: sync.failed` com `error.code: missing_remote_contact` e `error.provider_message_id` em vez de publicar um inutilizável `message.received` ou `message.echo`. Mantenha o resto da importação e grave este item como terminal, a menos que a Meta mais tarde forneça a identidade que falta.
 - Não desencadeie respostas automáticas ao vivo, detecção de palavra-chave de consentimento ou outras automações de entrada em tempo real quando `message.source === "history"` a menos que o comportamento de repetição seja explicitamente pretendido.
@@ -1097,7 +1097,7 @@ Escolha a política ao solicitar uma sincronização:
 | `media_mode` | Comportamento |
 | --- | --- |
 | `metadata` | Importa metadados de mensagens e mídias sem baixar arquivos. |
-| `recent_media` | Transferências de imagens recentes, áudio, documentos e autocolantes disponíveis; ignora o vídeo. Este é o padrão. |
+| `recent_media` | Baixa imagens, áudios, documentos e figurinhas recentes disponíveis; ignora vídeos. Este é o padrão. |
 | `all_recent_media` | Também downloads disponíveis de vídeo recente. |
 
 Meta geralmente expõe IDs de mídia para download apenas para mídias históricas recentes (aproximadamente os últimos 14 dias). Mensagens antigas podem permanecer como metadados ou `media_placeholder`; mídia ausente nunca falha na importação da mensagem. Armazenamento e transferência usam as cotas de mídia normais do Easyhook.
@@ -1316,12 +1316,12 @@ Uma mensagem de entrada que se originou de um ponto de entrada elegível do Clic
   "message": {
     "id": "wamid...",
     "type": "text",
-    "text": "Quiero informacion",
+    "text": "Quero mais informações",
     "referral": {
       "source_type": "ad",
       "source_id": "ad_123",
       "source_url": "https://fb.me/...",
-      "headline": "Oferta",
+      "headline": "Oferta especial",
       "ctwa_clid": "clid_123"
     }
   }
@@ -1526,4 +1526,4 @@ O gatilho obtém essas escolhas a partir de `GET /v1/webhooks/options`. O endpoi
 - As tentativas de auditoria são registadas.
 - As entregas usam uma caixa de saída persistente e voltam a tentar requisições falhadas até cinco vezes com o backoff. Easyhook honra uma válida `Retry-After` resposta e suporta replay controlado através `POST /v1/webhooks/{id}/replay`.
 
-Os meios de comunicação de entrada são retidos por até seis meses. `10 GB/month` transferência e `100 GB` armazenamento activo de meios de comunicação social recebidos; o excesso documentado aplica-se para além dessas quotas.
+As mídias recebidas ficam retidas por até seis meses. Cada organização inclui `10 GB/month` de transferência e `100 GB` de armazenamento ativo de mídias recebidas; o excedente documentado se aplica além dessas cotas.

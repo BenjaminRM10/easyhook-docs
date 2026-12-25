@@ -50,7 +50,7 @@ print(response.status_code, response.json())
     {
       "id": "9b7c2f0e-1d4a-4c55-8e2b-6a3f1c9d0e72",
       "flow_id": "1187654321098765",
-      "name": "encuesta_servicio",
+      "name": "pesquisa_servico",
       "status": "PUBLISHED",
       "categories": [
         "SURVEY"
@@ -169,7 +169,7 @@ curl -X POST "https://api.easyhook.dev/v1/flows" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
-    "name": "encuesta_servicio",
+    "name": "pesquisa_servico",
     "categories": [
       "SURVEY"
     ]
@@ -185,7 +185,7 @@ const response = await fetch("https://api.easyhook.dev/v1/flows", {
   },
   body: JSON.stringify({
     "from": "15550100002",
-    "name": "encuesta_servicio",
+    "name": "pesquisa_servico",
     "categories": [
       "SURVEY"
     ]
@@ -204,7 +204,7 @@ response = requests.post(
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
         "from": "15550100002",
-        "name": "encuesta_servicio",
+        "name": "pesquisa_servico",
         "categories": [
             "SURVEY"
         ]
@@ -433,9 +433,9 @@ print(response.status_code, response.json())
       "flow_token": "pedido-A-1024",
       "contact_wa_id": "15550100003",
       "action": "complete",
-      "screen": "GRACIAS",
+      "screen": "OBRIGADO",
       "data": {
-        "calificacion": "5"
+        "avaliacao": "5"
       },
       "created_at": "2027-01-08T20:00:00.000Z"
     }

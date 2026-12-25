@@ -165,7 +165,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
   -d '{
     "from": "suporte@empresa.com",
     "to": "cliente@exemplo.com",
-    "subject": "Seguimiento",
+    "subject": "Acompanhamento",
     "body": "Olá, estamos acompanhando sua solicitação."
   }'
 ```
@@ -246,7 +246,7 @@ Selecione `telegram`, `gmail`, `outlook`, `imap_smtp`, `mercadolibre` ou
     "id": "gmail-message-id",
     "type": "text",
     "text": "Preciso de ajuda",
-    "subject": "Solicitud",
+    "subject": "Solicitação",
     "thread_id": "gmail-thread-id",
     "timestamp": "2026-07-26T20:00:00.000Z"
   }

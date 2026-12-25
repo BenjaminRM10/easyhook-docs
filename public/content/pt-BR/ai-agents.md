@@ -51,7 +51,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/text \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Hola"
+    "body": "Olá"
   }'
 ```
 
@@ -64,7 +64,7 @@ Para uma mensagem agendada, também envie uma aplicativo `client_reference`:
 {
   "from": "15550100002",
   "to": "15550100003",
-  "body": "Recordatorio",
+  "body": "Lembrete",
   "at": "2026-07-25T10:00:00-06:00",
   "client_reference": "appointment-reminder-456"
 }
@@ -147,7 +147,7 @@ Assíncrona.
   `contact.phone` separadamente quando presente e nunca tirar letras ou pontuação
   de um BSUID.
   BSUIDs pai também podem aparecer como `contact.parent_user_id`; preservá-los como
-  aliases opacos e enviá-los inalterados através do Easyhook `to` Campo.
+  aliases opacos e enviá-los inalterados no campo `to` do Easyhook.
 - Utilização `message.id` como a chave de idempotência da mensagem.
 - Para TikTok, preservar o opaco `account.id`, estável `contact.id`,
   `message.thread_id`, e `message.id`. Não adicionar prefixos ou tratá-los como
@@ -303,8 +303,8 @@ através `POST /v1/messages/quick-replies`:
   "to": "<CONTACT_ID>",
   "body": "O que você precisa?",
   "quick_replies": [
-    { "title": "Ventas", "payload": "sales" },
-    { "title": "Soporte", "payload": "support" }
+    { "title": "Vendas", "payload": "sales" },
+    { "title": "Suporte", "payload": "support" }
   ]
 }
 ```
