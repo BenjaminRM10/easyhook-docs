@@ -2,7 +2,7 @@ import { SAMPLE, field, t } from "./common.mjs";
 
 const TOKEN = "onb_6Yq2m8Lk1Pz4Rt7v";
 const tokenParam = field("token", "string", true, t("Token de la sesión (`onb_…`), el final de la `url`.", "Session token (`onb_…`), the end of the `url`.", "Token da sessão (`onb_…`), o final da `url`."));
-const session = { id: "5a9c3e1f-7b2d-4e8a-9f06-1c3d5e7a9b20", status: "pending", url: `https://www.easyhook.dev/connect/onboarding/${TOKEN}`, organization: { name: "Tienda Ejemplo", slug: "tienda-ejemplo", logo_url: null }, provider: "whatsapp", signup_mode: "coexistence", language: "es", return_url: "https://app.example.com/ajustes/whatsapp", metadata: { cliente_id: "cus_123" }, expires_at: "2027-01-09T19:00:00.000Z", opened_at: null, completed_at: null };
+const session = { id: "5a9c3e1f-7b2d-4e8a-9f06-1c3d5e7a9b20", status: "pending", url: `https://www.easyhook.dev/connect/onboarding/${TOKEN}`, organization: { name: t("Tienda Ejemplo", "Example Store", "Loja Exemplo"), slug: t("tienda-ejemplo", "example-store", "loja-exemplo"), logo_url: null }, provider: "whatsapp", signup_mode: "coexistence", language: t("es", "en", "pt-BR"), return_url: t("https://app.example.com/ajustes/whatsapp", "https://app.example.com/settings/whatsapp", "https://app.example.com/configuracoes/whatsapp"), metadata: t({ cliente_id: "cus_123" }, { customer_id: "cus_123" }, { cliente_id: "cus_123" }), expires_at: "2027-01-09T19:00:00.000Z", opened_at: null, completed_at: null };
 const create = [
   field("provider", "string", false, t("`whatsapp` (por defecto), `messenger`, `instagram`, `telegram`, `gmail`, `outlook`, `imap_smtp`, `mercadolibre` o `tiktok`.", "`whatsapp` (default), `messenger`, `instagram`, `telegram`, `gmail`, `outlook`, `imap_smtp`, `mercadolibre` or `tiktok`.", "`whatsapp` (padrão), `messenger`, `instagram`, `telegram`, `gmail`, `outlook`, `imap_smtp`, `mercadolibre` ou `tiktok`.")),
   field("signup_mode", "string", false, t("En WhatsApp: `cloud_api` (por defecto) o `coexistence` para seguir usando la app de WhatsApp Business. Ver [Conectar un número](/guides/connect-whatsapp).", "On WhatsApp: `cloud_api` (default) or `coexistence` to keep using the WhatsApp Business app. See [Connect a number](/guides/connect-whatsapp).", "No WhatsApp: `cloud_api` (padrão) ou `coexistence` para continuar usando o app WhatsApp Business. Veja [Conectar um número](/guides/connect-whatsapp).")),
@@ -32,7 +32,7 @@ export default {
       summary: t("Devuelve la `url` de la página donde tu cliente conecta su canal. Si subiste un logo en el portal, la página lo muestra.", "Returns the `url` of the page where your customer connects their channel. If you uploaded a logo in the portal, the page shows it.", "Devolve a `url` da página onde seu cliente conecta o canal. Se você enviou um logo no portal, a página o mostra."),
       notes: [t("Sin `onboarding:write` responde `401 missing_required_scope`. Las llaves antiguas con `messages:write` también pueden crear sesiones.", "Without `onboarding:write` it answers `401 missing_required_scope`. Older keys with `messages:write` can also create sessions.", "Sem `onboarding:write` responde `401 missing_required_scope`. Chaves antigas com `messages:write` também podem criar sessões.")],
       body: create,
-      example: { body: { provider: "whatsapp", signup_mode: "coexistence", return_url: "https://app.example.com/ajustes/whatsapp", metadata: { cliente_id: "cus_123" } } },
+      example: { body: { provider: "whatsapp", signup_mode: "coexistence", return_url: t("https://app.example.com/ajustes/whatsapp", "https://app.example.com/settings/whatsapp", "https://app.example.com/configuracoes/whatsapp"), metadata: t({ cliente_id: "cus_123" }, { customer_id: "cus_123" }, { cliente_id: "cus_123" }) } },
       response: { status: 201, body: { url: session.url, session } },
       errors: ["invalid_return_url", "invalid_language", "invalid_onboarding_provider", "invalid_signup_mode", "invalid_expires_in_seconds"],
     },
@@ -45,7 +45,7 @@ export default {
         field("to", "string", true, t("Teléfono de tu cliente.", "Your customer's phone.", "Telefone do seu cliente.")),
         ...create,
       ],
-      example: { body: { from: SAMPLE.from, to: SAMPLE.to, provider: "whatsapp", signup_mode: "coexistence", language: "es" } },
+      example: { body: { from: SAMPLE.from, to: SAMPLE.to, provider: "whatsapp", signup_mode: "coexistence", language: t("es", "en", "pt-BR") } },
       response: { status: 201, body: { session, url: session.url, message: { ok: true, wamid: SAMPLE.wamid } } },
       errors: ["custom_onboarding_message_not_supported", "customer_service_window_closed", "phone_not_found"],
     },

@@ -1,55 +1,55 @@
 # Templates {#templates}
 
-A template is a message that Meta approves before you use it. It's the only thing you can send to someone who hasn't written to you in the last 24 hours: confirmations, reminders, shipping notices, promotions.
+A template is a message that Meta approves before you use it. It is the only thing you can send to someone who hasn't written to you in the last 24 hours: confirmations, reminders, shipping updates, promotions.
 
-The templates live in the WhatsApp Business account: all numbers in that account share them.
+Templates live in the WhatsApp Business account: every number in that account shares them.
 
 ## Categories {#categories}
 
-| Categoría | Para qué | Ejemplo |
+| Category | Used for | Example |
 | --- | --- | --- |
-| `UTILITY` | Algo que el cliente pidió o espera | "Tu pedido A-1024 está listo para recoger." |
-| `MARKETING` | Promociones y novedades | "Este fin de semana, 20% en toda la tienda." |
-| `AUTHENTICATION` | Códigos de verificación | "Tu código es 482913." |
+| `UTILITY` | Something the customer asked for or expects | "Your order A-1024 is ready for pickup." |
+| `MARKETING` | Promotions and news | "This weekend, 20% off storewide." |
+| `AUTHENTICATION` | Verification codes | "Your code is 482913." |
 
-Meta reviews the text and can change the category. Before sending it for approval you can [check the category](/reference/templates#classify-template) with Easyhook.
+Meta reviews the text and may change the category. Before submitting it for approval, you can [check the category](/reference/templates#classify-template) with Easyhook.
 
 ## 1. Create the template {#create}
 
-Puedes crearla en el portal (**Plantillas**), en WhatsApp Manager o por API. Las variables van como `{{1}}`, `{{2}}` y cada una necesita un ejemplo:
+You can create it in the portal (**Templates**), in WhatsApp Manager or through the API. Variables are written as `{{1}}`, `{{2}}`, and each one needs an example:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/templates \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: plantilla-pedido-listo-v1" \
+  -H "Idempotency-Key: template-order-ready-v1" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
-    "name": "pedido_listo",
-    "language": "es_MX",
+    "name": "order_ready",
+    "language": "en_US",
     "category": "UTILITY",
     "components": [
       {
         "type": "BODY",
-        "text": "Hola {{1}}, tu pedido {{2}} está listo para recoger.",
+        "text": "Hi {{1}}, your order {{2}} is ready for pickup.",
         "example": { "body_text": [["Ana", "A-1024"]] }
       }
     ]
   }'
 ```
 
-La plantilla queda en `PENDING`. Meta suele responder en minutos. El resultado llega por el webhook `template.status_updated`, o puedes consultarlo:
+The template starts as `PENDING`. Meta usually responds within minutes. The result arrives through the `template.status_updated` webhook, or you can check it:
 
 ```bash
 curl "https://api.easyhook.dev/v1/templates?from=15550100002" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
-If you created it in WhatsApp Manager, first [sync it](/reference/templates#sync-templates) so Easyhook knows about it.
+If you created it in WhatsApp Manager, [sync it](/reference/templates#sync-templates) first so Easyhook knows about it.
 
-## 2. Secure consent {#consent}
+## 2. Make sure you have consent {#consent}
 
-Easyhook only sends templates to contacts with registered opt-in. If you already collected the permission on your site or CRM, register it once per contact:
+Easyhook only sends templates to contacts with a recorded opt-in. If you already collected permission on your website or CRM, record it once per contact:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent \
@@ -65,48 +65,48 @@ curl -X POST https://api.easyhook.dev/v1/consent \
   }'
 ```
 
-Usa `scope: "marketing"` para plantillas de marketing. Otras formas de obtenerlo están en [Consentimiento](/guides/consent).
+Use `scope: "marketing"` for marketing templates. Other ways to get consent are in [Consent](/guides/consent).
 
 ## 3. Send the template {#send}
 
-Choose the template by name and language and pass the variables in order:
+Choose the template by name and language, and pass the variables in order:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/messages/template \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: pedido-A-1024-listo" \
+  -H "Idempotency-Key: order-A-1024-ready" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "template": { "name": "pedido_listo", "language": "es_MX" },
+    "template": { "name": "order_ready", "language": "en_US" },
     "parameters": { "body": ["Ana", "A-1024"] }
   }'
 ```
 
-Con `Idempotency-Key`, si repites la llamada con la misma llave durante 25 horas, recibes el mismo `wamid` y el cliente no recibe el mensaje dos veces. Usa una llave nueva para cada envío distinto.
+With `Idempotency-Key`, if you repeat the call with the same key within 25 hours, you get the same `wamid` and the customer does not receive the message twice. Use a new key for each different send.
 
-Si la plantilla usa variables con nombre (`{{nombre}}`), pásalas como objeto: `"parameters": { "body": { "nombre": "Ana" } }`.
+If the template uses named variables (`{{name}}`), pass them as an object: `"parameters": { "body": { "name": "Ana" } }`.
 
-## Header with image, video or document {#media-header}
+## Header with an image, video or document {#media-header}
 
-Para aprobarla, Meta pide un archivo de ejemplo. Súbelo con [Subir el medio de un encabezado](/reference/templates#upload-template-media) y usa el `handle` que devuelve en `components[].example.header_handle`.
+To approve it, Meta asks for a sample file. Upload it with [Upload header media](/reference/templates#upload-template-media) and use the `handle` it returns in `components[].example.header_handle`.
 
-Al enviar, Easyhook usa ese mismo archivo. Para mandar otro, agrega `media` con uno de `name` (de tu [biblioteca](/reference/media)), `link` o `id`:
+When sending, Easyhook uses that same file. To send a different one, add `media` with one of `name` (from your [library](/reference/media)), `link` or `id`:
 
 ```json
 {
-  "template": { "name": "oferta_enero", "language": "es_MX" },
-  "media": { "name": "oferta-enero-2027" }
+  "template": { "name": "january_offer", "language": "en_US" },
+  "media": { "name": "january-offer-2027" }
 }
 ```
 
-## Frequent errors {#errors}
+## Common errors {#errors}
 
-| Código | Causa |
+| Code | Cause |
 | --- | --- |
-| `phone_or_template_not_found` | El nombre o el idioma no coinciden, o falta sincronizar. |
-| `template_not_approved` | Meta todavía no la aprueba o la rechazó. |
-| `opt_in_required` | El contacto no tiene opt-in. Ver el paso 2. |
-| `recipient_opted_out` | El contacto pidió no recibir mensajes. No insistas. |
-| `meta_send_failed` | Meta la rechazó; revisa `meta_code` en [códigos de Meta](/errors#meta). |
+| `phone_or_template_not_found` | The name or language doesn't match, or the template hasn't been synced. |
+| `template_not_approved` | Meta hasn't approved it yet or rejected it. |
+| `opt_in_required` | The contact has no opt-in. See step 2. |
+| `recipient_opted_out` | The contact asked not to receive messages. Don't insist. |
+| `meta_send_failed` | Meta rejected it; check `meta_code` in [Meta codes](/errors#meta). |

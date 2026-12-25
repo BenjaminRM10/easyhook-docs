@@ -94,7 +94,7 @@ print(response.status_code, response.json())
     {
       "provider": "whatsapp",
       "account_id": "109876543210987",
-      "name": "Ventas",
+      "name": "Sales",
       "address": "15550100002",
       "health": {
         "status": "connected",
@@ -106,8 +106,8 @@ print(response.status_code, response.json())
     },
     {
       "provider": "gmail",
-      "account_id": "ventas@example.com",
-      "name": "ventas@example.com",
+      "account_id": "sales@example.com",
+      "name": "sales@example.com",
       "address": null,
       "health": {
         "status": "connected",
@@ -167,7 +167,7 @@ print(response.status_code, response.json())
 {
   "provider": "whatsapp",
   "account_id": "109876543210987",
-  "name": "Ventas",
+  "name": "Sales",
   "address": "15550100002",
   "health": {
     "status": "connected",
@@ -272,7 +272,7 @@ Creates or updates a WhatsApp contact's name in Easyhook. A change emits `contac
 ```bash
 curl -X PUT "https://api.easyhook.dev/v1/contacts" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
-  -H "Idempotency-Key: crm-contacto-15550100003-v2" \
+  -H "Idempotency-Key: crm-contact-15550100003-v2" \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
@@ -288,7 +288,7 @@ const response = await fetch("https://api.easyhook.dev/v1/contacts", {
   method: "PUT",
   headers: {
     Authorization: `Bearer ${process.env.EASYHOOK_API_KEY}`,
-    "Idempotency-Key": "crm-contacto-15550100003-v2",
+    "Idempotency-Key": "crm-contact-15550100003-v2",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -309,7 +309,7 @@ import requests
 
 response = requests.put(
     "https://api.easyhook.dev/v1/contacts",
-    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "crm-contacto-15550100003-v2"},
+    headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}", "Idempotency-Key": "crm-contact-15550100003-v2"},
     json={
         "from": "15550100002",
         "contact": "15550100003",

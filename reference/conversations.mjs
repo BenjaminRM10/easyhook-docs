@@ -7,10 +7,10 @@ const fromQuery = field("from", "string", true, t(
 ));
 const contactParam = field("contact", "string", true, t(
   "Teléfono del cliente, o su correo codificado para URL (`cliente%40example.com`).",
-  "Customer phone, or their URL-encoded email (`cliente%40example.com`).",
+  "Customer phone, or their URL-encoded email (`customer%40example.com`).",
   "Telefone do cliente, ou o e-mail codificado para URL (`cliente%40example.com`).",
 ));
-const message = { id: SAMPLE.wamid, direction: "in", type: "text", text: "¿Ya quedó mi pedido?", media: null, reaction: null, status: null, source: "webhook", timestamp: "2027-01-08T16:00:00.000Z" };
+const message = { id: SAMPLE.wamid, direction: "in", type: "text", text: t("¿Ya quedó mi pedido?", "Is my order ready yet?", "Meu pedido já está pronto?"), media: null, reaction: null, status: null, source: "webhook", timestamp: "2027-01-08T16:00:00.000Z" };
 
 export default {
   title: t("Conversaciones", "Conversations", "Conversas"),
@@ -74,7 +74,7 @@ export default {
       example: { path: `/v1/conversations/${SAMPLE.to}/messages`, query: { from: SAMPLE.from, limit: "50" } },
       response: {
         status: 200,
-        body: { from: SAMPLE.from, contact: SAMPLE.to, messages: [message, { ...message, id: "wamid.HBgLMTU1NTAxMDAwMDMVAgARGBI5", direction: "out", text: "Sí, ya está listo.", status: "read", source: "api", timestamp: "2027-01-08T16:01:00.000Z" }], pagination: { next_cursor: null, has_more: false } },
+        body: { from: SAMPLE.from, contact: SAMPLE.to, messages: [message, { ...message, id: "wamid.HBgLMTU1NTAxMDAwMDMVAgARGBI5", direction: "out", text: t("Sí, ya está listo.", "Yes, it's ready.", "Sim, já está pronto."), status: "read", source: "api", timestamp: "2027-01-08T16:01:00.000Z" }], pagination: { next_cursor: null, has_more: false } },
       },
       errors: ["invalid_limit", "invalid_before", "phone_not_found"],
     },
@@ -104,7 +104,7 @@ export default {
       example: { path: `/v1/conversations/${SAMPLE.to}/messages/wait`, query: { from: SAMPLE.from, timeout_seconds: "5" } },
       response: {
         status: 200,
-        body: { from: SAMPLE.from, contact: SAMPLE.to, timed_out: false, messages: [{ id: "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQ5", direction: "in", type: "text", text: "Sí, continúa.", timestamp: "2027-01-08T16:05:00.000Z" }], cursor: "2027-01-08T16:05:00.100Z" },
+        body: { from: SAMPLE.from, contact: SAMPLE.to, timed_out: false, messages: [{ id: "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQ5", direction: "in", type: "text", text: t("Sí, continúa.", "Yes, go ahead.", "Sim, pode continuar."), timestamp: "2027-01-08T16:05:00.000Z" }], cursor: "2027-01-08T16:05:00.100Z" },
       },
       errors: ["after_id_not_found", "after_id_contact_mismatch", "ambiguous_cursor", "invalid_timeout_seconds", "too_many_active_waits", "phone_not_found"],
     },

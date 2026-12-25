@@ -1,8 +1,8 @@
 import { field, t } from "./common.mjs";
 
-const ORIGIN = { Origin: "https://tienda.example.com" };
+const ORIGIN = { Origin: t("https://tienda.example.com", "https://store.example.com", "https://loja.example.com") };
 const CONV = "ehconv_4k2m9q7x1p3v8w5z";
-const msg = { id: "lc_9f3a2b7c1d4e5f60", from: "ehusr_7h3k1m9q2w5x", to: CONV, direction: "in", type: "text", status: "received", body: "Necesito ayuda con mi pedido", media: null, sent_at: "2027-01-09T18:00:00.000Z", edited: false, deleted: false, reply_to: null, forwarded_from: null, reactions: [] };
+const msg = { id: "lc_9f3a2b7c1d4e5f60", from: "ehusr_7h3k1m9q2w5x", to: CONV, direction: "in", type: "text", status: "received", body: t("Necesito ayuda con mi pedido", "I need help with my order", "Preciso de ajuda com meu pedido"), media: null, sent_at: "2027-01-09T18:00:00.000Z", edited: false, deleted: false, reply_to: null, forwarded_from: null, reactions: [] };
 const sessionNote = t(
   "Manda `Authorization: Bearer` con el `access_token` de la sesión y el mismo `Origin` con el que la creaste. Un origen distinto responde `403 live_chat_origin_not_allowed`.",
   "Send `Authorization: Bearer` with the session `access_token` and the same `Origin` used to create it. A different origin answers `403 live_chat_origin_not_allowed`.",
@@ -47,10 +47,10 @@ export default {
         field("external_user_id", "string", true, t("ID del usuario en tu sistema.", "User ID in your system.", "ID do usuário no seu sistema.")),
         field("display_name", "string", false, t("Nombre que ven los agentes.", "Name agents see.", "Nome que os agentes veem.")),
         field("email", "string", false, t("Correo del usuario.", "User email.", "E-mail do usuário.")),
-        field("roles", "array", false, t("Etiquetas tuyas, por ejemplo `[\"comprador\"]`. Easyhook no las interpreta.", "Your labels, for example `[\"comprador\"]`. Easyhook does not interpret them.", "Rótulos seus, por exemplo `[\"comprador\"]`. O Easyhook não os interpreta.")),
+        field("roles", "array", false, t("Etiquetas tuyas, por ejemplo `[\"comprador\"]`. Easyhook no las interpreta.", "Your labels, for example `[\"buyer\"]`. Easyhook does not interpret them.", "Rótulos seus, por exemplo `[\"comprador\"]`. O Easyhook não os interpreta.")),
         field("metadata", "object", false, t("Datos extra para el Inbox.", "Extra data for the Inbox.", "Dados extras para o Inbox.")),
       ],
-      example: { body: { widget_id: "2d7e9f10-3a4b-4c5d-8e6f-7a8b9c0d1e2f", external_user_id: "usr_42", display_name: "Ada", roles: ["comprador"] } },
+      example: { body: { widget_id: "2d7e9f10-3a4b-4c5d-8e6f-7a8b9c0d1e2f", external_user_id: "usr_42", display_name: "Ada", roles: [t("comprador", "buyer", "comprador")] } },
       response: { status: 201, body: { identity_token: "eh_chat_id_eyJhbGciOi…", expires_in: 300 } },
       errors: ["live_chat_widget_not_found"],
     },
@@ -86,7 +86,7 @@ export default {
         field("email", "string", false, t("Correo del visitante.", "Visitor email.", "E-mail do visitante.")),
       ],
       example: { headers: ORIGIN, body: { public_key: "eh_chat_pk_Q2xpZW50ZTQy_vB3kR8mN1pX6sT9wY2zA5cD7", turnstile_token: "TURNSTILE_RESPONSE", display_name: "Ada" } },
-      response: { status: 201, body: { access_token: "eh_chat_session_Tz8qW3nR6mK1vB4xP9sL2dF7gH5jC0aE", expires_in: 900, refresh_token: "eh_chat_refresh_Hq3nV8kP2xR7mT4wZ9bC6dF1gJ5sL0aE3uY8iO2", visitor_id: "ehusr_7h3k1m9q2w5x", user_id: "ehusr_7h3k1m9q2w5x", conversation_id: CONV, channel: { name: "Soporte Tienda" } } },
+      response: { status: 201, body: { access_token: "eh_chat_session_Tz8qW3nR6mK1vB4xP9sL2dF7gH5jC0aE", expires_in: 900, refresh_token: "eh_chat_refresh_Hq3nV8kP2xR7mT4wZ9bC6dF1gJ5sL0aE3uY8iO2", visitor_id: "ehusr_7h3k1m9q2w5x", user_id: "ehusr_7h3k1m9q2w5x", conversation_id: CONV, channel: { name: t("Soporte Tienda", "Store Support", "Suporte da Loja") } } },
       errors: ["invalid_live_chat_bootstrap", "live_chat_origin_not_allowed", "live_chat_rate_limit_exceeded"],
     },
     {
@@ -103,7 +103,7 @@ export default {
       title: t("Enviar un mensaje (visitante)", "Send a message (visitor)", "Enviar uma mensagem (visitante)"),
       summary: t("El visitante escribe en su conversación con tu equipo. Llega al Inbox y a los webhooks del canal Live Chat.", "The visitor writes in their conversation with your team. It reaches the Inbox and the Live Chat channel webhooks.", "O visitante escreve na conversa com a sua equipe. Chega ao Inbox e aos webhooks do canal Live Chat."),
       notes: [sessionNote], body: messageBody,
-      example: { headers: ORIGIN, body: { body: "Necesito ayuda con mi pedido", client_message_id: "web_01JABCDEF" } },
+      example: { headers: ORIGIN, body: { body: t("Necesito ayuda con mi pedido", "I need help with my order", "Preciso de ajuda com meu pedido"), client_message_id: "web_01JABCDEF" } },
       response: { status: 201, body: { id: "lc_9f3a2b7c1d4e5f60", status: "received" } },
       errors: sessionErrors,
     },
@@ -167,7 +167,7 @@ export default {
       title: t("Enviar a una conversación (usuario de la app)", "Send to a conversation (app user)", "Enviar para uma conversa (usuário do app)"),
       summary: t("Envía un mensaje como el usuario de la sesión. El remitente siempre sale de la sesión; no se puede suplantar.", "Sends a message as the session user. The sender always comes from the session; it cannot be forged.", "Envia uma mensagem como o usuário da sessão. O remetente sempre vem da sessão; não dá para falsificar."),
       notes: [sessionNote], params: [convParam], body: messageBody,
-      example: { headers: ORIGIN, path: `/v1/live-chat/sessions/current/conversations/${CONV}/messages`, body: { body: "¿Lo vemos mañana?", client_message_id: "web_01JABCDEG" } },
+      example: { headers: ORIGIN, path: `/v1/live-chat/sessions/current/conversations/${CONV}/messages`, body: { body: t("¿Lo vemos mañana?", "Shall we look at it tomorrow?", "Podemos ver isso amanhã?"), client_message_id: "web_01JABCDEG" } },
       response: { status: 201, body: { id: "lc_1a2b3c4d5e6f7a80", status: "received" } },
       errors: [...sessionErrors, "live_chat_app_forbidden"],
     },

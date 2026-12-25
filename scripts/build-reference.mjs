@@ -41,6 +41,15 @@ const ui = {
 };
 const L = (key, locale) => ui[key][languages.indexOf(locale)];
 const tr = (text, locale) => (typeof text === "string" ? text : text?.[locale] ?? text?.en ?? "");
+// Example values written with t(es, en, pt) become the reader's language; everything else is kept as is.
+const isLocalized = (value) => value && typeof value === "object" && !Array.isArray(value)
+  && Object.keys(value).length === languages.length && languages.every((language) => language in value);
+export function localize(value, locale) {
+  if (isLocalized(value)) return value[locale];
+  if (Array.isArray(value)) return value.map((item) => localize(item, locale));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localize(item, locale)]));
+  return value;
+}
 
 export async function loadGroups() {
   const out = [];
@@ -139,7 +148,8 @@ function permission(endpoint, locale) {
   return endpoint.scope.split(" | ").map((scope) => `\`${scope}\``).join(` ${or} `);
 }
 
-export function renderEndpoint(endpoint, errors, locale) {
+export function renderEndpoint(source, errors, locale) {
+  const endpoint = { ...source, example: localize(source.example, locale), response: localize(source.response, locale) };
   const parts = [];
   parts.push(`## ${tr(endpoint.title, locale)} {#${endpoint.id}}`);
   const method = endpoint.method.toLowerCase();
@@ -217,7 +227,7 @@ export function renderErrors(errors, locale) {
     `# ${tr(P.title, locale)} {#errors}`,
     tr(P.intro, locale),
     `## ${tr(P.formatTitle, locale)} {#format}`,
-    `\`\`\`json\n${JSON.stringify(P.example, null, 2)}\n\`\`\``,
+    `\`\`\`json\n${JSON.stringify(localize(P.example, locale), null, 2)}\n\`\`\``,
     tr(P.format, locale),
     `${fieldHead}\n${fields.join("\n")}`,
     `## ${tr(P.retryTitle, locale)} {#retry}`,

@@ -30,7 +30,7 @@ export default {
       )],
       params: [idParam],
       example: { path: `/v1/scheduled-messages/${ID}` },
-      response: { status: 200, body: { scheduled_message: { id: ID, client_reference: "recordatorio-cita-311", kind: "whatsapp_template", status: "sent", scheduled_at: "2027-01-09T15:00:00.000Z", expires_at: "2027-01-09T15:30:00.000Z", attempt_count: 0, message_id: "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY", provider_status: "delivered", provider_status_at: "2027-01-09T15:00:03.000Z", sent_at: "2027-01-09T15:00:01.000Z", created_at: "2027-01-08T18:00:00.000Z", updated_at: "2027-01-09T15:00:03.000Z" } } },
+      response: { status: 200, body: { scheduled_message: { id: ID, client_reference: t("recordatorio-cita-311", "appointment-reminder-311", "lembrete-consulta-311"), kind: "whatsapp_template", status: "sent", scheduled_at: "2027-01-09T15:00:00.000Z", expires_at: "2027-01-09T15:30:00.000Z", attempt_count: 0, message_id: "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY", provider_status: "delivered", provider_status_at: "2027-01-09T15:00:03.000Z", sent_at: "2027-01-09T15:00:01.000Z", created_at: "2027-01-08T18:00:00.000Z", updated_at: "2027-01-09T15:00:03.000Z" } } },
       errors: ["scheduled_message_not_found"],
     },
     {

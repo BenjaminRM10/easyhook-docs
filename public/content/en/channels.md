@@ -165,7 +165,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/email \
   -d '{
     "from": "support@company.com",
     "to": "customer@example.com",
-    "subject": "Seguimiento",
+    "subject": "Follow-up",
     "body": "Hello, we are following up on your request."
   }'
 ```

@@ -30,11 +30,11 @@ curl -X POST "https://api.easyhook.dev/v1/messages/email" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
-    "to": "cliente@example.com",
-    "subject": "Tu cotización",
-    "body": "Hola, adjunto la cotización que pediste.",
-    "html": "<p>Hola, adjunto la <strong>cotización</strong> que pediste.</p>"
+    "from": "sales@example.com",
+    "to": "customer@example.com",
+    "subject": "Your quote",
+    "body": "Hi, attached is the quote you requested.",
+    "html": "<p>Hi, attached is the <strong>quote</strong> you requested.</p>"
   }'
 ```
 
@@ -46,11 +46,11 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/email", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "from": "ventas@example.com",
-    "to": "cliente@example.com",
-    "subject": "Tu cotización",
-    "body": "Hola, adjunto la cotización que pediste.",
-    "html": "<p>Hola, adjunto la <strong>cotización</strong> que pediste.</p>"
+    "from": "sales@example.com",
+    "to": "customer@example.com",
+    "subject": "Your quote",
+    "body": "Hi, attached is the quote you requested.",
+    "html": "<p>Hi, attached is the <strong>quote</strong> you requested.</p>"
   }),
 });
 console.log(response.status, await response.json());
@@ -65,11 +65,11 @@ response = requests.post(
     "https://api.easyhook.dev/v1/messages/email",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "from": "ventas@example.com",
-        "to": "cliente@example.com",
-        "subject": "Tu cotización",
-        "body": "Hola, adjunto la cotización que pediste.",
-        "html": "<p>Hola, adjunto la <strong>cotización</strong> que pediste.</p>"
+        "from": "sales@example.com",
+        "to": "customer@example.com",
+        "subject": "Your quote",
+        "body": "Hi, attached is the quote you requested.",
+        "html": "<p>Hi, attached is the <strong>quote</strong> you requested.</p>"
     },
 )
 print(response.status_code, response.json())
@@ -119,10 +119,10 @@ curl -X POST "https://api.easyhook.dev/v1/messages/email/forward" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
-    "to": "facturacion@example.com",
+    "from": "sales@example.com",
+    "to": "billing@example.com",
     "message_id": "18f3c2a9b7e4d610",
-    "note": "¿Pueden revisar esta factura?"
+    "note": "Could you review this invoice?"
   }'
 ```
 
@@ -134,10 +134,10 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/email/forward
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "from": "ventas@example.com",
-    "to": "facturacion@example.com",
+    "from": "sales@example.com",
+    "to": "billing@example.com",
     "message_id": "18f3c2a9b7e4d610",
-    "note": "¿Pueden revisar esta factura?"
+    "note": "Could you review this invoice?"
   }),
 });
 console.log(response.status, await response.json());
@@ -152,10 +152,10 @@ response = requests.post(
     "https://api.easyhook.dev/v1/messages/email/forward",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "from": "ventas@example.com",
-        "to": "facturacion@example.com",
+        "from": "sales@example.com",
+        "to": "billing@example.com",
         "message_id": "18f3c2a9b7e4d610",
-        "note": "¿Pueden revisar esta factura?"
+        "note": "Could you review this invoice?"
     },
 )
 print(response.status_code, response.json())
@@ -202,7 +202,7 @@ curl -X POST "https://api.easyhook.dev/v1/email/actions" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
+    "from": "sales@example.com",
     "message_id": "18f3c2a9b7e4d610",
     "action": "archive"
   }'
@@ -216,7 +216,7 @@ const response = await fetch("https://api.easyhook.dev/v1/email/actions", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "from": "ventas@example.com",
+    "from": "sales@example.com",
     "message_id": "18f3c2a9b7e4d610",
     "action": "archive"
   }),
@@ -233,7 +233,7 @@ response = requests.post(
     "https://api.easyhook.dev/v1/email/actions",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "from": "ventas@example.com",
+        "from": "sales@example.com",
         "message_id": "18f3c2a9b7e4d610",
         "action": "archive"
     },
@@ -287,10 +287,10 @@ curl -X POST "https://api.easyhook.dev/v1/email/drafts" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
-    "to": "cliente@example.com",
-    "subject": "Seguimiento de tu pedido",
-    "body": "Hola, tu pedido sale mañana."
+    "from": "sales@example.com",
+    "to": "customer@example.com",
+    "subject": "Your order update",
+    "body": "Hi, your order ships tomorrow."
   }'
 ```
 
@@ -302,10 +302,10 @@ const response = await fetch("https://api.easyhook.dev/v1/email/drafts", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "from": "ventas@example.com",
-    "to": "cliente@example.com",
-    "subject": "Seguimiento de tu pedido",
-    "body": "Hola, tu pedido sale mañana."
+    "from": "sales@example.com",
+    "to": "customer@example.com",
+    "subject": "Your order update",
+    "body": "Hi, your order ships tomorrow."
   }),
 });
 console.log(response.status, await response.json());
@@ -320,10 +320,10 @@ response = requests.post(
     "https://api.easyhook.dev/v1/email/drafts",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "from": "ventas@example.com",
-        "to": "cliente@example.com",
-        "subject": "Seguimiento de tu pedido",
-        "body": "Hola, tu pedido sale mañana."
+        "from": "sales@example.com",
+        "to": "customer@example.com",
+        "subject": "Your order update",
+        "body": "Hi, your order ships tomorrow."
     },
 )
 print(response.status_code, response.json())
@@ -379,10 +379,10 @@ curl -X PUT "https://api.easyhook.dev/v1/email/drafts/r-5823719046512398" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com",
-    "to": "cliente@example.com",
-    "subject": "Seguimiento de tu pedido",
-    "body": "Hola, tu pedido sale hoy por la tarde."
+    "from": "sales@example.com",
+    "to": "customer@example.com",
+    "subject": "Your order update",
+    "body": "Hi, your order ships this afternoon."
   }'
 ```
 
@@ -394,10 +394,10 @@ const response = await fetch("https://api.easyhook.dev/v1/email/drafts/r-5823719
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "from": "ventas@example.com",
-    "to": "cliente@example.com",
-    "subject": "Seguimiento de tu pedido",
-    "body": "Hola, tu pedido sale hoy por la tarde."
+    "from": "sales@example.com",
+    "to": "customer@example.com",
+    "subject": "Your order update",
+    "body": "Hi, your order ships this afternoon."
   }),
 });
 console.log(response.status, await response.json());
@@ -412,10 +412,10 @@ response = requests.put(
     "https://api.easyhook.dev/v1/email/drafts/r-5823719046512398",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "from": "ventas@example.com",
-        "to": "cliente@example.com",
-        "subject": "Seguimiento de tu pedido",
-        "body": "Hola, tu pedido sale hoy por la tarde."
+        "from": "sales@example.com",
+        "to": "customer@example.com",
+        "subject": "Your order update",
+        "body": "Hi, your order ships this afternoon."
     },
 )
 print(response.status_code, response.json())
@@ -465,7 +465,7 @@ curl -X POST "https://api.easyhook.dev/v1/email/drafts/r-5823719046512398/send" 
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "from": "ventas@example.com"
+    "from": "sales@example.com"
   }'
 ```
 
@@ -477,7 +477,7 @@ const response = await fetch("https://api.easyhook.dev/v1/email/drafts/r-5823719
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "from": "ventas@example.com"
+    "from": "sales@example.com"
   }),
 });
 console.log(response.status, await response.json());
@@ -492,7 +492,7 @@ response = requests.post(
     "https://api.easyhook.dev/v1/email/drafts/r-5823719046512398/send",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "from": "ventas@example.com"
+        "from": "sales@example.com"
     },
 )
 print(response.status_code, response.json())

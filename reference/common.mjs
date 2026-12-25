@@ -9,8 +9,8 @@ export const SAMPLE = {
   from: "15550100002",
   to: "15550100003",
   wamid: "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
-  email: "ventas@example.com",
-  customerEmail: "cliente@example.com",
+  email: t("ventas@example.com", "sales@example.com", "vendas@example.com"),
+  customerEmail: t("cliente@example.com", "customer@example.com", "cliente@example.com"),
 };
 
 export const f = {

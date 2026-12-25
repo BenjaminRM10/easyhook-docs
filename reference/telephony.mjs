@@ -12,7 +12,7 @@ const waFrom = [
   field("from", "string", false, t("Número de WhatsApp de tu organización. Usa `from` o `phone_id`.", "WhatsApp number in your organization. Use `from` or `phone_id`.", "Número de WhatsApp da sua organização. Use `from` ou `phone_id`.")),
   field("phone_id", "string", false, t("ID de Easyhook del número.", "Easyhook ID of the number.", "ID do número no Easyhook.")),
 ];
-const routing = { strategy: "assigned_then_round_robin", ring_timeout_seconds: 20, max_attempts: 5, owner_admin_fallback: true, external_phone_strategy: "round_robin", destinations: [{ kind: "portal_app", label: "Equipo", phone_number: null, priority: 1 }], single_active_offer: true, updated_at: "2027-01-09T18:00:00.000Z" };
+const routing = { strategy: "assigned_then_round_robin", ring_timeout_seconds: 20, max_attempts: 5, owner_admin_fallback: true, external_phone_strategy: "round_robin", destinations: [{ kind: "portal_app", label: t("Equipo", "Team", "Equipe"), phone_number: null, priority: 1 }], single_active_offer: true, updated_at: "2027-01-09T18:00:00.000Z" };
 const telecomErrors = ["invalid_api_key_or_scope"];
 
 export default {
@@ -36,7 +36,7 @@ export default {
       title: t("Listar tus números", "List your numbers", "Listar seus números"),
       summary: t("Devuelve los números de telefonía de tu organización con sus capacidades.", "Returns your organization's telephony numbers with their capabilities.", "Devolve os números de telefonia da sua organização com as capacidades."),
       example: {},
-      response: { status: 200, body: { numbers: [{ id: "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5968", provider: "telnyx", phone_number: NUMBER, display_name: "Ventas Chicago", status: "active", capabilities: ["sms.outbound", "sms.inbound", "voice.inbound", "voice.outbound"], messaging_profile_id: "1f2e3d4c-5b6a-4798-8a9b-0c1d2e3f4a5b", channel_id: "9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d", created_at: "2027-01-02T18:00:00.000Z", updated_at: "2027-01-02T18:00:00.000Z" }] } },
+      response: { status: 200, body: { numbers: [{ id: "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5968", provider: "telnyx", phone_number: NUMBER, display_name: t("Ventas Chicago", "Chicago Sales", "Vendas Chicago"), status: "active", capabilities: ["sms.outbound", "sms.inbound", "voice.inbound", "voice.outbound"], messaging_profile_id: "1f2e3d4c-5b6a-4798-8a9b-0c1d2e3f4a5b", channel_id: "9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d", created_at: "2027-01-02T18:00:00.000Z", updated_at: "2027-01-02T18:00:00.000Z" }] } },
       errors: telecomErrors,
     },
     {
@@ -74,7 +74,7 @@ export default {
         field("expected_monthly_amount_millicents", "integer", true, t("`monthly_price.amount_millicents`.", "`monthly_price.amount_millicents`.", "`monthly_price.amount_millicents`.")),
         field("messaging_profile_id", "string", false, t("Perfil de mensajería para SMS. Si falta, el de la organización.", "Messaging profile for SMS. Defaults to the organization's.", "Perfil de mensagens para SMS. Se faltar, o da organização.")),
       ],
-      example: { headers: { "Idempotency-Key": "compra-13125550142" }, body: { phone_number: "+13125550142", country_code: "US", expected_currency: "MXN", expected_due_today_amount_millicents: 2645000, expected_activation_amount_millicents: 2000000, expected_initial_period_amount_millicents: 645000, expected_monthly_amount_millicents: 2500000 } },
+      example: { headers: { "Idempotency-Key": t("compra-13125550142", "purchase-13125550142", "compra-13125550142") }, body: { phone_number: "+13125550142", country_code: "US", expected_currency: "MXN", expected_due_today_amount_millicents: 2645000, expected_activation_amount_millicents: 2000000, expected_initial_period_amount_millicents: 645000, expected_monthly_amount_millicents: 2500000 } },
       response: { status: 202, body: { number: { id: "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5968", provider: "telnyx", phone_number: "+13125550142", display_name: null, status: "provisioning", capabilities: ["sms.outbound", "voice.outbound"], messaging_profile_id: null, channel_id: null, created_at: "2027-01-09T18:00:00.000Z", updated_at: "2027-01-09T18:00:00.000Z" }, activation_price: money("20", 2000000), initial_period_price: money("6.45", 645000), monthly_price: money("25", 2500000), due_today: money("26.45", 2645000), initial_period: { starts_at: "2027-01-09", ends_at: "2027-01-31" }, next_renewal_at: "2027-02-01T00:00:00.000Z" } },
       errors: [...telecomErrors, "idempotency_key_required", "invalid_number_order_fields", "telecom_price_changed", "telecom_number_no_longer_available", "telecom_regulatory_requirements_required", "telecom_messaging_profile_required", "insufficient_balance"],
     },
@@ -103,7 +103,7 @@ export default {
         field("destinations", "array", false, t("Destinos ordenados `{ \"kind\", \"label\", \"phone_number\", \"priority\" }`. Un teléfono externo usa `kind: \"external_phone\"`.", "Ordered destinations `{ \"kind\", \"label\", \"phone_number\", \"priority\" }`. An external phone uses `kind: \"external_phone\"`.", "Destinos ordenados `{ \"kind\", \"label\", \"phone_number\", \"priority\" }`. Um telefone externo usa `kind: \"external_phone\"`.")),
         field("external_phone_strategy", "string", false, t("`round_robin` o `random`.", "`round_robin` or `random`.", "`round_robin` ou `random`.")),
       ],
-      example: { query: { phone_id: "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5968" }, body: { strategy: "round_robin", ring_timeout_seconds: 20, destinations: [{ kind: "portal_app", label: "Equipo", priority: 1 }] } },
+      example: { query: { phone_id: "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5968" }, body: { strategy: "round_robin", ring_timeout_seconds: 20, destinations: [{ kind: "portal_app", label: t("Equipo", "Team", "Equipe"), priority: 1 }] } },
       response: { status: 200, body: { ...routing, strategy: "round_robin" } },
       errors: [...telecomErrors, "invalid_call_routing_strategy", "invalid_external_phone_strategy", "invalid_inbound_call_destinations", "whatsapp_call_routing_external_phone_unsupported"],
     },
@@ -144,7 +144,7 @@ export default {
       title: t("Pedir permiso para llamar", "Request calling permission", "Pedir permissão para ligar"),
       summary: t("Envía la solicitud de Meta para que el contacto acepte llamadas de tu negocio. La respuesta llega por webhook.", "Sends Meta's request for the contact to accept calls from your business. The answer arrives by webhook.", "Envia o pedido da Meta para o contato aceitar chamadas do seu negócio. A resposta chega por webhook."),
       body: [...waFrom, field("to", "string", true, t("Teléfono del contacto.", "Contact phone.", "Telefone do contato.")), field("body", "string", true, t("Texto que acompaña la solicitud, hasta 1,024 caracteres.", "Text sent with the request, up to 1,024 characters.", "Texto que acompanha o pedido, até 1.024 caracteres."))],
-      example: { body: { from: "15550100002", to: "15550100003", body: "¿Podemos llamarte para ayudarte con tu pedido?" } },
+      example: { body: { from: "15550100002", to: "15550100003", body: t("¿Podemos llamarte para ayudarte con tu pedido?", "May we call you to help with your order?", "Podemos ligar para ajudar com seu pedido?") } },
       response: { status: 202, body: { id: "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY", status: "accepted", provider: "whatsapp", type: "call_permission_request" } },
       errors: [...telecomErrors, "invalid_call_permission_request", "whatsapp_phone_not_found", "whatsapp_call_permission_request_failed"],
     },
@@ -160,7 +160,7 @@ export default {
         field("status", "string", false, t("`available` o `unavailable`.", "`available` or `unavailable`.", "`available` ou `unavailable`.")),
         field("provider_address", "string", false, t("Con `sip`: dirección como `sip:agente@example.com`.", "With `sip`: address like `sip:agente@example.com`.", "Com `sip`: endereço como `sip:agente@example.com`.")),
       ],
-      example: { body: { endpoint_key: "laptop-ana", kind: "web", external_agent_id: "agente-ana", status: "available" } },
+      example: { body: { endpoint_key: "laptop-ana", kind: "web", external_agent_id: t("agente-ana", "agent-ana", "agente-ana"), status: "available" } },
       response: { status: 200, body: { endpoint: { id: ENDPOINT, endpoint_key: "laptop-ana", kind: "web", status: "available" }, webrtc: { token: "eyJhbGciOi…", expires_in_seconds: 86400 } } },
       errors: [...telecomErrors, "invalid_call_endpoint", "invalid_provider_address", "provider_address_required"],
     },
@@ -192,7 +192,7 @@ export default {
         field("context", "object", false, t("Con `ai`: datos simples que recibe el agente.", "With `ai`: simple values the agent receives.", "Com `ai`: valores simples que o agente recebe.")),
         field("session", "object", false, t("WhatsApp: `{ \"sdp_type\": \"offer\", \"sdp\" }` de tu cliente WebRTC.", "WhatsApp: `{ \"sdp_type\": \"offer\", \"sdp\" }` from your WebRTC client.", "WhatsApp: `{ \"sdp_type\": \"offer\", \"sdp\" }` do seu cliente WebRTC.")),
       ],
-      example: { headers: { "Idempotency-Key": "llamada-crm-1842" }, body: { channel: "phone", from: NUMBER, to: "+13125550199", endpoint_id: ENDPOINT, max_duration_seconds: 1800 } },
+      example: { headers: { "Idempotency-Key": t("llamada-crm-1842", "call-crm-1842", "chamada-crm-1842") }, body: { channel: "phone", from: NUMBER, to: "+13125550199", endpoint_id: ENDPOINT, max_duration_seconds: 1800 } },
       response: { status: 202, body: { call, maximum_reserved_cost: money("54", 5400000), webrtc: { token: "eyJhbGciOi…", expires_in_seconds: 86400 } } },
       errors: [...telecomErrors, "invalid_or_missing_call_fields", "call_endpoint_not_found", "insufficient_balance", "voice_ai_consent_required", "voice_ai_contact_opted_out", "voice_ai_outreach_too_soon", "voice_ai_outreach_daily_limit", "voice_ai_outbound_agent_not_configured"],
     },

@@ -7,7 +7,7 @@ const fromField = (where) => field("from", "string", true, t(
   `Número de WhatsApp da sua organização${where === " (query o cuerpo)" ? " (query ou corpo)" : ""}. \`phone_id\` ou \`waba_id\` também funcionam.`,
 ));
 const flowId = field("flowId", "string", true, t("`id` local que devuelve [Listar Flows](#list-flows).", "Local `id` returned by [List Flows](#list-flows).", "`id` local que [Listar Flows](#list-flows) devolve."));
-const flow = { id: LOCAL, flow_id: "1187654321098765", name: "encuesta_servicio", status: "PUBLISHED", categories: ["SURVEY"], data: {}, synced_at: "2027-01-08T15:00:00.000Z", created_at: "2027-01-02T18:00:00.000Z", updated_at: "2027-01-08T15:00:00.000Z" };
+const flow = { id: LOCAL, flow_id: "1187654321098765", name: t("encuesta_servicio", "service_survey", "pesquisa_servico"), status: "PUBLISHED", categories: ["SURVEY"], data: {}, synced_at: "2027-01-08T15:00:00.000Z", created_at: "2027-01-02T18:00:00.000Z", updated_at: "2027-01-08T15:00:00.000Z" };
 
 export default {
   title: t("Flows", "Flows", "Flows"),
@@ -46,7 +46,7 @@ export default {
         field("flow_json", "object", false, t("Definición del Flow (pantallas y campos) en el formato de Meta.", "Flow definition (screens and fields) in Meta's format.", "Definição do Flow (telas e campos) no formato da Meta.")),
         field("endpoint_uri", "string", false, t("URL de intercambio de datos, solo si el Flow consulta a tu servidor.", "Data-exchange URL, only if the Flow calls your server.", "URL de troca de dados, só se o Flow consulta o seu servidor.")),
       ],
-      example: { body: { from: SAMPLE.from, name: "encuesta_servicio", categories: ["SURVEY"] } },
+      example: { body: { from: SAMPLE.from, name: t("encuesta_servicio", "service_survey", "pesquisa_servico"), categories: ["SURVEY"] } },
       response: { status: 201, body: { ok: true, flow_id: "1187654321098765", status: "DRAFT" } },
       errors: ["waba_not_found", "meta_flow_create_failed"],
     },
@@ -74,7 +74,7 @@ export default {
       summary: t("Devuelve las respuestas guardadas de un Flow. `flow_token` es el que mandaste al enviarlo.", "Returns the stored answers of a Flow. `flow_token` is the one you sent with it.", "Devolve as respostas guardadas de um Flow. `flow_token` é o que você mandou no envio."),
       params: [flowId], query: [fromField("")],
       example: { path: `/v1/flows/${LOCAL}/submissions`, query: { from: SAMPLE.from } },
-      response: { status: 200, body: { submissions: [{ id: "5d3e9a71-2c4b-4e8f-a1d6-7b0c9e2f4a13", flow_token: "pedido-A-1024", contact_wa_id: SAMPLE.to, action: "complete", screen: "GRACIAS", data: { calificacion: "5" }, created_at: "2027-01-08T20:00:00.000Z" }] } },
+      response: { status: 200, body: { submissions: [{ id: "5d3e9a71-2c4b-4e8f-a1d6-7b0c9e2f4a13", flow_token: t("pedido-A-1024", "order-A-1024", "pedido-A-1024"), contact_wa_id: SAMPLE.to, action: "complete", screen: t("GRACIAS", "THANK_YOU", "OBRIGADO"), data: t({ calificacion: "5" }, { rating: "5" }, { avaliacao: "5" }), created_at: "2027-01-08T20:00:00.000Z" }] } },
       errors: ["phone_not_found", "flow_not_found"],
     },
   ],

@@ -2,7 +2,7 @@ import { SAMPLE, field, t } from "./common.mjs";
 
 const HOOK = "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f";
 const hookParam = field("hookId", "string", true, t("`id` de la suscripción.", "Subscription `id`.", "`id` da assinatura."));
-const webhook = { id: HOOK, name: "CRM producción", url: "https://crm.example.com/webhooks/easyhook", events: ["message.*", "status.*"], providers: ["whatsapp"], scope: { type: "organization", ref: null }, auth: { type: "hmac", header_name: null }, status: "active", created_at: "2027-01-08T18:00:00.000Z", updated_at: "2027-01-08T18:00:00.000Z" };
+const webhook = { id: HOOK, name: t("CRM producción", "Production CRM", "CRM de produção"), url: "https://crm.example.com/webhooks/easyhook", events: ["message.*", "status.*"], providers: ["whatsapp"], scope: { type: "organization", ref: null }, auth: { type: "hmac", header_name: null }, status: "active", created_at: "2027-01-08T18:00:00.000Z", updated_at: "2027-01-08T18:00:00.000Z" };
 
 export default {
   title: t("Webhooks", "Webhooks", "Webhooks"),
@@ -25,7 +25,7 @@ export default {
         field("scope_type", "string", false, t("`organization` (por defecto), `waba`, `phone` o `channel`.", "`organization` (default), `waba`, `phone` or `channel`.", "`organization` (padrão), `waba`, `phone` ou `channel`.")),
       ],
       example: { query: { provider: "whatsapp", scope_type: "phone" } },
-      response: { status: 200, body: { providers: [{ name: "WhatsApp", value: "whatsapp" }], events: [{ name: "Messages", value: "message.*", description: "Inbound messages for every supported content type, including button and interactive responses." }, { name: "Text messages", value: "message.text", description: "Inbound text messages." }], scope_types: [{ name: "Entire organization", value: "organization" }, { name: "WhatsApp Business Account", value: "waba" }, { name: "WhatsApp number", value: "phone" }], scope_identifiers: [{ name: "Ventas · 15550100002 · Tienda", value: SAMPLE.from }] }, note: t("Recortado: la respuesta trae todos los proveedores y eventos.", "Trimmed: the response lists every provider and event.", "Resumido: a resposta traz todos os provedores e eventos.") },
+      response: { status: 200, body: { providers: [{ name: "WhatsApp", value: "whatsapp" }], events: [{ name: "Messages", value: "message.*", description: "Inbound messages for every supported content type, including button and interactive responses." }, { name: "Text messages", value: "message.text", description: "Inbound text messages." }], scope_types: [{ name: "Entire organization", value: "organization" }, { name: "WhatsApp Business Account", value: "waba" }, { name: "WhatsApp number", value: "phone" }], scope_identifiers: [{ name: t("Ventas · 15550100002 · Tienda", "Sales · 15550100002 · Store", "Vendas · 15550100002 · Loja"), value: SAMPLE.from }] }, note: t("Recortado: la respuesta trae todos los proveedores y eventos.", "Trimmed: the response lists every provider and event.", "Resumido: a resposta traz todos os provedores e eventos.") },
       errors: ["invalid_provider", "invalid_scope_type"],
     },
     {
@@ -45,7 +45,7 @@ export default {
         field("auth_type", "string", false, t("`hmac` (por defecto), `bearer`, `custom_header` o `none`.", "`hmac` (default), `bearer`, `custom_header` or `none`.", "`hmac` (padrão), `bearer`, `custom_header` ou `none`.")),
         field("auth_header_name", "string", false, t("Solo con `custom_header`: nombre del encabezado. No puede ser `Authorization` ni empezar con `X-Easyhook-`.", "Only with `custom_header`: header name. It cannot be `Authorization` or start with `X-Easyhook-`.", "Só com `custom_header`: nome do cabeçalho. Não pode ser `Authorization` nem começar com `X-Easyhook-`.")),
       ],
-      example: { body: { name: "CRM producción", url: "https://crm.example.com/webhooks/easyhook", providers: ["whatsapp"], events: ["message.*", "status.*"], auth_type: "hmac", scope: { type: "organization" } } },
+      example: { body: { name: t("CRM producción", "Production CRM", "CRM de produção"), url: "https://crm.example.com/webhooks/easyhook", providers: ["whatsapp"], events: ["message.*", "status.*"], auth_type: "hmac", scope: { type: "organization" } } },
       response: { status: 201, body: { webhook, secret: "whsec_3f9c2a71d8e4b6…" } },
       errors: ["invalid_hook_url", "invalid_webhook_scope", "invalid_webhook_events", "webhook_events_required", "webhook_providers_required", "all_events_must_be_selected_alone", "all_providers_must_be_selected_alone", "invalid_auth_header_name"],
     },

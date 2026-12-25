@@ -12,7 +12,7 @@ const copyField = field("copy", "object", false, t(
 ));
 const keywords = field("custom_keywords", "array", false, t("Frases extra que inician una baja, además de las fijas de Easyhook.", "Extra phrases that start an opt-out, on top of Easyhook's fixed ones.", "Frases extras que iniciam um descadastro, além das fixas do Easyhook."));
 const auto = field("auto_opt_in_enabled", "boolean", false, t("Manda el Flow de opt-in 23 horas después del primer mensaje de cada contacto, si sigue abierta la ventana.", "Sends the opt-in Flow 23 hours after each contact's first message, if the window is still open.", "Envia o Flow de opt-in 23 horas depois da primeira mensagem de cada contato, se a janela ainda estiver aberta."));
-const config = { id: "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b", waba_id: "3c8e1f20-6a4b-4d7e-8f19-2b5c0d9a7e43", enabled: true, auto_opt_in_enabled: false, flow_local_id: "9b7c2f0e-1d4a-4c55-8e2b-6a3f1c9d0e72", flow_name: "easyhook_consent_preferences", fixed_keywords: ["stop", "unsubscribe", "baja", "dame de baja", "no me contactes", "…"], custom_keywords: ["ya no me manden promociones"], copy: { language: "es", business_name: "Tienda Ejemplo" }, status: "active", last_error: null };
+const config = { id: "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b", waba_id: "3c8e1f20-6a4b-4d7e-8f19-2b5c0d9a7e43", enabled: true, auto_opt_in_enabled: false, flow_local_id: "9b7c2f0e-1d4a-4c55-8e2b-6a3f1c9d0e72", flow_name: "easyhook_consent_preferences", fixed_keywords: ["stop", "unsubscribe", "baja", "dame de baja", "no me contactes", "…"], custom_keywords: [t("ya no me manden promociones", "stop sending me promotions", "parem de mandar promoções")], copy: { language: t("es", "en", "pt-BR"), business_name: t("Tienda Ejemplo", "Example Store", "Loja Exemplo") }, status: "active", last_error: null };
 
 export default {
   title: t("Consentimiento", "Consent", "Consentimento"),
@@ -40,7 +40,7 @@ export default {
         field("captured_at", "string", false, t("Cuándo lo obtuviste (ISO 8601).", "When you obtained it (ISO 8601).", "Quando foi obtido (ISO 8601).")),
         field("channel", "string", false, t("`voice` para consentimiento de llamadas. Por defecto, WhatsApp.", "`voice` for call consent. Defaults to WhatsApp.", "`voice` para consentimento de chamadas. Padrão: WhatsApp.")),
       ],
-      example: { body: { from: SAMPLE.from, to: SAMPLE.to, scope: "marketing", status: "opt_in", source: "customer_form", evidence: { form: "registro-tienda-v3", url: "https://example.com/registro", accepted_at: "2027-01-08T18:00:00.000Z" } } },
+      example: { body: { from: SAMPLE.from, to: SAMPLE.to, scope: "marketing", status: "opt_in", source: "customer_form", evidence: { form: t("registro-tienda-v3", "store-signup-v3", "cadastro-loja-v3"), url: t("https://example.com/registro", "https://example.com/signup", "https://example.com/cadastro"), accepted_at: "2027-01-08T18:00:00.000Z" } } },
       response: { status: 200, body: { ok: true, consent: { tenantId: "00000000-0000-4000-8000-000000000001", wabaId: "3c8e1f20-6a4b-4d7e-8f19-2b5c0d9a7e43", phoneId: "7a1c9e40-2b6d-4f8a-9c3e-5d1b0a7f6e21", recipient: SAMPLE.to, scope: "marketing", status: "opt_in", contactId: "2f8e6d4c-1b3a-4c5e-9d7f-0a1b2c3d4e5f", previousStatus: "unknown", changed: true } }, note: t("Esta respuesta usa nombres en camelCase, a diferencia del resto de la API. `changed: false` indica que el estado ya era ese.", "This response uses camelCase names, unlike the rest of the API. `changed: false` means the status was already that.", "Esta resposta usa nomes em camelCase, diferente do resto da API. `changed: false` indica que o status já era esse.") },
       errors: ["consent_evidence_required", "phone_not_found", "voice_sender_not_found", "invalid_voice_consent_fields"],
     },
@@ -85,7 +85,7 @@ export default {
         "Cria e publica na Meta dois Flows (um para aceitar, outro para descadastrar) e ativa o consentimento na conta do WhatsApp Business. Se mudar os textos, chame de novo: a Meta não deixa editar um Flow publicado e uma versão nova é criada.",
       ),
       body: [fromField, copyField, auto, keywords],
-      example: { body: { from: SAMPLE.from, copy: { language: "es", business_name: "Tienda Ejemplo" } } },
+      example: { body: { from: SAMPLE.from, copy: { language: t("es", "en", "pt-BR"), business_name: t("Tienda Ejemplo", "Example Store", "Loja Exemplo") } } },
       response: { status: 200, body: { ok: true, config } },
       errors: ["phone_not_found", "waba_not_found"],
     },
@@ -103,7 +103,7 @@ export default {
       title: t("Cambiar la configuración", "Update the configuration", "Alterar a configuração"),
       summary: t("Guarda textos, palabras de baja y el opt-in automático. Los Flows publicados no cambian hasta que llames a [Activar](#enable-consent) otra vez.", "Saves texts, opt-out keywords and automatic opt-in. Published Flows do not change until you call [Enable](#enable-consent) again.", "Salva textos, palavras de descadastro e o opt-in automático. Os Flows publicados não mudam até chamar [Ativar](#enable-consent) de novo."),
       body: [fromField, copyField, auto, keywords],
-      example: { body: { from: SAMPLE.from, custom_keywords: ["ya no me manden promociones"] } },
+      example: { body: { from: SAMPLE.from, custom_keywords: [t("ya no me manden promociones", "stop sending me promotions", "parem de mandar promoções")] } },
       response: { status: 200, body: { ok: true, config } },
       errors: ["phone_not_found"],
     },

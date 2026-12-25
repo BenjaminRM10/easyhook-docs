@@ -1,10 +1,10 @@
 # Receive messages {#receive}
 
-Cuando un cliente te escribe, Easyhook manda un evento a tu servidor con un `POST`. El formato es el mismo en todos los canales. Esta guía crea la suscripción, verifica la firma y responde bien.
+When a customer writes to you, Easyhook sends an event to your server with a `POST`. The format is the same on every channel. This guide creates the subscription, verifies the signature and responds correctly.
 
 ## 1. Prepare a URL {#url}
 
-Necesitas una URL HTTPS pública que acepte `POST` con JSON. Para probar sin servidor, usa una URL temporal de un servicio como webhook.site; para desarrollo local, un túnel como `cloudflared` o `ngrok`.
+You need a public HTTPS URL that accepts `POST` with JSON. To test without a server, use a temporary URL from a service such as webhook.site; for local development, a tunnel such as `cloudflared` or `ngrok`.
 
 ## 2. Create the subscription {#create}
 
@@ -13,7 +13,7 @@ curl -X POST https://api.easyhook.dev/v1/webhooks \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Mi servidor",
+    "name": "My server",
     "url": "https://example.com/webhooks/easyhook",
     "providers": ["whatsapp"],
     "events": ["message.*", "status.*"],
@@ -21,7 +21,7 @@ curl -X POST https://api.easyhook.dev/v1/webhooks \
   }'
 ```
 
-La respuesta trae `secret` **una sola vez**. Guárdalo en una variable de entorno: con él verificas cada entrega.
+The response includes `secret` **only once**. Store it in an environment variable: you use it to verify every delivery.
 
 ```json
 {
@@ -30,15 +30,15 @@ La respuesta trae `secret` **una sola vez**. Guárdalo en una variable de entorn
 }
 ```
 
-- `providers` elige los canales; `["*"]` los recibe todos.
-- `events` filtra: `message.*` son los mensajes que llegan y `status.*` las confirmaciones de entrega y lectura. La lista está en [Eventos de webhook](/webhooks#filters).
-- `scope` limita a un número (`{ "type": "phone", "from": "15550100002" }`), a una cuenta de WhatsApp Business (`waba`) o a un canal (`channel`).
+- `providers` selects the channels; `["*"]` receives all of them.
+- `events` filters: `message.*` are incoming messages and `status.*` are delivery and read receipts. The list is in [Webhook events](/webhooks#filters).
+- `scope` limits the subscription to a number (`{ "type": "phone", "from": "15550100002" }`), a WhatsApp Business account (`waba`) or a channel (`channel`).
 
-You can also create it in the portal, in **Webhooks**.
+You can also create it in the portal, under **Webhooks**.
 
 ## 3. Verify the signature {#verify}
 
-Cada entrega trae `X-Easyhook-Signature: sha256=<hex>`: es el HMAC-SHA256 del cuerpo exacto que recibiste, con tu `secret`. Calcúlalo sobre los bytes crudos, antes de convertirlos a JSON.
+Each delivery includes `X-Easyhook-Signature: sha256=<hex>`: the HMAC-SHA256 of the exact body you received, keyed with your `secret`. Compute it over the raw bytes, before parsing them as JSON.
 
 ```javascript
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -104,37 +104,37 @@ A WhatsApp text message arrives like this:
   "message": {
     "id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
     "type": "text",
-    "text": "¿Ya quedó mi pedido?",
+    "text": "Is my order ready yet?",
     "timestamp": "2027-01-08T16:00:00.000Z"
   }
 }
 ```
 
-Para contestar, usa `account.id` (o el número) como `from` y `contact.id` como `to` en [Enviar un texto](/reference/messages#send-text). Los demás tipos de mensaje y eventos están en [Eventos de webhook](/webhooks).
+To reply, use `account.id` (or the number) as `from` and `contact.id` as `to` in [Send a text](/reference/messages#send-text). The other message types and events are in [Webhook events](/webhooks).
 
 ## 5. Respond quickly {#respond}
 
-- Responde `2xx` en menos de 10 segundos. Guarda el evento y procésalo después; no llames a otros servicios antes de responder.
-- Cualquier otra respuesta, o ninguna, cuenta como fallo. Easyhook reintenta hasta cinco veces con espera creciente y respeta `Retry-After`.
+- Respond with `2xx` in under 10 seconds. Store the event and process it later; don't call other services before responding.
+- Any other response, or none at all, counts as a failure. Easyhook retries up to five times with increasing delays and honors `Retry-After`.
 - Easyhook does not follow redirects: the URL must respond directly.
-- La misma entrega puede llegar dos veces. Usa `id` del evento (o el encabezado `X-Easyhook-Delivery`) para descartar duplicados.
-- Si tu URL responde `404` o `410` muchas veces seguidas, Easyhook pausa la suscripción y te avisa por correo. Reanúdala con [`POST /v1/webhooks/{id}/resume`](/reference/webhooks#resume-webhook).
+- The same delivery can arrive twice. Use the event `id` (or the `X-Easyhook-Delivery` header) to discard duplicates.
+- If your URL responds with `404` or `410` many times in a row, Easyhook pauses the subscription and notifies you by email. Resume it with [`POST /v1/webhooks/{id}/resume`](/reference/webhooks#resume-webhook).
 
-Receiving events and delivering them is free of charge.
+Receiving and delivering events is free.
 
-## Recover lost events {#recover}
+## Recover missed events {#recover}
 
-- Las entregas que fallaron se reintentan con [`POST /v1/webhooks/{id}/replay`](/reference/webhooks#replay-webhook). Conservan su `id`.
-- To upload imported WhatsApp Business app history to a new system, use [Resend history](/reference/webhooks#start-history-replay).
-- Para pausar sin borrar la suscripción, usa [`POST /v1/webhooks/{id}/pause`](/reference/webhooks#pause-webhook).
+- Failed deliveries can be retried with [`POST /v1/webhooks/{id}/replay`](/reference/webhooks#replay-webhook). They keep their `id`.
+- To load the history imported from the WhatsApp Business app into a new system, use [Replay history](/reference/webhooks#start-history-replay).
+- To pause without deleting the subscription, use [`POST /v1/webhooks/{id}/pause`](/reference/webhooks#pause-webhook).
 
 ## Other ways to authenticate {#auth-types}
 
-Si tu servidor no puede verificar HMAC, crea la suscripción con `auth_type`:
+If your server can't verify HMAC, create the subscription with `auth_type`:
 
-| `auth_type` | Qué recibes |
+| `auth_type` | What you receive |
 | --- | --- |
-| `hmac` (por defecto) | `X-Easyhook-Signature: sha256=<hex>` |
+| `hmac` (default) | `X-Easyhook-Signature: sha256=<hex>` |
 | `bearer` | `Authorization: Bearer <secret>` |
-| `custom_header` | El encabezado que nombres en `auth_header_name`, con el secreto |
-| `none` | Nada. Solo para pruebas. |
+| `custom_header` | The header you name in `auth_header_name`, carrying the secret |
+| `none` | Nothing. For testing only. |

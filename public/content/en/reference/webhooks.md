@@ -83,7 +83,7 @@ print(response.status_code, response.json())
   ],
   "scope_identifiers": [
     {
-      "name": "Ventas · 15550100002 · Tienda",
+      "name": "Sales · 15550100002 · Store",
       "value": "15550100002"
     }
   ]
@@ -126,7 +126,7 @@ curl -X POST "https://api.easyhook.dev/v1/webhooks" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "providers": [
       "whatsapp"
@@ -150,7 +150,7 @@ const response = await fetch("https://api.easyhook.dev/v1/webhooks", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "providers": [
       "whatsapp"
@@ -177,7 +177,7 @@ response = requests.post(
     "https://api.easyhook.dev/v1/webhooks",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
     json={
-        "name": "CRM producción",
+        "name": "Production CRM",
         "url": "https://crm.example.com/webhooks/easyhook",
         "providers": [
             "whatsapp"
@@ -201,7 +201,7 @@ print(response.status_code, response.json())
 {
   "webhook": {
     "id": "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f",
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "events": [
       "message.*",
@@ -282,7 +282,7 @@ print(response.status_code, response.json())
   "webhooks": [
     {
       "id": "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f",
-      "name": "CRM producción",
+      "name": "Production CRM",
       "url": "https://crm.example.com/webhooks/easyhook",
       "events": [
         "message.*",
@@ -353,7 +353,7 @@ print(response.status_code, response.json())
 {
   "webhook": {
     "id": "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f",
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "events": [
       "message.*",
@@ -461,7 +461,7 @@ print(response.status_code, response.json())
 {
   "webhook": {
     "id": "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f",
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "events": [
       "message.*",
@@ -543,7 +543,7 @@ print(response.status_code, response.json())
   "ok": true,
   "webhook": {
     "id": "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f",
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "events": [
       "message.*",
@@ -625,7 +625,7 @@ print(response.status_code, response.json())
   "ok": true,
   "webhook": {
     "id": "15c4a110-7e2d-4b9a-8f63-0d1e2c3b4a5f",
-    "name": "CRM producción",
+    "name": "Production CRM",
     "url": "https://crm.example.com/webhooks/easyhook",
     "events": [
       "message.*",

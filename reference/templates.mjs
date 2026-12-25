@@ -6,7 +6,7 @@ const fromBody = () => field("from", "string", true, t(
   "WhatsApp number in your organization. Easyhook uses its WhatsApp Business account. `phone_id` or `waba_id` also work.",
   "Número de WhatsApp da sua organização. O Easyhook usa a conta do WhatsApp Business dele. `phone_id` ou `waba_id` também funcionam.",
 ));
-const template = { id: "4e2a7c10-9b3d-4f61-8a25-1c7e0d9b3f48", template_id: "987654321098765", meta_waba_id: WABA, name: "pedido_listo", lang: "es_MX", status: "APPROVED", parameter_format: "POSITIONAL" };
+const template = { id: "4e2a7c10-9b3d-4f61-8a25-1c7e0d9b3f48", template_id: "987654321098765", meta_waba_id: WABA, name: t("pedido_listo", "order_ready", "pedido_pronto"), lang: t("es_MX", "en_US", "pt_BR"), status: "APPROVED", parameter_format: "POSITIONAL" };
 
 export default {
   title: t("Plantillas", "Templates", "Modelos"),
@@ -41,7 +41,7 @@ export default {
       summary: t("Trae de Meta las plantillas de la cuenta y actualiza estado, calidad, idioma, categoría y componentes.", "Pulls the account's templates from Meta and refreshes status, quality, language, category and components.", "Traz da Meta os modelos da conta e atualiza status, qualidade, idioma, categoria e componentes."),
       body: [fromBody()],
       example: { body: { from: SAMPLE.from } },
-      response: { status: 200, body: { ok: true, meta_waba_id: WABA, count: 1, templates: [{ id: "987654321098765", meta_waba_id: WABA, name: "pedido_listo", language: "es_MX", category: "UTILITY", status: "APPROVED", parameter_format: "POSITIONAL", components: [] }] } },
+      response: { status: 200, body: { ok: true, meta_waba_id: WABA, count: 1, templates: [{ id: "987654321098765", meta_waba_id: WABA, name: t("pedido_listo", "order_ready", "pedido_pronto"), language: t("es_MX", "en_US", "pt_BR"), category: "UTILITY", status: "APPROVED", parameter_format: "POSITIONAL", components: [] }] } },
       errors: ["phone_not_found", "sender_waba_mismatch"],
     },
     {
@@ -59,7 +59,7 @@ export default {
         field("category", "string", true, t("`UTILITY`, `MARKETING` o `AUTHENTICATION`.", "`UTILITY`, `MARKETING` or `AUTHENTICATION`.", "`UTILITY`, `MARKETING` ou `AUTHENTICATION`.")),
         field("components", "array", true, t("Componentes como en la creación.", "Components as in creation.", "Componentes como na criação.")),
       ],
-      example: { body: { category: "UTILITY", components: [{ type: "BODY", text: "Aprovecha 20% de descuento hoy." }] } },
+      example: { body: { category: "UTILITY", components: [{ type: "BODY", text: t("Aprovecha 20% de descuento hoy.", "Get 20% off today.", "Aproveite 20% de desconto hoje.") }] } },
       response: { status: 200, body: { ok: true, category_advice: { selected_category: "UTILITY", suggested_category: "MARKETING", likely_match: false, confidence: "medium", warning: "The content looks more consistent with MARKETING than UTILITY. Meta may reclassify or reject this template.", signals: ["discount"] } } },
     },
     {
@@ -88,8 +88,8 @@ export default {
         field("message_send_ttl_seconds", "integer", false, t("Cuánto intenta Meta entregar el mensaje, si la categoría lo permite.", "How long Meta keeps trying to deliver, when the category allows it.", "Quanto tempo a Meta tenta entregar, se a categoria permitir.")),
       ],
       example: {
-        headers: { "Idempotency-Key": "plantilla-pedido-listo-v1" },
-        body: { from: SAMPLE.from, name: "pedido_listo", language: "es_MX", category: "UTILITY", components: [{ type: "BODY", text: "Hola {{1}}, tu pedido {{2}} está listo para recoger.", example: { body_text: [["Ana", "A-1024"]] } }] },
+        headers: { "Idempotency-Key": t("plantilla-pedido-listo-v1", "template-order-ready-v1", "modelo-pedido-pronto-v1") },
+        body: { from: SAMPLE.from, name: t("pedido_listo", "order_ready", "pedido_pronto"), language: t("es_MX", "en_US", "pt_BR"), category: "UTILITY", components: [{ type: "BODY", text: t("Hola {{1}}, tu pedido {{2}} está listo para recoger.", "Hi {{1}}, your order {{2}} is ready for pickup.", "Olá {{1}}, seu pedido {{2}} está pronto para retirada."), example: { body_text: [["Ana", "A-1024"]] } }] },
       },
       response: { status: 200, body: { ok: true, meta_waba_id: WABA, template_id: "987654321098765", status: "PENDING", parameter_format: "POSITIONAL", category_advice: { selected_category: "UTILITY", suggested_category: "UTILITY", likely_match: true, confidence: "medium", warning: null, signals: ["order"] } } },
       errors: ["phone_not_found", "sender_waba_mismatch", "idempotency_key_reused_with_different_request"],
@@ -120,7 +120,7 @@ export default {
         field("template_language", "string", false, t("Idioma de esa plantilla.", "That template's language.", "Idioma desse modelo.")),
         field("media_type", "string", false, t("`image`, `video` o `document`.", "`image`, `video` or `document`.", "`image`, `video` ou `document`.")),
       ],
-      example: { body: { from: SAMPLE.from, source_url: "https://example.com/oferta-enero.jpg", template_name: "oferta_enero", template_language: "es_MX", media_type: "image" } },
+      example: { body: { from: SAMPLE.from, source_url: "https://example.com/oferta-enero.jpg", template_name: t("oferta_enero", "january_offer", "oferta_janeiro"), template_language: t("es_MX", "en_US", "pt_BR"), media_type: "image" } },
       response: { status: 200, body: { ok: true, handle: "4::aW1hZ2UvanBlZw==:ARZxY2…" } },
       errors: ["phone_not_found", "invalid_media_url", "unsupported_or_too_large_media"],
     },

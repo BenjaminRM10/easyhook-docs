@@ -63,7 +63,7 @@ print(response.status_code, response.json())
         "id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
         "direction": "in",
         "type": "text",
-        "text": "¿Ya quedó mi pedido?",
+        "text": "Is my order ready yet?",
         "media": null,
         "reaction": null,
         "status": null,
@@ -106,7 +106,7 @@ Returns the messages with one contact, oldest to newest within each page. Attach
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `contact` | string · **required** | Customer phone, or their URL-encoded email (`cliente%40example.com`). |
+| `contact` | string · **required** | Customer phone, or their URL-encoded email (`customer%40example.com`). |
 
 ### Query parameters
 
@@ -156,7 +156,7 @@ print(response.status_code, response.json())
       "id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQzQUY",
       "direction": "in",
       "type": "text",
-      "text": "¿Ya quedó mi pedido?",
+      "text": "Is my order ready yet?",
       "media": null,
       "reaction": null,
       "status": null,
@@ -167,7 +167,7 @@ print(response.status_code, response.json())
       "id": "wamid.HBgLMTU1NTAxMDAwMDMVAgARGBI5",
       "direction": "out",
       "type": "text",
-      "text": "Sí, ya está listo.",
+      "text": "Yes, it's ready.",
       "media": null,
       "reaction": null,
       "status": "read",
@@ -206,7 +206,7 @@ Holds the request open until the contact writes on WhatsApp or `timeout_seconds`
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `contact` | string · **required** | Customer phone, or their URL-encoded email (`cliente%40example.com`). |
+| `contact` | string · **required** | Customer phone, or their URL-encoded email (`customer%40example.com`). |
 
 ### Query parameters
 
@@ -258,7 +258,7 @@ print(response.status_code, response.json())
       "id": "wamid.HBgLMTU1NTAxMDAwMDMVAgASGBQ5",
       "direction": "in",
       "type": "text",
-      "text": "Sí, continúa.",
+      "text": "Yes, go ahead.",
       "timestamp": "2027-01-08T16:05:00.000Z"
     }
   ],

@@ -26,7 +26,7 @@ Choose a sender from `GET /v1/webhooks/options`. A subscription outside the key'
   `telegram`, `gmail`, `outlook`, `imap_smtp`, `mercadolibre`, `tiktok`, `sms`,
   or `voice`.
 - Account, contact, and message identifiers come from Meta, not from Easyhook's database.
-- For Telefonía, `account.id` is always the purchased business number for both
+- For Telephony, `account.id` is always the purchased business number for both
   inbound and outbound events. SMS/MMS use `channel: "sms"`; call lifecycle
   events use `channel: "voice"`. The modality never changes the connection
   identity.
@@ -34,7 +34,7 @@ Choose a sender from `GET /v1/webhooks/options`. A subscription outside the key'
 - Provider-specific details used for debugging remain in the `X-Easyhook-Provider-Event` header.
 - Raw Meta payloads remain internal and are not forwarded.
 
-### Telefonía
+### Telephony
 
 ```json
 {
@@ -76,7 +76,7 @@ business number in `account.id`.
   "message": {
     "id": "wamid.HBg...",
     "type": "text",
-    "text": "como estas",
+    "text": "how are you",
     "timestamp": "2026-07-10T23:03:40.000Z"
   }
 }
@@ -151,12 +151,12 @@ Mercado Libre questions and post-sale messages use the same envelope:
   "type": "message.received",
   "channel": "mercadolibre",
   "account": { "id": "123456789", "name": "EASYHOOK_STORE" },
-  "contact": { "id": "question:987654321", "name": "Comprador 456789" },
+  "contact": { "id": "question:987654321", "name": "Buyer 456789" },
   "message": {
     "id": "question:987654321",
     "direction": "in",
     "type": "text",
-    "text": "¿Todavía está disponible?",
+    "text": "Is this still available?",
     "from": "question:987654321",
     "to": "123456789",
     "timestamp": "2026-07-28T04:00:00.000Z"
@@ -615,9 +615,9 @@ template definition. Easyhook preserves the values supplied by Meta:
 {
   "message": {
     "type": "button",
-    "text": "Confirmar asistencia",
+    "text": "Confirm attendance",
     "button": {
-      "text": "Confirmar asistencia",
+      "text": "Confirm attendance",
       "payload": "confirm_attendance"
     }
   }
@@ -631,12 +631,12 @@ Interactive quick replies and list selections use the same visible
 {
   "message": {
     "type": "interactive",
-    "text": "Necesito cambiarla",
+    "text": "I need to change it",
     "interactive": {
       "type": "button_reply",
       "button_reply": {
         "id": "change_attendance",
-        "title": "Necesito cambiarla"
+        "title": "I need to change it"
       }
     }
   }
@@ -666,9 +666,9 @@ event filter `message.quick_reply`. The public event is normalized as:
     "id": "mid...",
     "direction": "in",
     "type": "quick_reply",
-    "text": "Ventas",
+    "text": "Sales",
     "quick_reply": {
-      "title": "Ventas",
+      "title": "Sales",
       "payload": "sales"
     }
   }
@@ -725,11 +725,11 @@ top-level `type` is `message.received`; route the operation with
   "message": {
     "id": "wamid.edit-event",
     "type": "edit",
-    "text": "Texto corregido",
+    "text": "Corrected text",
     "edit": {
       "original_message_id": "wamid.original",
       "type": "text",
-      "text": "Texto corregido"
+      "text": "Corrected text"
     },
     "timestamp": "2026-07-31T13:33:03.000Z"
   }
@@ -1288,12 +1288,12 @@ An inbound message that originated from an eligible Click-to-WhatsApp entry poin
   "message": {
     "id": "wamid...",
     "type": "text",
-    "text": "Quiero informacion",
+    "text": "I want more information",
     "referral": {
       "source_type": "ad",
       "source_id": "ad_123",
       "source_url": "https://fb.me/...",
-      "headline": "Oferta",
+      "headline": "Special offer",
       "ctwa_clid": "clid_123"
     }
   }
@@ -1465,7 +1465,7 @@ For coexistence history:
 
 Each Easyhook batch starts one n8n execution and expands into at most 100 output items. Inspect `message.direction` to distinguish inbound (`in`) from outbound (`out`), use `message.source === "history"` to distinguish imported messages from live traffic, and inspect the `sync` metadata copied onto each trigger item for session, cursor, replay, and progress. Easyhook creates and signs the n8n subscription automatically; no second webhook in the portal is required.
 
-If a workflow was inactive or its old mapping rejected part of an import, activate the corrected workflow and use **Reenviar historial** on the corresponding Easyhook in the portal. This reuses the stored import; it does not reconnect the phone or request another Meta export.
+If a workflow was inactive or its old mapping rejected part of an import, activate the corrected workflow and use **Replay history** on the corresponding Easyhook in the portal. This reuses the stored import; it does not reconnect the phone or request another Meta export.
 
 If Meta cannot start the import, the trigger can instead receive:
 

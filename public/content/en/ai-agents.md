@@ -51,7 +51,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/text \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Hola"
+    "body": "Hello"
   }'
 ```
 
@@ -64,7 +64,7 @@ For a scheduled message, also send an application-owned `client_reference`:
 {
   "from": "15550100002",
   "to": "15550100003",
-  "body": "Recordatorio",
+  "body": "Reminder",
   "at": "2026-07-25T10:00:00-06:00",
   "client_reference": "appointment-reminder-456"
 }
@@ -281,10 +281,10 @@ reply or URL buttons across WhatsApp, Messenger, Instagram, or Telegram:
 {
   "from": "<ACCOUNT_ID>",
   "to": "<CONTACT_ID>",
-  "body": "¿Qué quieres hacer?",
+  "body": "What would you like to do?",
   "buttons": [
-    { "type": "reply", "title": "Agendar", "payload": "schedule" },
-    { "type": "url", "title": "Cómo llegar", "url": "https://example.com/map" }
+    { "type": "reply", "title": "Book", "payload": "schedule" },
+    { "type": "url", "title": "Directions", "url": "https://example.com/map" }
   ]
 }
 ```
@@ -301,10 +301,10 @@ through `POST /v1/messages/quick-replies`:
 {
   "from": "<ACCOUNT_ID>",
   "to": "<CONTACT_ID>",
-  "body": "¿Qué necesitas?",
+  "body": "What do you need?",
   "quick_replies": [
-    { "title": "Ventas", "payload": "sales" },
-    { "title": "Soporte", "payload": "support" }
+    { "title": "Sales", "payload": "sales" },
+    { "title": "Support", "payload": "support" }
   ]
 }
 ```
@@ -329,20 +329,19 @@ resolve to the same WABA; otherwise Easyhook returns
 without falling back to the supplied WABA. Never retry either error against a
 different WABA automatically.
 
-## Agentes de voz con ElevenLabs
+## Voice agents with ElevenLabs
 
-ElevenLabs es una integración opcional para números Easyhook con voz. La
-organización conecta su propia API key en **Portal > Integraciones** y asigna
-un agente para llamadas entrantes. Puede asignar un segundo agente, distinto,
-para llamadas salientes: sus instrucciones y primer mensaje normalmente no son
-los mismos que los de quien contesta.
+ElevenLabs is an optional integration for voice-enabled Easyhook numbers. The
+organization connects its own API key in **Portal > Integrations** and assigns
+an agent for inbound calls. It can assign a second, different agent for
+outbound calls: its instructions and first message are usually not the same as
+those of the agent that answers.
 
-Easyhook conserva el número, el enrutamiento, el consentimiento y el cobro. El
-audio viaja directamente entre Telnyx y ElevenLabs; n8n puede atender las tools
-del agente sin entrar en el bucle de audio. Las campañas salientes usan
-`POST /v1/calls` con `handler: "ai"` y requieren opt-in de voz explícito para
-ese número y contacto. Consulta [Telefonía](/telecom) para el contrato y los
-límites.
+Easyhook keeps the number, routing, consent and billing. Audio travels directly
+between Telnyx and ElevenLabs; n8n can handle the agent's tools without joining
+the audio loop. Outbound campaigns use `POST /v1/calls` with `handler: "ai"`
+and require an explicit voice opt-in for that number and contact. See
+[Telephony](/telecom) for the contract and limits.
 
 ## Acceptance Checklist
 

@@ -1,22 +1,22 @@
 # Consent {#consent}
 
-Meta exige permiso del cliente para recibir mensajes del negocio, y Easyhook lo aplica: las plantillas solo salen a contactos con opt-in registrado. Cada contacto tiene dos permisos separados, `service` (avisos de servicio) y `marketing`.
+Meta requires the customer's permission to receive messages from a business, and Easyhook enforces it: templates are only sent to contacts with a recorded opt-in. Each contact has two separate permissions, `service` (service notifications) and `marketing`.
 
-Easyhook keeps the record, but collecting a valid permit and honoring withdrawals is your organization's responsibility.
+Easyhook keeps the record, but collecting valid permission and honoring opt-outs is your organization's responsibility.
 
-## What is blocked {#rules}
+## What gets blocked {#rules}
 
-| Estado del contacto | Plantillas | Texto libre dentro de las 24 horas |
+| Contact status | Templates | Free text within 24 hours |
 | --- | --- | --- |
-| `opt_in` | Se envían | Se envían |
-| `unknown` (sin registro) | `409 opt_in_required` | Se envían |
-| `opt_out` | `409 recipient_opted_out` | Se envían |
+| `opt_in` | Sent | Sent |
+| `unknown` (no record) | `409 opt_in_required` | Sent |
+| `opt_out` | `409 recipient_opted_out` | Sent |
 
-Free text is still allowed with opt-out because the customer wrote first.
+Free text is still allowed after an opt-out because the customer wrote first.
 
-## Option 1: Register the permission you already have {#record}
+## Option 1: record the permission you already have {#record}
 
-If the customer accepted on your site, your app or your CRM, record the opt-in with the evidence: what they accepted and when.
+If the customer agreed on your website, your app or your CRM, record the opt-in with the evidence: what they agreed to and when.
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent \
@@ -27,16 +27,16 @@ curl -X POST https://api.easyhook.dev/v1/consent \
     "to": "15550100003",
     "scope": "marketing",
     "status": "opt_in",
-    "source": "registro_web",
-    "evidence": { "form": "registro-v3", "url": "https://example.com/registro", "accepted_at": "2027-01-08T18:00:00Z" }
+    "source": "web_signup",
+    "evidence": { "form": "signup-v3", "url": "https://example.com/signup", "accepted_at": "2027-01-08T18:00:00Z" }
   }'
 ```
 
-Si el cliente se da de baja por otro medio, registra `"status": "opt_out"` de inmediato.
+If the customer opts out through another channel, record `"status": "opt_out"` right away.
 
-## Option 2: order it by WhatsApp {#flow}
+## Option 2: ask on WhatsApp {#flow}
 
-Easyhook has two Flows ready: one to accept and one to unsubscribe. Activate them once per WhatsApp Business account:
+Easyhook has two ready-made Flows: one to opt in and one to opt out. Enable them once per WhatsApp Business account:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent/enable \
@@ -44,11 +44,11 @@ curl -X POST https://api.easyhook.dev/v1/consent/enable \
   -H "Content-Type: application/json" \
   -d '{
     "from": "15550100002",
-    "copy": { "language": "es", "business_name": "Tienda Ejemplo" }
+    "copy": { "language": "en", "business_name": "Example Store" }
   }'
 ```
 
-Then, when the client writes to you, send them the Flow. Since it's an interactive message, you need the 24-hour window open:
+Then, when the customer writes to you, send them the Flow. Because it is an interactive message, the 24-hour window must be open:
 
 ```bash
 curl -X POST https://api.easyhook.dev/v1/consent \
@@ -57,25 +57,25 @@ curl -X POST https://api.easyhook.dev/v1/consent \
   -d '{ "from": "15550100002", "to": "15550100003", "mode": "opt_in" }'
 ```
 
-La respuesta del cliente se guarda sola y llega por webhook como `consent.updated`.
+The customer's answer is saved automatically and arrives by webhook as `consent.updated`.
 
-Con `auto_opt_in_enabled: true`, Easyhook manda el Flow solo, 23 horas después del primer mensaje de cada contacto, si la ventana sigue abierta y el contacto no ha decidido.
+With `auto_opt_in_enabled: true`, Easyhook sends the Flow on its own 23 hours after each contact's first message, if the window is still open and the contact hasn't decided yet.
 
-## Unsubscribes by keyword {#keywords}
+## Keyword opt-outs {#keywords}
 
-Si un cliente escribe frases como "ya no quiero recibir mensajes", "dame de baja" o "stop", Easyhook no lo da de baja en el acto: marca `pending_opt_out` y, si el consentimiento está activo, le manda el Flow de baja para que confirme. La marca dura una hora.
+If a customer writes phrases such as "stop" or "unsubscribe", Easyhook doesn't opt them out immediately: it marks `pending_opt_out` and, if consent is enabled, sends the opt-out Flow so they can confirm. The mark lasts one hour.
 
-Puedes agregar frases propias con `custom_keywords` en [Cambiar la configuración](/reference/consent#update-consent-config).
+You can add your own phrases with `custom_keywords` in [Update the configuration](/reference/consent#update-consent-config).
 
-## Check status {#status}
+## Check the status {#status}
 
 ```bash
 curl "https://api.easyhook.dev/v1/consent/status?from=15550100002&contact=15550100003" \
   -H "Authorization: Bearer $EASYHOOK_API_KEY"
 ```
 
-`unknown` significa que no hay registro, no que el cliente aceptó. Para no consultar a cada rato, suscríbete a `consent.updated`.
+`unknown` means there is no record, not that the customer agreed. To avoid polling, subscribe to `consent.updated`.
 
-## AI Calling {#voice}
+## AI calls {#voice}
 
-Las llamadas salientes con agente de voz necesitan un opt-in de voz aparte, por número de Easyhook y destino. Se registra con la misma ruta y `channel: "voice"`. Ver [Telefonía](/telecom).
+Outbound calls with a voice agent need a separate voice opt-in, per Easyhook number and destination. It is recorded with the same route and `channel: "voice"`. See [Telephony](/telecom).

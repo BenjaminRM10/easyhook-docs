@@ -36,8 +36,8 @@ export default {
       ),
       example: {},
       response: { status: 200, body: { senders: [
-        { provider: "whatsapp", account_id: "109876543210987", name: "Ventas", address: SAMPLE.from, health },
-        { provider: "gmail", account_id: "ventas@example.com", name: "ventas@example.com", address: null, health },
+        { provider: "whatsapp", account_id: "109876543210987", name: t("Ventas", "Sales", "Vendas"), address: SAMPLE.from, health },
+        { provider: "gmail", account_id: SAMPLE.email, name: SAMPLE.email, address: null, health },
       ] } },
     },
     {
@@ -50,7 +50,7 @@ export default {
       ),
       params: [accountParam],
       example: { path: `/v1/senders/${SAMPLE.from}/health` },
-      response: { status: 200, body: { provider: "whatsapp", account_id: "109876543210987", name: "Ventas", address: SAMPLE.from, health } },
+      response: { status: 200, body: { provider: "whatsapp", account_id: "109876543210987", name: t("Ventas", "Sales", "Vendas"), address: SAMPLE.from, health } },
       errors: ["sender_not_found"],
     },
     {
@@ -86,7 +86,7 @@ export default {
         field("full_name", "string", false, t("Nombre completo, hasta 200 caracteres. Manda este, `preferred_name` o los dos.", "Full name, up to 200 characters. Send this, `preferred_name` or both.", "Nome completo, até 200 caracteres. Envie este, `preferred_name` ou os dois.")),
         field("preferred_name", "string", false, t("Cómo prefiere que le llamen.", "What they prefer to be called.", "Como prefere ser chamado.")),
       ],
-      example: { headers: { "Idempotency-Key": "crm-contacto-15550100003-v2" }, body: { from: SAMPLE.from, contact: SAMPLE.to, target: "easyhook", full_name: "Ana García", preferred_name: "Ana" } },
+      example: { headers: { "Idempotency-Key": t("crm-contacto-15550100003-v2", "crm-contact-15550100003-v2", "crm-contato-15550100003-v2") }, body: { from: SAMPLE.from, contact: SAMPLE.to, target: "easyhook", full_name: "Ana García", preferred_name: "Ana" } },
       response: { status: 200, body: { ok: true, changed: true, target: "easyhook", provider_contact_book_updated: false, account: { id: "109876543210987", phone: SAMPLE.from }, contact: { id: SAMPLE.to, phone: SAMPLE.to, user_id: null, full_name: "Ana García", preferred_name: "Ana", name: "Ana", updated_at: "2027-01-09T18:30:00.000Z" } } },
       errors: ["invalid_target", "contact_name_too_long", "provider_contact_write_unsupported", "phone_not_found"],
     },

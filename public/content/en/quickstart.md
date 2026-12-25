@@ -24,7 +24,7 @@ Follow Meta's steps. When you finish, the number appears as connected. If anythi
 Open **API**, create a key, and copy it. The full key is shown once. Store it in an environment variable:
 
 ```bash
-export EASYHOOK_API_KEY="eh_live_tu_llave"
+export EASYHOOK_API_KEY="eh_live_your_key"
 ```
 
 Check the key and list the senders it can use:
@@ -39,7 +39,7 @@ For WhatsApp, `address` is the phone number in international digits. Use it as `
 ```json
 {
   "senders": [
-    { "provider": "whatsapp", "account_id": "109876543210987", "name": "Ventas", "address": "15550100002" }
+    { "provider": "whatsapp", "account_id": "109876543210987", "name": "Sales", "address": "15550100002" }
   ]
 }
 ```
@@ -59,7 +59,7 @@ curl -X POST https://api.easyhook.dev/v1/messages/text \
   -d '{
     "from": "15550100002",
     "to": "15550100003",
-    "body": "Hola desde Easyhook"
+    "body": "Hello from Easyhook"
   }'
 ```
 
@@ -70,7 +70,7 @@ const response = await fetch("https://api.easyhook.dev/v1/messages/text", {
     Authorization: `Bearer ${process.env.EASYHOOK_API_KEY}`,
     "Content-Type": "application/json",
   },
-  body: JSON.stringify({ from: "15550100002", to: "15550100003", body: "Hola desde Easyhook" }),
+  body: JSON.stringify({ from: "15550100002", to: "15550100003", body: "Hello from Easyhook" }),
 });
 console.log(response.status, await response.json());
 ```
@@ -83,7 +83,7 @@ import requests
 response = requests.post(
     "https://api.easyhook.dev/v1/messages/text",
     headers={"Authorization": f"Bearer {os.environ['EASYHOOK_API_KEY']}"},
-    json={"from": "15550100002", "to": "15550100003", "body": "Hola desde Easyhook"},
+    json={"from": "15550100002", "to": "15550100003", "body": "Hello from Easyhook"},
 )
 print(response.status_code, response.json())
 ```
