@@ -7,7 +7,7 @@ Cada chave tem permissões por área e pode ser limitada a alguns remetentes. Co
 | Permissão | Permite |
 | --- | --- |
 | `messages:read` | Ler conversas, envios agendados e consentimento. |
-| `messages:write` | Enviar mensagens, modelos, Flows e e-mail; registrar consentimento e contatos. |
+| `messages:write` | Enviar mensagens, modelos, Flows e e-mail. Agendar e cancelar envios. Registrar consentimento e contatos. |
 | `templates:read` | Listar modelos. |
 | `templates:write` | Criar, sincronizar, revisar e apagar modelos. |
 | `media:read` | Listar e baixar arquivos, incluindo os que seus clientes enviam. |

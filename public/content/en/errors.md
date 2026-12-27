@@ -139,7 +139,7 @@ If Meta rejects a send, the API answers `meta_send_failed` (or `meta_flow_send_f
 
 | HTTP | Code | Description |
 | --- | --- | --- |
-| `400` | <span id="ambiguous_media_reference"></span>`ambiguous_media_reference` | You sent more than one file source. Use only one of `media_name`, `media_asset_id`, `link` or `id`. |
+| `400` | <span id="ambiguous_media_reference"></span>`ambiguous_media_reference` | You sent more than one file source. Use only one of `media_name`, `link` or `id`. |
 | `422` | <span id="interactive_buttons_not_compatible"></span>`interactive_buttons_not_compatible` | WhatsApp does not mix `reply` and `url` buttons in one message. |
 | `400` | <span id="invalid_file_base64"></span>`invalid_file_base64` | `file_base64` is not valid base64. |
 | `400` | <span id="invalid_media_url"></span>`invalid_media_url` | `link` must be a public HTTPS URL without credentials. |
@@ -191,6 +191,10 @@ If Meta rejects a send, the API answers `meta_send_failed` (or `meta_flow_send_f
 
 | HTTP | Code | Description |
 | --- | --- | --- |
+| `400` | <span id="invalid_scheduled_at"></span>`invalid_scheduled_at` | Use an ISO 8601 date and time for `at`. |
+| `400` | <span id="invalid_scheduled_expires_at"></span>`invalid_scheduled_expires_at` | Set `expires_at` to an ISO 8601 date and time after `at` with an explicit time zone. |
+| `400` | <span id="scheduled_at_required_for_expiry"></span>`scheduled_at_required_for_expiry` | If you include `expires_at`, also provide `at`. |
+| `400` | <span id="scheduled_at_too_soon"></span>`scheduled_at_too_soon` | Choose a time at least 30 seconds after the API receives the request. |
 | `409` | <span id="scheduled_message_not_cancellable"></span>`scheduled_message_not_cancellable` | The send already started, was sent, failed or was cancelled. |
 | `404` | <span id="scheduled_message_not_found"></span>`scheduled_message_not_found` | No scheduled message with that ID exists in your organization. |
 | `422` | <span id="scheduled_mms_not_supported"></span>`scheduled_mms_not_supported` | MMS cannot be scheduled yet. |

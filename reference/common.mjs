@@ -40,14 +40,14 @@ export const f = {
     "Conta do WhatsApp Business: UUID do Easyhook ou ID da Meta. Alternativa a `from`.",
   )),
   at: () => field("at", "string", false, t(
-    "Fecha ISO 8601 para programar el envío. Sin zona horaria se toma como UTC. Ver [Programar envíos](/guides/scheduling).",
-    "ISO 8601 date to schedule the send. Without a time zone it is read as UTC. See [Schedule messages](/guides/scheduling).",
-    "Data ISO 8601 para agendar o envio. Sem fuso horário é lida como UTC. Veja [Agendar envios](/guides/scheduling).",
+    "Fecha y hora ISO 8601 con al menos 30 segundos de anticipación. Sin zona horaria se interpreta como UTC. Ver [Programar envíos](/guides/scheduling#schedule).",
+    "ISO 8601 date and time at least 30 seconds in the future. If you omit the time zone, Easyhook assumes UTC. See [Schedule messages](/guides/scheduling#schedule).",
+    "Data e hora em ISO 8601 com pelo menos 30 segundos de antecedência. Sem fuso horário, o Easyhook usa UTC. Veja [Agendar envios](/guides/scheduling#schedule).",
   )),
   expiresAt: () => field("expires_at", "string", false, t(
-    "Con `at`: última hora útil para enviar. Después, el envío se marca `scheduled_message_expired`. Por defecto, `at` + 15 minutos.",
-    "With `at`: the last useful time to send. After it the send becomes `scheduled_message_expired`. Default: `at` + 15 minutes.",
-    "Com `at`: último horário útil para enviar. Depois, o envio vira `scheduled_message_expired`. Padrão: `at` + 15 minutos.",
+    "Límite para iniciar un intento de envío. Usa una fecha ISO 8601 con zona horaria posterior a `at`. Por defecto, `at` + 15 minutos.",
+    "Deadline for starting a send attempt. Use an ISO 8601 date and time with a time zone, later than `at`. Defaults to `at` + 15 minutes.",
+    "Prazo para iniciar uma tentativa de envio. Use data e hora em ISO 8601 com fuso horário e posterior a `at`. O padrão é `at` + 15 minutos.",
   )),
   clientReference: () => field("client_reference", "string", false, t(
     "Tu identificador, hasta 200 caracteres. Vuelve en los webhooks del envío programado y de su entrega.",

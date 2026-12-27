@@ -7,7 +7,7 @@ Cada llave tiene permisos por área y puede limitarse a ciertos remitentes. Se c
 | Permiso | Permite |
 | --- | --- |
 | `messages:read` | Leer conversaciones, envíos programados y consentimiento. |
-| `messages:write` | Enviar mensajes, plantillas, Flows y correo; registrar consentimiento y contactos. |
+| `messages:write` | Enviar mensajes, plantillas, Flows y correo. Programar y cancelar envíos. Registrar consentimiento y contactos. |
 | `templates:read` | Listar plantillas. |
 | `templates:write` | Crear, sincronizar, revisar y borrar plantillas. |
 | `media:read` | Listar y descargar archivos, incluidos los que mandan tus clientes. |

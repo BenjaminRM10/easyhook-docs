@@ -24,18 +24,18 @@ No lo edites a mano.
 | `POST /v1/live-chat/sessions/current/conversations/:conversationId/actions` | sesión | permissions | permissions | permissions |
 | `GET /v1/live-chat/sessions/current/conversations/:conversationId/state` | sesión | permissions | permissions | permissions |
 | `GET /v1/me` | llave | ai-agents, n8n, permissions, reference | ai-agents, n8n, permissions, reference | ai-agents, n8n, permissions, reference |
-| `GET /v1/senders` | llave | ai-agents, channels, concepts, errors, mailboxes, permissions, quickstart, account, consent, conversations, email, flows, messages, onboarding, templates, webhooks | ai-agents, concepts, errors, connect-whatsapp, mailboxes, permissions, quickstart, account, consent, conversations, email, flows, messages, onboarding, templates, webhooks | ai-agents, concepts, errors, connect-whatsapp, mailboxes, permissions, quickstart, account, consent, conversations, email, flows, messages, onboarding, templates, webhooks |
-| `GET /v1/senders/:accountId/health` | llave | errors, connect-whatsapp, permissions, email, webhooks | errors, permissions, email, webhooks | errors, permissions, email, webhooks |
+| `GET /v1/senders` | llave | ai-agents, channels, concepts, errors, mailboxes, permissions, quickstart, account, consent, conversations, email, flows, messages, onboarding, templates, webhooks | ai-agents, concepts, errors, mailboxes, permissions, quickstart, account, consent, conversations, email, flows, messages, onboarding, templates, webhooks | ai-agents, concepts, errors, mailboxes, permissions, quickstart, account, consent, conversations, email, flows, messages, onboarding, templates, webhooks |
+| `GET /v1/senders/:accountId/health` | llave | errors, connect-whatsapp, permissions, email, webhooks | errors, connect-whatsapp, permissions, email, webhooks | errors, connect-whatsapp, permissions, email, webhooks |
 | `GET /v1/conversations` | llave | ai-agents, permissions | ai-agents, permissions | ai-agents, permissions |
 | `GET /v1/conversations/:contact/messages` | llave | mailboxes, permissions | mailboxes, permissions | mailboxes, permissions |
 | `GET /v1/conversations/:contact/messages/wait` | llave | ai-agents, permissions | ai-agents, permissions | ai-agents, permissions |
 | `POST /v1/onboarding/sessions` | llave | ai-agents, permissions | ai-agents, permissions | ai-agents, permissions |
-| `POST /v1/onboarding/sessions/send` | llave | connect-whatsapp, permissions | permissions | permissions |
+| `POST /v1/onboarding/sessions/send` | llave | connect-whatsapp, permissions | connect-whatsapp, permissions | connect-whatsapp, permissions |
 | `GET /v1/onboarding/sessions/:token` | sesión | permissions | permissions | permissions |
 | `POST /v1/onboarding/sessions/:token/complete` | sesión | permissions | permissions | permissions |
 | `POST /v1/onboarding/sessions/:token/connect` | sesión | permissions | permissions | permissions |
 | `POST /v1/onboarding/sessions/:token/oauth/start` | sesión | permissions | permissions | permissions |
-| `DELETE /v1/senders/:accountId` | llave | ai-agents, connect-whatsapp, permissions | ai-agents, permissions | ai-agents, permissions |
+| `DELETE /v1/senders/:accountId` | llave | ai-agents, connect-whatsapp, permissions | ai-agents, connect-whatsapp, permissions | ai-agents, connect-whatsapp, permissions |
 | `POST /v1/messages/email` | llave | permissions, webhooks | channels, permissions, webhooks | channels, permissions, webhooks |
 | `POST /v1/messages/email/forward` | llave | mailboxes, permissions | mailboxes, permissions | mailboxes, permissions |
 | `POST /v1/email/actions` | llave | mailboxes, permissions | mailboxes, permissions | mailboxes, permissions |

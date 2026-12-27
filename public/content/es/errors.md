@@ -139,7 +139,7 @@ Si Meta rechaza un envío, la API responde `meta_send_failed` (o `meta_flow_send
 
 | HTTP | Código | Descripción |
 | --- | --- | --- |
-| `400` | <span id="ambiguous_media_reference"></span>`ambiguous_media_reference` | Mandaste más de una fuente de archivo. Usa solo una de `media_name`, `media_asset_id`, `link` o `id`. |
+| `400` | <span id="ambiguous_media_reference"></span>`ambiguous_media_reference` | Mandaste más de una fuente de archivo. Usa solo una de `media_name`, `link` o `id`. |
 | `422` | <span id="interactive_buttons_not_compatible"></span>`interactive_buttons_not_compatible` | WhatsApp no mezcla botones `reply` y `url` en el mismo mensaje. |
 | `400` | <span id="invalid_file_base64"></span>`invalid_file_base64` | `file_base64` no es base64 válido. |
 | `400` | <span id="invalid_media_url"></span>`invalid_media_url` | `link` debe ser una URL HTTPS pública y sin credenciales. |
@@ -191,6 +191,10 @@ Si Meta rechaza un envío, la API responde `meta_send_failed` (o `meta_flow_send
 
 | HTTP | Código | Descripción |
 | --- | --- | --- |
+| `400` | <span id="invalid_scheduled_at"></span>`invalid_scheduled_at` | Usa una fecha y hora ISO 8601 en `at`. |
+| `400` | <span id="invalid_scheduled_expires_at"></span>`invalid_scheduled_expires_at` | Indica en `expires_at` una fecha y hora ISO 8601 posterior a `at`, con zona horaria explícita. |
+| `400` | <span id="scheduled_at_required_for_expiry"></span>`scheduled_at_required_for_expiry` | Si incluyes `expires_at`, indica también `at`. |
+| `400` | <span id="scheduled_at_too_soon"></span>`scheduled_at_too_soon` | Elige una hora al menos 30 segundos posterior al momento en que la API recibe la solicitud. |
 | `409` | <span id="scheduled_message_not_cancellable"></span>`scheduled_message_not_cancellable` | El envío ya empezó, se envió, falló o se canceló. |
 | `404` | <span id="scheduled_message_not_found"></span>`scheduled_message_not_found` | No hay un envío programado con ese ID en tu organización. |
 | `422` | <span id="scheduled_mms_not_supported"></span>`scheduled_mms_not_supported` | Los MMS no se pueden programar todavía. |

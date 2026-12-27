@@ -1,5 +1,6 @@
 import { SAMPLE, f, field, t, IDEMPOTENCY } from "./common.mjs";
 
+const schedulingErrors = ["invalid_scheduled_at", "scheduled_at_too_soon", "scheduled_at_required_for_expiry", "invalid_scheduled_expires_at"];
 const PAGE_ID = "1784140173180435";
 const PSID = "27481212444850810";
 
@@ -18,9 +19,9 @@ export default {
       scope: "messages:write",
       title: t("Enviar un texto", "Send a text", "Enviar um texto"),
       summary: t(
-        "Envía un mensaje de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre o TikTok. Con `at` lo programa.",
-        "Sends a text message on WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre or TikTok. With `at` it schedules it.",
-        "Envia uma mensagem de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre ou TikTok. Com `at`, agenda o envio.",
+        "Envía un mensaje de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre o TikTok. Los SMS no admiten `at`.",
+        "Sends a text message on WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre or TikTok. SMS does not support `at`.",
+        "Envia uma mensagem de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre ou TikTok. SMS não aceita `at`.",
       ),
       notes: [IDEMPOTENCY],
       body: [
@@ -38,7 +39,7 @@ export default {
           "Em outros canais responde `provider`, `channel_id` e `message_id`. Um envio agendado responde `202` com `scheduled_message.id`.",
         ),
       },
-      errors: ["customer_service_window_closed", "invalid_whatsapp_recipient", "phone_not_found", "ambiguous_sender", "sender_identifier_mismatch", "scheduled_customer_service_window_closed", "scheduled_sms_not_supported", "meta_send_failed"],
+      errors: [...schedulingErrors, "customer_service_window_closed", "invalid_whatsapp_recipient", "phone_not_found", "ambiguous_sender", "sender_identifier_mismatch", "scheduled_customer_service_window_closed", "scheduled_sms_not_supported", "meta_send_failed"],
     },
     {
       id: "send-media",
@@ -47,9 +48,9 @@ export default {
       scope: "messages:write",
       title: t("Enviar un archivo", "Send media", "Enviar mídia"),
       summary: t(
-        "Envía una imagen, video, audio, documento o sticker. El archivo puede venir de tu [biblioteca de medios](/reference/media) (`media_name` o `media_asset_id`), de un enlace HTTPS público (`link`) o de un ID del proveedor (`id`). Usa solo uno.",
-        "Sends an image, video, audio, document or sticker. The file can come from your [media library](/reference/media) (`media_name` or `media_asset_id`), a public HTTPS link (`link`) or a provider ID (`id`). Use only one.",
-        "Envia uma imagem, vídeo, áudio, documento ou figurinha. O arquivo pode vir da sua [biblioteca de mídia](/reference/media) (`media_name` ou `media_asset_id`), de um link HTTPS público (`link`) ou de um ID do provedor (`id`). Use só um.",
+        "Envía una imagen, video, audio, documento o sticker. El archivo puede venir de tu [biblioteca de medios](/reference/media) (`media_name`), de un enlace HTTPS público (`link`) o de un ID del proveedor (`id`). Usa solo uno.",
+        "Sends an image, video, audio, document or sticker. The file can come from your [media library](/reference/media) (`media_name`), a public HTTPS link (`link`) or a provider ID (`id`). Use only one.",
+        "Envia uma imagem, vídeo, áudio, documento ou figurinha. O arquivo pode vir da sua [biblioteca de mídia](/reference/media) (`media_name`), de um link HTTPS público (`link`) ou de um ID do provedor (`id`). Use só um.",
       ),
       notes: [t(
         "TikTok solo acepta imágenes. El MMS programado todavía no existe.",
@@ -60,7 +61,6 @@ export default {
         f.from(), f.to(),
         field("type", "string", true, t("`image`, `video`, `audio`, `document` o `sticker`.", "`image`, `video`, `audio`, `document` or `sticker`.", "`image`, `video`, `audio`, `document` ou `sticker`.")),
         field("media_name", "string", false, t("Nombre de un archivo de tu biblioteca.", "Name of a file in your library.", "Nome de um arquivo da sua biblioteca.")),
-        field("media_asset_id", "string", false, t("ID de un archivo de tu biblioteca.", "ID of a file in your library.", "ID de um arquivo da sua biblioteca.")),
         field("link", "string", false, t("URL HTTPS pública, sin credenciales.", "Public HTTPS URL without credentials.", "URL HTTPS pública, sem credenciais.")),
         field("id", "string", false, t("ID del archivo ya subido al proveedor.", "ID of a file already uploaded to the provider.", "ID do arquivo já enviado ao provedor.")),
         field("caption", "string", false, t("Texto debajo de la imagen, video o documento.", "Text under the image, video or document.", "Texto abaixo da imagem, vídeo ou documento.")),
@@ -69,7 +69,7 @@ export default {
       ],
       example: { body: { from: SAMPLE.from, to: SAMPLE.to, type: "document", media_name: "catalogo-2027", caption: t("Este es el catálogo.", "Here is the catalog.", "Aqui está o catálogo.") } },
       response: { status: 200, body: { ok: true, wamid: SAMPLE.wamid } },
-      errors: ["customer_service_window_closed", "unsupported_media_type", "ambiguous_media_reference", "invalid_media_url", "media_asset_not_found", "media_type_mismatch", "sms_media_link_required", "scheduled_mms_not_supported", "meta_send_failed"],
+      errors: [...schedulingErrors, "customer_service_window_closed", "unsupported_media_type", "ambiguous_media_reference", "invalid_media_url", "media_asset_not_found", "media_type_mismatch", "sms_media_link_required", "scheduled_customer_service_window_closed", "scheduled_mms_not_supported", "meta_send_failed"],
     },
     {
       id: "send-template",
@@ -120,7 +120,7 @@ export default {
         body: { from: SAMPLE.from, to: SAMPLE.to, template: { name: t("pedido_listo", "order_ready", "pedido_pronto"), language: t("es_MX", "en_US", "pt_BR") }, parameters: { body: ["Ana", "A-1024"] } },
       },
       response: { status: 200, body: { ok: true, wamid: SAMPLE.wamid } },
-      errors: ["phone_or_template_not_found", "template_not_approved", "opt_in_required", "recipient_opted_out", "invalid_template_media_reference", "idempotency_request_in_progress", "idempotency_key_reused_with_different_request", "idempotency_result_unknown", "idempotency_key_expired", "meta_send_failed"],
+      errors: [...schedulingErrors, "phone_or_template_not_found", "template_not_approved", "opt_in_required", "recipient_opted_out", "invalid_template_media_reference", "idempotency_request_in_progress", "idempotency_key_reused_with_different_request", "idempotency_result_unknown", "idempotency_key_expired", "meta_send_failed"],
     },
     {
       id: "send-interactive",

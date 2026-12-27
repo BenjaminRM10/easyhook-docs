@@ -1,8 +1,15 @@
 # Notas de versión de la documentación
 
+## 27 de diciembre de 2026 · Programar envíos
+
+- En español, inglés y portugués, la guía distingue el flujo del portal del uso de `at` por API. Incluye permisos, hora local, revisión, cancelación y consulta de errores en Registros.
+- La referencia de texto, archivos y plantillas documenta los 30 segundos de anticipación, la zona horaria de `expires_at` y los cuatro errores de validación de fechas.
+- Para enviar un archivo de la biblioteca con una llave de cliente se usa `media_name`. Se corrigió el PDF de prueba para que los ejemplos de envío pasen por la validación de tipo de archivo.
+- Los envíos de WhatsApp fuera de la ventana de atención requieren una plantilla aprobada y el consentimiento del destinatario.
+
 ## 24 de diciembre de 2026: traducción completa de inglés y portugués
 
-Pendiente de aprobación para publicar. No se desplegó.
+Publicada el 25 de diciembre en docs.easyhook.dev.
 
 ### Qué cambió
 

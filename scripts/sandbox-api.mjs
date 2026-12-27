@@ -53,13 +53,14 @@ export async function startSandbox({ port = 8787, host = "127.0.0.1" } = {}) {
 
   // One stored PDF so download examples return real bytes.
   const pdf = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
-  const asset = { id: "0c2b6f9e-7a41-4d1e-9b35-8f2a6d4c1e90", tenantId: TENANT, name: "catalogo-2027", channel: "whatsapp", type: "document",
+  const asset = { id: "0c2b6f9e-7a41-4d1e-9b35-8f2a6d4c1e90", tenantId: TENANT, name: "catalogo-2027", channel: "whatsapp", mediaType: "document",
     mimeType: "application/pdf", originalFileName: "catalogo-2027.pdf", sizeBytes: pdf.byteLength, sha256: "sandbox", retentionPolicy: "permanent",
     expiresAt: null, metadata: {}, direction: "in", createdAt: now(), updatedAt: now() };
   const mediaAssetStore = Object.assign(new NoopMediaAssetStore(), {
     getMediaAsset: async (tenantId, id) => (tenantId === TENANT && id === asset.id ? asset : null),
     getMediaAssetByName: async (tenantId, name) => (tenantId === TENANT && name === asset.name ? asset : null),
     listMediaAssets: async (tenantId) => (tenantId === TENANT ? [asset] : []),
+    createSignedMediaAssetUrl: async (tenantId, id) => (tenantId === TENANT && id === asset.id ? "https://example.com/catalogo-2027.pdf" : null),
     downloadMediaAsset: async (tenantId, id) => (tenantId === TENANT && id === asset.id ? { asset, bytes: new Uint8Array(pdf) } : null),
     recordMediaAccess: async () => {},
   });

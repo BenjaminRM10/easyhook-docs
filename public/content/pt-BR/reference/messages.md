@@ -8,7 +8,7 @@ O WhatsApp só aceita texto, mídia, botões e Flows nas 24 horas após a últim
 
 <p class="endpoint"><span class="method post">POST</span><code>/v1/messages/text</code><span class="scope">Permissão: <code>messages:write</code></span></p>
 
-Envia uma mensagem de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre ou TikTok. Com `at`, agenda o envio.
+Envia uma mensagem de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, Mercado Libre ou TikTok. SMS não aceita `at`.
 
 - Envie `Idempotency-Key` com um valor estável por operação. Repetir a chamada com a mesma chave não cobra duas vezes, e os agendados devolvem o registro original.
 
@@ -20,8 +20,8 @@ Envia uma mensagem de texto por WhatsApp, SMS, Messenger, Instagram, Telegram, M
 | `to` | string · **obrigatório** | Destinatário. No WhatsApp, o telefone em dígitos internacionais ou o BSUID dos webhooks. Em outros canais, o ID do contato que chega nos webhooks. |
 | `body` | string · **obrigatório** | Texto da mensagem. |
 | `channel` | string · opcional | Só quando o mesmo `from` existe em dois canais (`whatsapp`, `messenger`, `instagram`, `telegram`, `sms`, `mercadolibre`, `tiktok`). Sem ele a API responde `409 ambiguous_sender`. |
-| `at` | string · opcional | Data ISO 8601 para agendar o envio. Sem fuso horário é lida como UTC. Veja [Agendar envios](/guides/scheduling). |
-| `expires_at` | string · opcional | Com `at`: último horário útil para enviar. Depois, o envio vira `scheduled_message_expired`. Padrão: `at` + 15 minutos. |
+| `at` | string · opcional | Data e hora em ISO 8601 com pelo menos 30 segundos de antecedência. Sem fuso horário, o Easyhook usa UTC. Veja [Agendar envios](/guides/scheduling#schedule). |
+| `expires_at` | string · opcional | Prazo para iniciar uma tentativa de envio. Use data e hora em ISO 8601 com fuso horário e posterior a `at`. O padrão é `at` + 15 minutos. |
 | `client_reference` | string · opcional | Seu identificador, até 200 caracteres. Volta nos webhooks do envio agendado e da entrega. |
 | `phone_id` | string · opcional | ID do número no Easyhook (UUID). Alternativa antiga a `from`; se enviar os dois, devem coincidir. |
 
@@ -86,6 +86,10 @@ Em outros canais responde `provider`, `channel_id` e `message_id`. Um envio agen
 
 | HTTP | Código | Descrição |
 | --- | --- | --- |
+| `400` | [`invalid_scheduled_at`](/errors#invalid_scheduled_at) | Use data e hora em ISO 8601 em `at`. |
+| `400` | [`scheduled_at_too_soon`](/errors#scheduled_at_too_soon) | Escolha um horário pelo menos 30 segundos após o recebimento da solicitação pela API. |
+| `400` | [`scheduled_at_required_for_expiry`](/errors#scheduled_at_required_for_expiry) | Se incluir `expires_at`, informe também `at`. |
+| `400` | [`invalid_scheduled_expires_at`](/errors#invalid_scheduled_expires_at) | Informe em `expires_at` uma data e hora em ISO 8601 posterior a `at`, com fuso horário explícito. |
 | `409` | [`customer_service_window_closed`](/errors#customer_service_window_closed) | Passaram mais de 24 horas desde a última mensagem do cliente, ou não há nenhuma. Envie um modelo aprovado. |
 | `400` | [`invalid_whatsapp_recipient`](/errors#invalid_whatsapp_recipient) | `to` não é um telefone internacional nem um BSUID do WhatsApp. Inclua o código do país. |
 | `404` | [`phone_not_found`](/errors#phone_not_found) | Esse número não está conectado à sua organização. Liste os seus com `GET /v1/senders`. |
@@ -101,7 +105,7 @@ Também pode responder os [erros comuns](/errors#common) de autenticação, reme
 
 <p class="endpoint"><span class="method post">POST</span><code>/v1/messages/media</code><span class="scope">Permissão: <code>messages:write</code></span></p>
 
-Envia uma imagem, vídeo, áudio, documento ou figurinha. O arquivo pode vir da sua [biblioteca de mídia](/reference/media) (`media_name` ou `media_asset_id`), de um link HTTPS público (`link`) ou de um ID do provedor (`id`). Use só um.
+Envia uma imagem, vídeo, áudio, documento ou figurinha. O arquivo pode vir da sua [biblioteca de mídia](/reference/media) (`media_name`), de um link HTTPS público (`link`) ou de um ID do provedor (`id`). Use só um.
 
 - O TikTok aceita só imagens. MMS agendado ainda não existe.
 
@@ -113,14 +117,13 @@ Envia uma imagem, vídeo, áudio, documento ou figurinha. O arquivo pode vir da 
 | `to` | string · **obrigatório** | Destinatário. No WhatsApp, o telefone em dígitos internacionais ou o BSUID dos webhooks. Em outros canais, o ID do contato que chega nos webhooks. |
 | `type` | string · **obrigatório** | `image`, `video`, `audio`, `document` ou `sticker`. |
 | `media_name` | string · opcional | Nome de um arquivo da sua biblioteca. |
-| `media_asset_id` | string · opcional | ID de um arquivo da sua biblioteca. |
 | `link` | string · opcional | URL HTTPS pública, sem credenciais. |
 | `id` | string · opcional | ID do arquivo já enviado ao provedor. |
 | `caption` | string · opcional | Texto abaixo da imagem, vídeo ou documento. |
 | `filename` | string · opcional | Nome que o cliente vê em um documento. |
 | `channel` | string · opcional | Só quando o mesmo `from` existe em dois canais (`whatsapp`, `messenger`, `instagram`, `telegram`, `sms`, `mercadolibre`, `tiktok`). Sem ele a API responde `409 ambiguous_sender`. |
-| `at` | string · opcional | Data ISO 8601 para agendar o envio. Sem fuso horário é lida como UTC. Veja [Agendar envios](/guides/scheduling). |
-| `expires_at` | string · opcional | Com `at`: último horário útil para enviar. Depois, o envio vira `scheduled_message_expired`. Padrão: `at` + 15 minutos. |
+| `at` | string · opcional | Data e hora em ISO 8601 com pelo menos 30 segundos de antecedência. Sem fuso horário, o Easyhook usa UTC. Veja [Agendar envios](/guides/scheduling#schedule). |
+| `expires_at` | string · opcional | Prazo para iniciar uma tentativa de envio. Use data e hora em ISO 8601 com fuso horário e posterior a `at`. O padrão é `at` + 15 minutos. |
 | `client_reference` | string · opcional | Seu identificador, até 200 caracteres. Volta nos webhooks do envio agendado e da entrega. |
 
 ### Exemplo
@@ -188,13 +191,18 @@ print(response.status_code, response.json())
 
 | HTTP | Código | Descrição |
 | --- | --- | --- |
+| `400` | [`invalid_scheduled_at`](/errors#invalid_scheduled_at) | Use data e hora em ISO 8601 em `at`. |
+| `400` | [`scheduled_at_too_soon`](/errors#scheduled_at_too_soon) | Escolha um horário pelo menos 30 segundos após o recebimento da solicitação pela API. |
+| `400` | [`scheduled_at_required_for_expiry`](/errors#scheduled_at_required_for_expiry) | Se incluir `expires_at`, informe também `at`. |
+| `400` | [`invalid_scheduled_expires_at`](/errors#invalid_scheduled_expires_at) | Informe em `expires_at` uma data e hora em ISO 8601 posterior a `at`, com fuso horário explícito. |
 | `409` | [`customer_service_window_closed`](/errors#customer_service_window_closed) | Passaram mais de 24 horas desde a última mensagem do cliente, ou não há nenhuma. Envie um modelo aprovado. |
 | `400` | [`unsupported_media_type`](/errors#unsupported_media_type) | `type` deve ser `image`, `video`, `audio`, `document` ou `sticker`. |
-| `400` | [`ambiguous_media_reference`](/errors#ambiguous_media_reference) | Você enviou mais de uma fonte de arquivo. Use só uma de `media_name`, `media_asset_id`, `link` ou `id`. |
+| `400` | [`ambiguous_media_reference`](/errors#ambiguous_media_reference) | Você enviou mais de uma fonte de arquivo. Use só uma de `media_name`, `link` ou `id`. |
 | `400` | [`invalid_media_url`](/errors#invalid_media_url) | `link` deve ser uma URL HTTPS pública e sem credenciais. |
 | `404` | [`media_asset_not_found`](/errors#media_asset_not_found) | Não existe arquivo com esse nome ou ID na sua biblioteca. |
 | `409` | [`media_type_mismatch`](/errors#media_type_mismatch) | O arquivo da biblioteca não corresponde a `type` (por exemplo, um PDF como `image`). |
 | `400` | [`sms_media_link_required`](/errors#sms_media_link_required) | Um MMS aceita arquivos só por `link`. |
+| `409` | [`scheduled_customer_service_window_closed`](/errors#scheduled_customer_service_window_closed) | No horário de `at` a janela de 24 horas estará fechada. Agende um modelo. |
 | `422` | [`scheduled_mms_not_supported`](/errors#scheduled_mms_not_supported) | MMS ainda não pode ser agendado. |
 | `422` | [`meta_send_failed`](/errors#meta_send_failed) | A Meta rejeitou o envio. `meta_code` traz o código da Meta. Não repita um `422`; repita um `429` (respeite `retry_after_seconds`); `502` é temporário. Veja [códigos da Meta](/errors#meta). |
 
@@ -221,8 +229,8 @@ Envia um modelo de WhatsApp aprovado pela Meta. É a única forma de escrever a 
 | `components` | array · opcional | Componentes da Meta como estão. Substituem `parameters`. |
 | `media` | object · opcional | Mídia do cabeçalho: exatamente um de `name` (biblioteca), `link` ou `id`. Documentos aceitam `filename`. Sem ele, usa-se o da aprovação. |
 | `template_id` | string · opcional | ID local antigo do modelo. Use `template`. |
-| `at` | string · opcional | Data ISO 8601 para agendar o envio. Sem fuso horário é lida como UTC. Veja [Agendar envios](/guides/scheduling). |
-| `expires_at` | string · opcional | Com `at`: último horário útil para enviar. Depois, o envio vira `scheduled_message_expired`. Padrão: `at` + 15 minutos. |
+| `at` | string · opcional | Data e hora em ISO 8601 com pelo menos 30 segundos de antecedência. Sem fuso horário, o Easyhook usa UTC. Veja [Agendar envios](/guides/scheduling#schedule). |
+| `expires_at` | string · opcional | Prazo para iniciar uma tentativa de envio. Use data e hora em ISO 8601 com fuso horário e posterior a `at`. O padrão é `at` + 15 minutos. |
 | `client_reference` | string · opcional | Seu identificador, até 200 caracteres. Volta nos webhooks do envio agendado e da entrega. |
 
 ### Exemplo
@@ -313,6 +321,10 @@ print(response.status_code, response.json())
 
 | HTTP | Código | Descrição |
 | --- | --- | --- |
+| `400` | [`invalid_scheduled_at`](/errors#invalid_scheduled_at) | Use data e hora em ISO 8601 em `at`. |
+| `400` | [`scheduled_at_too_soon`](/errors#scheduled_at_too_soon) | Escolha um horário pelo menos 30 segundos após o recebimento da solicitação pela API. |
+| `400` | [`scheduled_at_required_for_expiry`](/errors#scheduled_at_required_for_expiry) | Se incluir `expires_at`, informe também `at`. |
+| `400` | [`invalid_scheduled_expires_at`](/errors#invalid_scheduled_expires_at) | Informe em `expires_at` uma data e hora em ISO 8601 posterior a `at`, com fuso horário explícito. |
 | `404` | [`phone_or_template_not_found`](/errors#phone_or_template_not_found) | Não há modelo com essa referência na conta de `from`. Sincronize com `POST /v1/templates/sync`. |
 | `409` | [`template_not_approved`](/errors#template_not_approved) | O modelo existe, mas a Meta não o aprovou. |
 | `409` | [`opt_in_required`](/errors#opt_in_required) | O número exige opt-in e este contato não tem. Registre com `POST /v1/consent`. |

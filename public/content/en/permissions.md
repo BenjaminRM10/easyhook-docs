@@ -7,7 +7,7 @@ Each key has per-area permissions and can be limited to some senders. Set them i
 | Permission | Allows |
 | --- | --- |
 | `messages:read` | Read conversations, scheduled messages and consent. |
-| `messages:write` | Send messages, templates, Flows and email; record consent and contacts. |
+| `messages:write` | Send messages, templates, Flows and email. Schedule and cancel messages. Record consent and contacts. |
 | `templates:read` | List templates. |
 | `templates:write` | Create, sync, check and delete templates. |
 | `media:read` | List and download files, including those your customers send. |

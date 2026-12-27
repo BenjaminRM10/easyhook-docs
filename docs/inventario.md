@@ -1,6 +1,6 @@
 # Inventario de la documentación pública
 
-Corte del 23 de diciembre de 2026. La fuente de rutas es `../easyhook/src/app.ts`.
+Corte del 27 de diciembre de 2026. La fuente de rutas es `../easyhook/src/app.ts`.
 La tabla completa se regenera con `node scripts/inventory.mjs --write` y está en
 [`inventory-routes.md`](inventory-routes.md).
 
@@ -12,7 +12,7 @@ La tabla completa se regenera con `node scripts/inventory.mjs --write` y está e
 - Las 104 rutas aparecen en español, inglés y portugués brasileño. Cada grupo de
   referencia incluye método, URL, permisos, parámetros, respuesta y ejemplos en
   curl, Node.js y Python.
-- Los handlers públicos exponen 227 códigos de error. La página [Errores](/errors)
+- El inventario detecta 227 códigos de error directamente en las rutas. La referencia también documenta errores de validación de fechas que se generan fuera de esas rutas. La página [Errores](/errors)
   incluye el formato JSON, reglas de reintento, `delivery_state`, `retryable` y
   códigos de Meta.
 - Las rutas del portal, callbacks de proveedores y mantenimiento interno se
@@ -34,10 +34,7 @@ Las URL antiguas `/getting-started`, `/onboarding`, `/api-reference` y
 
 ## Integraciones de agentes
 
-- MCP `easyhook-mcp-server` 0.9.0 está documentado como versión en borrador y
-  no se publicó en npm.
-- n8n `n8n-nodes-easyhook` 0.3.0 está documentado como versión en borrador y no
-  se publicó en npm.
+- Las guías de MCP y n8n coinciden con las versiones publicadas en npm al 27 de diciembre de 2026, `easyhook-mcp-server` 0.9.0 y `n8n-nodes-easyhook` 0.3.0.
 - La documentación no cambia la API ni incluye llaves, números, mensajes de
   clientes o URLs privadas de media.
 
