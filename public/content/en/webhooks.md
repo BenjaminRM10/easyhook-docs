@@ -1,6 +1,6 @@
 # Easyhook Webhooks
 
-Last updated: 2026-12-13
+Last updated: 2026-12-28
 
 Easyhook sends one compact JSON object per event. The format is shared by
 WhatsApp, Messenger, Instagram, Telegram, Gmail, Outlook, IMAP/SMTP email,
@@ -14,6 +14,34 @@ Telecom subscriptions use provider `sms` or `voice`. Supported selectors include
 `message.*` and `call.*`; concrete events currently include `message.received`,
 `message.status`, `call.initiated`, `call.answered`, `call.hangup`, and
 `call.transfer_started`.
+
+## Wallet alerts and auto top-up
+
+In **Organization → Alerts and top-ups**, owners and admins can turn alerts off or change the threshold. Alerts start at MXN 50 or USD 5, including for SPEI and Conekta. The portal shows a warning and active owners and admins receive an email.
+
+Select organization scope and `"providers": ["*"]`. Use `"events": ["wallet.low_balance", "wallet.depleted"]` for just these alerts. All-event subscriptions also receive them. Sender-restricted keys and individual channel, WABA or phone subscriptions cannot receive wallet events. Deduplicate by `id`.
+
+- `wallet.low_balance` fires when a debit takes the balance below the threshold.
+- `wallet.depleted` fires when a debit reaches zero or a charge fails with `insufficient_balance`, even if some funds remain. A direct drop to zero produces only this alert.
+
+Each level fires once until a credit takes the balance above the threshold. Amounts are in cents. The reason is `debit` or `insufficient_balance`. The balance is a snapshot at the time of the event.
+
+```json
+{
+  "id": "2ecb65a3-c435-451a-bef4-8930064db200",
+  "type": "wallet.low_balance",
+  "channel": "easyhook",
+  "wallet": {
+    "currency": "MXN",
+    "balance_cents": 4999,
+    "threshold_cents": 5000,
+    "reason": "debit",
+    "occurred_at": "2026-12-28T12:30:00Z"
+  }
+}
+```
+
+Auto top-up is off by default. Save a card in Stripe, then choose the trigger, amount (MXN 100–5,000 or USD 10–500) and a mandatory monthly limit. Saving below the trigger can cause an immediate charge. The limit includes pending payments and resets at the start of each UTC month. You can replace or remove the card to stop future automatic charges. A decline or authentication request pauses auto top-up. Follow the email link to update the card and enable it again. Only a verified payment credits the wallet. A failed send is never replayed automatically.
 
 ## API key restrictions
 

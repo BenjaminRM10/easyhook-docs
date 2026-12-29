@@ -1,6 +1,6 @@
 # Webhooks Easyhook
 
-Última atualização: 2026-12-13
+Última atualização: 2026-12-28
 
 O Easyhook envia um Objetivo JSON compacto por evento. O formato é partilhado por
 WhatsApp, Messenger, Instagram, Telegram, Gmail, Outlook, IMAP/SMTP e-mail,
@@ -14,6 +14,34 @@ As assinaturas de telecomunicações usam o provedor `sms` ou `voice`. Os seleto
 `message.*` e `call.*`; eventos concretos incluem `message.received`,
 `message.status`, `call.initiated`, `call.answered`, `call.hangup`, e
 `call.transfer_started`.
+
+## Alertas de saldo e recarga automática
+
+Em **Organização → Alertas e recargas**, proprietários e administradores podem desativar os alertas ou alterar o limite. O valor inicial é de 50 MXN ou 5 USD, inclusive para SPEI e Conekta. O portal mostra um aviso e os proprietários e administradores ativos recebem um e-mail.
+
+Escolha o escopo da organização e `"providers": ["*"]`. Use `"events": ["wallet.low_balance", "wallet.depleted"]` para receber apenas esses alertas. As assinaturas de todos os eventos também os recebem. Chaves restritas por remetente e assinaturas de um canal, WABA ou telefone ficam de fora. Descarte duplicatas por `id`.
+
+- `wallet.low_balance` é emitido quando uma cobrança deixa o saldo abaixo do limite.
+- `wallet.depleted` é emitido quando o saldo chega a zero ou uma cobrança falha com `insufficient_balance`, mesmo que ainda haja saldo. Se cair diretamente para zero, só este alerta é enviado.
+
+Cada nível gera um aviso até que um crédito eleve o saldo acima do limite. Os valores estão em centavos. O motivo é `debit` ou `insufficient_balance`. O saldo corresponde ao momento do evento.
+
+```json
+{
+  "id": "2ecb65a3-c435-451a-bef4-8930064db200",
+  "type": "wallet.low_balance",
+  "channel": "easyhook",
+  "wallet": {
+    "currency": "MXN",
+    "balance_cents": 4999,
+    "threshold_cents": 5000,
+    "reason": "debit",
+    "occurred_at": "2026-12-28T12:30:00Z"
+  }
+}
+```
+
+A recarga automática começa desativada. Salve um cartão na Stripe e escolha o saldo mínimo, o valor da recarga (100–5.000 MXN ou 10–500 USD) e um limite mensal obrigatório. Se o saldo já estiver abaixo do mínimo ao salvar, a cobrança poderá ser imediata. O limite inclui pagamentos pendentes e é renovado no início de cada mês em UTC. Trocar ou remover o cartão interrompe cobranças automáticas futuras. Se o banco recusar o pagamento ou exigir autenticação, a recarga será pausada. Abra o link recebido por e-mail para atualizar o cartão e reativá-la. Somente um pagamento verificado gera crédito. Envios com falha não são repetidos automaticamente.
 
 ## Restrições da chave de API
 

@@ -1,6 +1,6 @@
 # Easyhook Webhooks
 
-Última actualización: 2026-12-13
+Última actualización: 2026-12-28
 
 Easyhook envía un objeto JSON compacto por evento. El formato es compartido por
 WhatsApp, Messenger, Instagram, Telegram, Gmail, Outlook, IMAP/SMTP email,
@@ -14,6 +14,34 @@ Para Telecom, suscríbete al proveedor `sms` o `voice`. Los selectores compatibl
 `message.*` y `call.*`; actualmente los eventos concretos incluyen `message.received`,
 `message.status`, `call.initiated`, `call.answered`, `call.hangup`, y
 `call.transfer_started`.
+
+## Alertas de saldo y recarga automática
+
+En **Organización → Alertas y recarga**, los propietarios y administradores pueden apagar las alertas o cambiar el umbral. El valor inicial es 50 MXN o 5 USD, también para SPEI y Conekta. El portal muestra un aviso y los propietarios y administradores activos reciben un correo.
+
+Selecciona el alcance de organización y `"providers": ["*"]`. Usa `"events": ["wallet.low_balance", "wallet.depleted"]` para recibir solo estas alertas. Las suscripciones a todos los eventos también las reciben. Las claves restringidas por remitente y las suscripciones a un canal, WABA o teléfono quedan excluidas. Descarta duplicados por `id`.
+
+- `wallet.low_balance` se emite cuando un cargo deja el saldo por debajo del umbral.
+- `wallet.depleted` se emite al llegar a cero o cuando un cargo falla con `insufficient_balance`, aunque quede dinero. Si el saldo baja directamente a cero, solo se emite esta alerta.
+
+Cada nivel se avisa una sola vez hasta que un abono deje el saldo por encima del umbral. Los importes están en centavos. El motivo es `debit` o `insufficient_balance`. El saldo corresponde al momento del evento.
+
+```json
+{
+  "id": "2ecb65a3-c435-451a-bef4-8930064db200",
+  "type": "wallet.low_balance",
+  "channel": "easyhook",
+  "wallet": {
+    "currency": "MXN",
+    "balance_cents": 4999,
+    "threshold_cents": 5000,
+    "reason": "debit",
+    "occurred_at": "2026-12-28T12:30:00Z"
+  }
+}
+```
+
+La recarga automática empieza desactivada. Guarda una tarjeta en Stripe y elige el umbral, el monto (100–5,000 MXN o 10–500 USD) y un tope mensual obligatorio. Si el saldo ya está por debajo del umbral al guardar, puede haber un cargo inmediato. El tope incluye pagos pendientes y se reinicia el primer día de cada mes en UTC. Cambiar o quitar la tarjeta detiene los cargos automáticos futuros. Si el banco rechaza el cobro o exige autenticación, la recarga se pausa. Abre el enlace del correo para actualizar la tarjeta y reactivarla. Solo un pago verificado abona saldo. Los envíos fallidos no se repiten automáticamente.
 
 ## Restricciones de la llave de API
 
