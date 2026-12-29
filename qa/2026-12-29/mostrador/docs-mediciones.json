@@ -1,0 +1,80 @@
+[
+  {
+    "size": "1440x900",
+    "usefulMs": 1143,
+    "overflow": 0,
+    "cls": 0.0003,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "navMs": 224,
+    "errors": [],
+    "axeViolations": []
+  },
+  {
+    "size": "1366x768",
+    "usefulMs": 1056,
+    "overflow": 0,
+    "cls": 0.0003,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "errors": [],
+    "axeViolations": []
+  },
+  {
+    "size": "1920x1080",
+    "usefulMs": 1028,
+    "overflow": 0,
+    "cls": 0.0001,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "errors": [],
+    "axeViolations": []
+  },
+  {
+    "size": "1180x820",
+    "usefulMs": 1029,
+    "overflow": 0,
+    "cls": 0.0003,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "errors": [],
+    "axeViolations": []
+  },
+  {
+    "size": "1024x768",
+    "usefulMs": 1041,
+    "overflow": 0,
+    "cls": 0.0001,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "errors": [],
+    "axeViolations": []
+  },
+  {
+    "size": "820x1180",
+    "usefulMs": 1040,
+    "overflow": 0,
+    "cls": 0.0004,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "errors": [],
+    "axeViolations": []
+  },
+  {
+    "size": "390x844",
+    "usefulMs": 1100,
+    "overflow": 0,
+    "cls": 0,
+    "font": "\"Hanken Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "bg": "rgb(251, 252, 253)",
+    "errors": [],
+    "axeViolations": []
+  }
+]

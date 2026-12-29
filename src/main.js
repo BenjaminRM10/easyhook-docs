@@ -105,7 +105,7 @@ function shell() {
     <header class="topbar">
       <button class="icon-button menu-button" data-menu aria-label="${text(copy.openNavigation)}" aria-expanded="false" aria-controls="sidebar">${iconSvg(Menu)}</button>
       <a class="brand" href="/${defaultSlug}" data-page="${defaultSlug}"><img src="/easyhook-icon.png" alt="" width="28" height="28" /><strong>Easyhook</strong><span>Docs</span></a>
-      <button class="search-button" data-search>${iconSvg(Search, 16)}<span>${text(copy.search)}</span><kbd>/</kbd></button>
+      <button class="search-button" data-search aria-label="${text(copy.search)}">${iconSvg(Search, 16)}<span>${text(copy.search)}</span><kbd>/</kbd></button>
       <div class="topbar-actions">
         ${languageSwitcher()}
         <button class="icon-button" data-theme-toggle aria-label="${text(copy.changeTheme)}">${iconSvg(state.theme === "dark" ? Sun : Moon)}</button>
@@ -137,6 +137,11 @@ function bindShell() {
   input.addEventListener("input", () => runSearch(input.value));
   input.addEventListener("keydown", moveSearchSelection);
   document.querySelectorAll("[data-language]").forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+  document.querySelectorAll(".sidebar [data-page]").forEach((link) => {
+    const prefetch = () => void fetchMarkdown(state.language, link.dataset.page).catch(() => {});
+    link.addEventListener("pointerenter", prefetch, { passive: true });
+    link.addEventListener("focus", prefetch, { passive: true });
+  });
 }
 
 // Internal links navigate without a reload; hashes scroll inside the page.
@@ -225,7 +230,7 @@ async function loadPage(hash = location.hash) {
     article.querySelector("[data-copy-page]")?.addEventListener("click", (event) => copyText(markdown, event.currentTarget, true));
     groupCodeTabs(article);
     article.querySelectorAll("pre").forEach(addCopyButton);
-    article.querySelectorAll("table").forEach((table) => table.outerHTML = `<div class="table-wrap">${table.outerHTML}</div>`);
+    article.querySelectorAll("table").forEach((table) => table.outerHTML = `<div class="table-wrap" tabindex="0">${table.outerHTML}</div>`);
     buildToc(article);
     document.title = `${text(page.label)} · Easyhook Docs`;
     scrollToHash(hash, true);
@@ -344,7 +349,7 @@ function toggleTheme() {
   storage("easyhook-docs-theme", state.theme);
   document.documentElement.dataset.theme = state.theme;
   document.querySelectorAll("[data-theme-toggle]").forEach((button) => { button.innerHTML = iconSvg(state.theme === "dark" ? Sun : Moon); });
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", state.theme === "dark" ? "#081526" : "#f6f8fb");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", state.theme === "dark" ? "#0B121C" : "#E8ECF1");
 }
 
 // Search covers every section of every page. The index is built once per language.
