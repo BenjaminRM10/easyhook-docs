@@ -1,0 +1,62 @@
+[
+  {
+    "lang": "es",
+    "width": 1440,
+    "path": "/guides/connect-whatsapp",
+    "load_ms": 459,
+    "sms_warning": 1,
+    "overflow": 0,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "lang": "es",
+    "width": 1024,
+    "path": "/guides/connect-whatsapp",
+    "load_ms": 495,
+    "sms_warning": 1,
+    "overflow": 0,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "lang": "es",
+    "width": 820,
+    "path": "/guides/connect-whatsapp",
+    "load_ms": 245,
+    "sms_warning": 1,
+    "overflow": 0,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "lang": "es",
+    "width": 390,
+    "path": "/guides/connect-whatsapp",
+    "load_ms": 699,
+    "sms_warning": 1,
+    "overflow": 0,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "path": "/guides/connect-whatsapp",
+    "load_ms": 711,
+    "sms_warning": 1,
+    "overflow": 0,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "lang": "pt-BR",
+    "width": 390,
+    "path": "/guides/connect-whatsapp",
+    "load_ms": 294,
+    "sms_warning": 1,
+    "overflow": 0,
+    "errors": [],
+    "ok": true
+  }
+]

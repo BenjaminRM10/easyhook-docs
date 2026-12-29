@@ -20,11 +20,13 @@ Requisitos:
 
 Passos:
 
-1. No portal, abra **Conectar canais > WhatsApp Coexistence**.
-2. Na janela da Meta, escolha o portfólio, a conta do WhatsApp Business e o número.
-3. Autorize o compartilhamento do histórico só se for importá-lo.
-4. No celular, abra o WhatsApp Business, vá em **Dispositivos conectados** e escaneie o QR code.
-5. Volte ao portal e confirme que o número aparece ativo em **Organização**.
+1. No portal, abra **Conectar canais > Meu número do WhatsApp Business** e clique em **Continuar com a Meta**.
+2. Na janela da Meta, entre na sua conta e digite o número do seu WhatsApp Business. A Meta pede o número antes de você escolher o portfólio.
+3. A Meta mostra um QR code. Escaneie-o com o WhatsApp Business no celular. Você também recebe uma mensagem do WhatsApp com um link para o QR, útil se estiver nesse mesmo celular.
+4. No app, confirme a conexão e escolha se quer compartilhar o histórico de conversas. Compartilhe só se for importá-lo.
+5. Aceite os termos da Meta, volte ao portal e confirme que o número aparece ativo em **Organização**.
+
+> **Se a Meta pedir um código por SMS ou ligação em vez do QR, não o solicite.** Isso significa que a Meta não reconheceu o número como WhatsApp Business e o está tratando como um número novo da Cloud API: se você continuar, ele pode deixar de funcionar no app. Feche a janela da Meta, confirme que o número está no WhatsApp Business (não no WhatsApp comum) com o app atualizado e tente de novo.
 
 Os contatos e o estado atual são sincronizados ao conectar. Importar o histórico de mensagens é opcional e custa uma única vez USD 2 ou MXN 40 por número. As mensagens importadas chegam como eventos `history.*`, não como mensagens novas: elas não devem disparar respostas automáticas.
 
@@ -70,5 +72,6 @@ Todos os campos estão na [referência de onboarding](/reference/onboarding).
 | Sintoma | Causa e solução |
 | --- | --- |
 | A Meta não mostra o número | O número não é elegível para Coexistence ou pertence a outro portfólio. Verifique no WhatsApp Manager. |
+| A Meta pede um código por SMS ou ligação em vez do QR | A Meta não detectou o número no WhatsApp Business. Não peça o código: feche a janela, atualize o WhatsApp Business e tente de novo. |
 | `meta_page_access_unavailable` ao conectar o Messenger | No login da Meta, a página não foi escolhida ou a permissão `pages_messaging` não foi concedida. Repita e marque a página. |
 | O número aparece como `reauthorization_required` | A Meta revogou o acesso. Reconecte-o em **Conectar canais**. |
