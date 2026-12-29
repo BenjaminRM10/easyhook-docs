@@ -114,7 +114,7 @@ function shell() {
     </header>
     <aside class="sidebar" id="sidebar">
       <nav aria-label="Docs">${navigation()}</nav>
-      <footer>${languageSwitcher()}<a href="mailto:soporte@easyhook.dev">${text(copy.support)} · soporte@easyhook.dev</a></footer>
+      <footer>${languageSwitcher()}<a class="mobile-portal" href="https://www.easyhook.dev/portal" target="_blank" rel="noopener">${text(copy.portal)}${iconSvg(ExternalLink, 14)}</a><a href="mailto:soporte@easyhook.dev">${text(copy.support)} · soporte@easyhook.dev</a></footer>
     </aside>
     <div class="scrim" data-close></div>
     <main class="content-shell">
@@ -145,6 +145,7 @@ document.addEventListener("click", (event) => {
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || link.target === "_blank") return;
   const url = new URL(link.getAttribute("href"), location.href);
   if (url.origin !== location.origin || url.pathname.startsWith("/downloads/")) return;
+  if (link.classList.contains("skip-link")) { document.querySelector("#doc").focus(); return; }
   const slug = resolveSlug(url.pathname);
   if (!slug) return;
   event.preventDefault();
@@ -156,6 +157,12 @@ function setLanguage(language) {
   state.language = language;
   storage("easyhook.language", language);
   document.documentElement.lang = language === "es" ? "es-MX" : language;
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang")) {
+    url.searchParams.set("lang", language);
+    history.replaceState({}, "", url);
+  }
+  setMobileMenu(false);
   const scroll = location.hash;
   shell();
   loadPage(scroll);
@@ -210,7 +217,11 @@ async function loadPage(hash = location.hash) {
     if (page !== pageBySlug(state.page)) return;
     article.innerHTML = `${render(markdown)}${pager()}`;
     const title = article.querySelector("h1");
-    title?.insertAdjacentHTML("afterend", `<div class="page-actions"><button type="button" data-copy-page>${iconSvg(Clipboard, 15)}<span>${text(copy.copyPage)}</span></button></div>`);
+    const heading = document.createElement("div");
+    heading.className = "page-heading";
+    title?.before(heading);
+    if (title) heading.append(title);
+    heading.insertAdjacentHTML("beforeend", `<div class="page-actions"><button type="button" data-copy-page>${iconSvg(Clipboard, 15)}<span>${text(copy.copyPage)}</span></button></div>`);
     article.querySelector("[data-copy-page]")?.addEventListener("click", (event) => copyText(markdown, event.currentTarget, true));
     groupCodeTabs(article);
     article.querySelectorAll("pre").forEach(addCopyButton);
@@ -239,8 +250,8 @@ function scrollToHash(hash, instant = false) {
     target.scrollIntoView({ behavior: instant ? "instant" : "smooth", block: "start" });
     target.classList.add("flash");
     setTimeout(() => target.classList.remove("flash"), 1600);
-  } else if (instant) {
-    scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    scrollTo({ top: 0, behavior: instant ? "instant" : "smooth" });
   }
 }
 
@@ -372,6 +383,7 @@ async function runSearch(query) {
     return;
   }
   const index = await searchIndex(state.language);
+  if (document.querySelector("#search-dialog input").value !== query || !target.isConnected) return;
   const scored = index.map((entry) => {
     const title = normalize(entry.title);
     const body = normalize(entry.body);
